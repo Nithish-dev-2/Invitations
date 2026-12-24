@@ -1,0 +1,31 @@
+{
+  "canvas": {
+    "width": 900,
+    "height": 1600
+  },
+  "assets": {
+    "banner.png": {
+      "x": 122,
+      "y": 302,
+      "width": 654,
+      "height": 874
+    },
+    "hanger.png": {
+      "x": 65,
+      "y": 119,
+      "width": 772,
+      "height": 235
+    },
+    "tassel.png": {
+      "x": 430,
+      "y": 1169,
+      "width": 50,
+      "height": 95
+    }
+  },
+  "roll": {
+    "width": 654,
+    "height": 70
+  },
+  "note": "All positions in original 900x1600 coordinates; use proportional layout."
+}
