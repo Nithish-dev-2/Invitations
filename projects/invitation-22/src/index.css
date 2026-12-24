@@ -1,0 +1,450 @@
+@import "tailwindcss";
+
+@custom-variant portrait-tall (@media (max-aspect-ratio: 9 / 16));
+
+@font-face {
+  font-family: 'Denora';
+  src:
+    url('/invitation-22/fonts/denora/Denora.otf') format('opentype'),
+    url('/invitation-22/fonts/denora/Denora.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Million Harmony';
+  src: url('/invitation-22/fonts/MillionHarmony.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/invitation-22/fonts/PlayfairDisplay.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Best Valentina';
+  src:
+    url('/invitation-22/fonts/BestValentina.otf') format('opentype'),
+    url('/invitation-22/fonts/BestValentina.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tangerine';
+  src: url('/invitation-22/fonts/Tangerine_Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tangerine';
+  src: url('/invitation-22/fonts/Tangerine_Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Candlescript';
+  src: url('/invitation-22/fonts/Candlescript.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ethereal';
+  src: url('/invitation-22/fonts/Ethereal-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: 'Ethereal';
+  src: url('/invitation-22/fonts/Ethereal-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('/invitation-22/fonts/GreatVibes-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/invitation-22/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/invitation-22/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alex Brush';
+  src: url('/invitation-22/fonts/AlexBrush-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-shore-sand: #f0c6aa;
+  --color-shore-ivory: #fcf5ee;
+  --color-shore-blush: #f7e1d1;
+  --color-shore-plum: #292036;
+  --color-shore-bronze: #352113;
+  --color-shore-gold: #d3a359;
+  --color-shore-gold-soft: #e4b565;
+  --color-shore-gold-light: #ffe7a6;
+  --color-shore-teal: #1d6b73;
+  --color-shore-coral: #c95f49;
+
+  --font-shore-heading: 'Ethereal', 'Cormorant Garamond', Georgia, serif;
+  --font-shore-script: 'Candlescript', 'Great Vibes', 'Snell Roundhand', 'URW Chancery L', 'Brush Script MT', Georgia, serif;
+  --font-shore-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-shore-eyebrow: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+
+  --animate-courtyard-breathe: courtyardBreathe 12s ease-in-out infinite alternate;
+  --animate-sunbeam-a: sunbeamDriftA 9.5s ease-in-out infinite alternate;
+  --animate-sunbeam-b: sunbeamDriftB 11.5s ease-in-out infinite alternate;
+  --animate-gold-sheen: goldPillSheen 6.2s ease-in-out infinite;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--color-shore-sand);
+  color: var(--color-shore-plum);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-shore-serif);
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "lnum" 1, "pnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea,
+select,
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Portrait column matching opening & hero stages: full width on portrait mobile, 9:16 column on desktop */
+.shore-invitation-column {
+  width: min(100%, 56.25vh);
+  width: min(100%, 56.25svh);
+  width: min(100%, 56.25dvh);
+}
+
+.shore-footer-stage {
+  container-type: inline-size;
+  margin-top: -14.2%;
+  z-index: 20;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 8%);
+}
+
+@media (max-aspect-ratio: 9 / 16), (max-width: 540px) and (orientation: portrait) {
+  .shore-invitation-column {
+    width: 100%;
+  }
+}
+
+.shore-script-display {
+  font-family: var(--font-shore-script);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.shore-heading-display {
+  font-family: var(--font-shore-heading);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* Full 9:16 sunrise welcome panel immediately below the hero */
+.shore-welcome-stage {
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+}
+
+.shore-welcome-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 10.6cqw;
+  line-height: 0.99;
+  letter-spacing: -0.012em;
+  color: #570e28;
+  text-shadow: 0 1px 16px rgba(255, 245, 240, 0.55);
+}
+
+.shore-welcome-body {
+  margin-top: 2.8cqw;
+  max-width: 71cqw;
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 4.55cqw;
+  line-height: 1.22;
+  letter-spacing: 0.004em;
+  color: #570e28;
+  text-shadow: 0 1px 14px rgba(255, 246, 240, 0.6);
+}
+
+.shore-welcome-signoff {
+  margin-top: 2.4cqw;
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 4.65cqw;
+  line-height: 1.2;
+  letter-spacing: 0.008em;
+  color: #570e28;
+  text-shadow: 0 1px 14px rgba(255, 246, 240, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes courtyardBreathe {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.028);
+  }
+}
+
+@keyframes sunbeamDriftA {
+  0% {
+    transform: rotate(-28deg) translate3d(-2%, 0, 0) scaleY(0.95);
+    opacity: 0.36;
+  }
+  100% {
+    transform: rotate(-25deg) translate3d(3%, 1.5%, 0) scaleY(1.05);
+    opacity: 0.62;
+  }
+}
+
+@keyframes sunbeamDriftB {
+  0% {
+    transform: rotate(-30deg) translate3d(2%, -1%, 0) scaleY(0.98);
+    opacity: 0.28;
+  }
+  100% {
+    transform: rotate(-27deg) translate3d(-2.5%, 1.5%, 0) scaleY(1.06);
+    opacity: 0.54;
+  }
+}
+
+@keyframes goldPillSheen {
+  0%,
+  60% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(460%) skewX(-18deg);
+  }
+}
+
+/* Section-contained celebratory flower/petal/bud shower after Save the Date rope reveal */
+.celebration-flower-shower {
+  position: absolute;
+  z-index: 45;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 700px;
+  isolation: isolate;
+}
+.celebration-flower-shower i {
+  --petal: #fff4d8;
+  --petal-deep: #eac77c;
+  --flower-opacity: 0.9;
+  --flower-blur: 0px;
+  --drift-one: -8px;
+  --drift-two: 12px;
+  --drift-three: -5px;
+  --drift-four: 10px;
+  --drift-end: 8px;
+  --rotation-start: 0deg;
+  --rotation-one: 38deg;
+  --rotation-two: 96deg;
+  --rotation-three: 142deg;
+  --rotation-four: 165deg;
+  --rotation-end: 180deg;
+  --fall-distance: 108dvh;
+  --fall-scale: 0.9;
+  position: absolute;
+  top: -1.7em;
+  display: block;
+  width: 1em;
+  height: 1em;
+  font-style: normal;
+  line-height: 1;
+  opacity: 0;
+  filter: blur(var(--flower-blur)) drop-shadow(0 3px 4px rgba(78, 31, 12, 0.2));
+  animation-name: celebration-flower-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  transform-origin: 50% 45%;
+  will-change: transform, opacity;
+}
+.celebration-flower-shower i > span {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  will-change: transform;
+}
+.celebration-flower-shower .flower-drop--petal > span {
+  animation: celebration-petal-flutter var(--flutter-duration, 0.9s) ease-in-out infinite;
+}
+.celebration-flower-shower .flower-drop--blossom > span {
+  animation: celebration-blossom-tumble var(--flutter-duration, 0.9s) ease-in-out infinite alternate;
+}
+.celebration-flower-shower .flower-drop--bud > span {
+  animation: celebration-bud-sway var(--flutter-duration, 0.9s) ease-in-out infinite alternate;
+}
+.celebration-flower-shower i > span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 13%, var(--petal) 0 17%, transparent 19%),
+    radial-gradient(ellipse at 84% 38%, var(--petal) 0 17%, transparent 19%),
+    radial-gradient(ellipse at 71% 82%, var(--petal-deep) 0 17%, transparent 19%),
+    radial-gradient(ellipse at 29% 82%, var(--petal) 0 17%, transparent 19%),
+    radial-gradient(ellipse at 16% 38%, var(--petal-deep) 0 17%, transparent 19%);
+}
+.celebration-flower-shower i > span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2bd, #c8872e 72%);
+  box-shadow: 0 0 5px rgba(239, 191, 93, 0.45);
+  transform: translate(-50%, -50%);
+}
+.celebration-flower-shower .flower-drop--petal > span::before {
+  inset: 7% 23%;
+  border: 1px solid rgba(157, 93, 57, 0.12);
+  border-radius: 86% 18% 82% 24% / 92% 22% 78% 28%;
+  background:
+    linear-gradient(61deg, transparent 47%, rgba(153, 91, 54, 0.13) 49%, rgba(255, 255, 255, 0.4) 51%, transparent 53%),
+    radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.78), transparent 34%),
+    linear-gradient(145deg, rgba(255, 247, 234, 0.98), var(--petal) 52%, var(--petal-deep));
+  box-shadow:
+    inset 2px 2px 3px rgba(255, 255, 255, 0.48),
+    inset -2px -2px 3px rgba(130, 72, 39, 0.1);
+}
+.celebration-flower-shower .flower-drop--petal > span::after {
+  display: none;
+}
+.celebration-flower-shower .flower-drop--bud > span::before {
+  inset: 8% 18% 12%;
+  border-radius: 72% 68% 48% 52% / 82% 78% 42% 46%;
+  background:
+    radial-gradient(ellipse at 34% 32%, rgba(255, 255, 255, 0.64), transparent 24%),
+    linear-gradient(145deg, var(--petal), var(--petal-deep));
+  box-shadow: inset 0 -2px 3px rgba(116, 63, 28, 0.16);
+}
+.celebration-flower-shower .flower-drop--bud > span::after {
+  top: 76%;
+  width: 24%;
+  height: 18%;
+  background: linear-gradient(135deg, #c89b45, #8d5d21);
+  box-shadow: none;
+}
+.celebration-flower-shower i:nth-child(3n) {
+  --petal: #fffaf0;
+  --petal-deep: #e6d7b9;
+}
+.celebration-flower-shower i:nth-child(4n) {
+  --petal: #f2ceca;
+  --petal-deep: #d99793;
+}
+.celebration-flower-shower i:nth-child(5n) {
+  --petal: #f5dfaa;
+  --petal-deep: #dcb662;
+}
+.celebration-flower-shower i:nth-child(7n) {
+  --petal: #f4ded0;
+  --petal-deep: #d8aa91;
+}
+.celebration-flower-shower i:nth-child(11n) {
+  --petal: #fffdf6;
+  --petal-deep: #dfc998;
+}
+@keyframes celebration-petal-flutter {
+  0% { transform: rotateZ(var(--flower-tilt)) rotateX(7deg) rotateY(-8deg) scaleX(0.94); }
+  34% { transform: rotateZ(var(--flower-tilt-mid)) rotateX(32deg) rotateY(68deg) scaleX(0.56); }
+  67% { transform: rotateZ(var(--flower-tilt-end)) rotateX(-24deg) rotateY(-56deg) scaleX(0.64); }
+  100% { transform: rotateZ(var(--flower-tilt)) rotateX(10deg) rotateY(12deg) scaleX(0.92); }
+}
+@keyframes celebration-blossom-tumble {
+  0% { transform: rotateZ(var(--flower-tilt)) rotateX(-8deg) rotateY(0deg); }
+  50% { transform: rotateZ(var(--flower-tilt-mid)) rotateX(46deg) rotateY(34deg) scale(0.94); }
+  100% { transform: rotateZ(var(--flower-tilt-end)) rotateX(-34deg) rotateY(-28deg); }
+}
+@keyframes celebration-bud-sway {
+  0% { transform: rotateZ(var(--flower-tilt)) rotateY(-12deg); }
+  50% { transform: rotateZ(var(--flower-tilt-mid)) rotateX(24deg) rotateY(42deg) scaleX(0.78); }
+  100% { transform: rotateZ(var(--flower-tilt-end)) rotateX(-18deg) rotateY(-24deg); }
+}
+@keyframes celebration-flower-fall {
+  0% { opacity: 0; transform: translate3d(0, -4dvh, 0) rotate(var(--rotation-start)) scale(var(--fall-scale)); }
+  4% { opacity: var(--flower-opacity); transform: translate3d(0, -1dvh, 0) rotate(var(--rotation-start)) scale(var(--fall-scale)); }
+  13% { opacity: var(--flower-opacity); transform: translate3d(var(--drift-one), 8dvh, 0) rotate(var(--rotation-one)) scale(var(--fall-scale)); }
+  32% { transform: translate3d(var(--drift-two), 28dvh, 0) rotate(var(--rotation-two)) scale(var(--fall-scale)); }
+  55% { transform: translate3d(var(--drift-three), 55dvh, 0) rotate(var(--rotation-three)) scale(var(--fall-scale)); }
+  78% { opacity: var(--flower-opacity); transform: translate3d(var(--drift-four), 83dvh, 0) rotate(var(--rotation-four)) scale(var(--fall-scale)); }
+  92% { opacity: 0.58; transform: translate3d(var(--drift-end), 101dvh, 0) rotate(var(--rotation-end)) scale(var(--fall-scale)); }
+  100% { opacity: 0; transform: translate3d(var(--drift-end), var(--fall-distance), 0) rotate(var(--rotation-end)) scale(var(--fall-scale)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebration-flower-shower { display: none; }
+}

@@ -1,0 +1,339 @@
+.invite-shore {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  background: #edc6ae;
+}
+
+.invite-shore__stage {
+  width: min(100%, 56.25vh);
+  width: min(100%, 56.25svh);
+  width: min(100%, 56.25dvh);
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: #edc6ae url('./assets/shoreline.webp') center / cover no-repeat;
+}
+
+/* On tall portrait mobile screens (taller than 9:16), fill 100% edge-to-edge with zero top/bottom gaps */
+@media (max-aspect-ratio: 9 / 16) {
+  .invite-shore__stage {
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    height: 100dvh;
+    aspect-ratio: auto;
+  }
+
+  .invite-shore__copy {
+    bottom: max(9.2cqw, calc(5cqw + env(safe-area-inset-bottom, 0px)));
+  }
+
+  .invite-shore__title {
+    margin-top: 3.4cqw;
+  }
+
+  .invite-shore__btn {
+    margin-top: 6.8cqw;
+  }
+}
+
+.invite-shore__stage > img,
+.invite-shore__stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.invite-shore__stage > img {
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+}
+
+.invite-shore__stage > canvas {
+  opacity: 0;
+}
+
+/* Live typography overlay paired with the single sunset couple plate */
+.invite-shore__copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(7.4cqw, calc(4cqw + env(safe-area-inset-bottom, 0px)));
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-inline: 4cqw;
+  pointer-events: none;
+}
+
+.invite-shore__eyebrow {
+  margin: 0;
+  font-family: 'Ethereal', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 5.15cqw;
+  line-height: 1.18;
+  letter-spacing: 0.08em;
+  color: #651933;
+  text-shadow: 0 1px 14px rgba(255, 246, 238, 0.78);
+}
+
+.invite-shore__title {
+  margin: 2.8cqw 0 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2.6cqw;
+  font-family: 'Million Harmony', 'Best Valentina', 'Tangerine', 'Candlescript', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 11.85cqw;
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  color: #651933;
+  text-shadow: 0 1px 18px rgba(255, 246, 238, 0.8);
+}
+
+.invite-shore__word {
+  display: inline-block;
+  will-change: transform, opacity, clip-path;
+}
+
+.invite-shore__word--amp {
+  font-size: 0.96em;
+  transform-origin: center center;
+}
+
+.invite-shore__btn {
+  position: relative;
+  isolation: isolate;
+  margin-top: 5.8cqw;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.3cqw;
+  min-width: 46cqw;
+  height: clamp(44px, 6.2cqw, 50px);
+  padding: 0 6cqw;
+  border-radius: 999px;
+  border: 1px solid rgba(238, 200, 122, 0.92);
+  background:
+    radial-gradient(
+      115% 150% at 50% 0%,
+      rgba(150, 42, 80, 0.52) 0%,
+      rgba(150, 42, 80, 0) 64%
+    ),
+    linear-gradient(
+      165deg,
+      #681834 0%,
+      #4a0f24 56%,
+      #330716 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 184, 0.34),
+    inset 0 -2px 5px rgba(14, 2, 7, 0.62),
+    0 4px 12px rgba(42, 8, 20, 0.26);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 3.2cqw;
+  line-height: 1;
+  letter-spacing: 0.115em;
+  color: #fae8b8;
+  text-shadow: 0 1px 2px rgba(18, 2, 8, 0.65);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    filter 220ms ease;
+}
+
+/* Clipped warm champagne-gold satin sheen sweep inside velvet pill */
+.invite-shore__btn-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.invite-shore__btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: -35%;
+  left: -48%;
+  width: 42%;
+  height: 170%;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 236, 178, 0) 0%,
+    rgba(255, 238, 184, 0.06) 35%,
+    rgba(255, 240, 192, 0.13) 50%,
+    rgba(255, 238, 184, 0.06) 65%,
+    rgba(255, 236, 178, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  animation: shore-btn-sheen 7.2s ease-in-out infinite;
+}
+
+@keyframes shore-btn-sheen {
+  0%,
+  64% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(460%) skewX(-18deg);
+  }
+}
+
+.invite-shore__btn-ornament {
+  position: relative;
+  z-index: 1;
+  width: 4.4cqw;
+  height: 2cqw;
+  min-width: 16px;
+  min-height: 8px;
+  flex-shrink: 0;
+  color: #f3d78f;
+  transition: transform 240ms ease, color 240ms ease;
+  animation: shore-ornament-pulse 4.4s ease-in-out infinite;
+}
+
+@keyframes shore-ornament-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.invite-shore__btn-label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* Outer 24k champagne-gold gradient hairline forming a crisp double border */
+.invite-shore__btn::before {
+  content: '';
+  position: absolute;
+  inset: -4.5px;
+  border-radius: 999px;
+  padding: 1.25px;
+  background: linear-gradient(
+    125deg,
+    #a87129 0%,
+    #f9e5af 28%,
+    #cb9340 56%,
+    #fbe9b7 82%,
+    #a87129 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+  transition:
+    inset 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+}
+
+/* Soft elevation shadow halo pulsing gently beneath the double-bordered plaque */
+.invite-shore__btn::after {
+  content: '';
+  position: absolute;
+  inset: -4.5px;
+  border-radius: 999px;
+  box-shadow:
+    0 12px 28px -6px rgba(52, 10, 24, 0.44),
+    0 4px 12px -2px rgba(145, 96, 32, 0.24);
+  pointer-events: none;
+  z-index: -2;
+  transition: inset 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+  animation: shore-plaque-aura 4.4s ease-in-out infinite;
+}
+
+@keyframes shore-plaque-aura {
+  0%,
+  100% {
+    box-shadow:
+      0 12px 28px -6px rgba(52, 10, 24, 0.42),
+      0 4px 12px -2px rgba(145, 96, 32, 0.22);
+  }
+  50% {
+    box-shadow:
+      0 14px 32px -6px rgba(52, 10, 24, 0.46),
+      0 4px 18px 1px rgba(226, 174, 88, 0.38);
+  }
+}
+
+.invite-shore__btn:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  border-color: #fde9b3;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 192, 0.52),
+    inset 0 -2px 5px rgba(14, 2, 7, 0.65),
+    0 6px 16px rgba(42, 8, 20, 0.32);
+}
+
+.invite-shore__btn:hover .invite-shore__btn-ornament--left {
+  transform: translateX(-1.5px);
+}
+
+.invite-shore__btn:hover .invite-shore__btn-ornament--right {
+  transform: translateX(1.5px);
+}
+
+.invite-shore__btn:hover::before {
+  inset: -6.5px;
+  filter: brightness(1.08);
+}
+
+.invite-shore__btn:hover::after {
+  inset: -6.5px;
+  box-shadow:
+    0 16px 34px -6px rgba(52, 10, 24, 0.5),
+    0 6px 16px -2px rgba(176, 122, 46, 0.3);
+}
+
+.invite-shore__btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.invite-shore__btn:focus-visible {
+  outline: 3px solid #651933;
+  outline-offset: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-shore__btn-sheen::after,
+  .invite-shore__btn-ornament,
+  .invite-shore__btn::after {
+    animation: none;
+  }
+}
+
+.invite-shore__stage[data-fallback] > img {
+  opacity: 1;
+}

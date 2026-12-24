@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('/invitation-21/fonts/Cinzel-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Candlescript';
+  src: url('/invitation-21/fonts/Candlescript.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Restrict Ethereal to space + Latin letters so punctuation (e.g. periods in initials)
+   falls back cleanly to Cormorant Garamond instead of the font's oversized period glyph. */
+@font-face {
+  font-family: 'Ethereal';
+  src: url('/invitation-21/fonts/Ethereal-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: 'Ethereal';
+  src: url('/invitation-21/fonts/Ethereal-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020, U+0041-005A, U+0061-007A;
+}
+
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('/invitation-21/fonts/GreatVibes-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-cathedral-plum: #2d0714;
+  --color-cathedral-deep: #1a040c;
+  --color-burgundy-ink: #471018;
+  --color-burgundy-warm: #532624;
+  --color-wax-burgundy: #7a1333;
+  --color-parchment-cream: #f6ead4;
+  --color-parchment-warm: #ebd6b4;
+  --color-antique-gold: #b8883c;
+  --color-luminous-gold: #f5d88e;
+
+  --font-plaque-serif: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-plaque-script: 'Candlescript', 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-hero-names: 'Ethereal', 'Cormorant Garamond', Georgia, serif;
+  --font-editorial-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--color-cathedral-deep);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-editorial);
+  color: var(--color-burgundy-ink);
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "lnum" 1, "pnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea,
+select,
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Responsive gothic plaque stage: full-bleed W×H on portrait phones, full-height 9:16 column on desktop/landscape */
+.plaque-stage {
+  container-type: size;
+  width: min(100%, calc(100dvh * 941 / 1672));
+  height: 100%;
+}
+
+@media (max-width: 540px) and (orientation: portrait) {
+  .plaque-stage {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Engraved plaque serif typography with gentle warm letterpress depth */
+.plaque-engraved-serif {
+  font-family: var(--font-plaque-serif);
+  color: #4f2021;
+  text-shadow: 0 1px 0 rgba(255, 249, 238, 0.72);
+}
+
+/* Flowing burgundy script title ("Wedding Invitation") */
+.plaque-script-title {
+  font-family: var(--font-plaque-script);
+  font-weight: 400;
+  color: #4a0e1a;
+  text-shadow:
+    0 1px 0 rgba(255, 248, 234, 0.55),
+    0 2px 6px rgba(74, 14, 26, 0.08);
+}
+
+/* Ethereal display typography for Hero couple names */
+.hero-couple-name {
+  font-family: var(--font-hero-names);
+  font-weight: 500;
+  font-style: normal;
+  color: #3c0e1a;
+  text-shadow:
+    0 1px 0 rgba(255, 245, 232, 0.6),
+    0 4px 14px rgba(60, 14, 26, 0.08);
+}
+
+/* Responsive 100dvh invitation column matching the mobile/9:16 stage */
+.invitation-column {
+  width: min(100%, calc(100dvh * 941 / 1672));
+}
+
+.section-stage {
+  container-type: size;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+@media (max-width: 540px) and (orientation: portrait) {
+  .invitation-column {
+    width: 100%;
+  }
+}
+
+/* Soft luminous shimmer across the "TAP THE SEAL TO OPEN" prompt */
+@keyframes sealPromptShimmer {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 1;
+    text-shadow:
+      0 1px 0 rgba(255, 250, 240, 0.8),
+      0 0 10px rgba(212, 162, 76, 0.28);
+  }
+}
+
+.animate-seal-prompt {
+  animation: sealPromptShimmer 3.2s ease-in-out infinite;
+}
+
+/* Subtle candlelight twinkle on the wax seal's embossed golden cross */
+@keyframes sealCrossGlint {
+  0%,
+  50%,
+  100% {
+    opacity: 0;
+    transform: scale(0.55) rotate(0deg);
+  }
+  66% {
+    opacity: 0.92;
+    transform: scale(1.12) rotate(22deg);
+  }
+  82% {
+    opacity: 0;
+    transform: scale(0.65) rotate(45deg);
+  }
+}
+
+.animate-seal-glint {
+  animation: sealCrossGlint 4.4s ease-in-out infinite;
+}
+
+.animate-seal-glint-delayed {
+  animation: sealCrossGlint 4.8s ease-in-out 2.1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

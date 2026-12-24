@@ -1,0 +1,279 @@
+.save-date-section {
+  z-index: 21;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 91%, transparent 100%);
+}
+
+.save-date-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #162b34;
+  container-type: inline-size;
+}
+
+.save-date-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Soft dusk bridge melting the dark stone floor of FamilyScene into the evening sky */
+.save-date-top-blend {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6.5%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #484057 0%,
+    rgba(72, 64, 87, 0.58) 45%,
+    rgba(72, 64, 87, 0) 100%
+  );
+}
+
+/* Deepens mid-water brightness subtly along the central reflection axis for cream text contrast */
+.save-date-water-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 74% 38% at 50% 56%,
+    rgba(12, 31, 41, 0.44) 0%,
+    rgba(12, 31, 41, 0.2) 55%,
+    rgba(12, 31, 41, 0) 100%
+  );
+}
+
+/* Faint drifting golden firefly glints over the water */
+.save-date-glints {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.save-date-glint {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 198, 0.92) 0%,
+    rgba(240, 198, 118, 0.4) 48%,
+    rgba(240, 198, 118, 0) 100%
+  );
+  opacity: 0.25;
+  animation: saveDateGlint var(--glint-dur, 7.6s) ease-in-out var(--glint-delay, 0s) infinite alternate;
+}
+
+.save-date-glint--1 {
+  left: 11%;
+  top: 41%;
+  width: 1.35cqw;
+  height: 1.35cqw;
+  --glint-dur: 6.8s;
+  --glint-delay: -1.3s;
+}
+
+.save-date-glint--2 {
+  right: 10%;
+  top: 52%;
+  width: 1.25cqw;
+  height: 1.25cqw;
+  --glint-dur: 8.2s;
+  --glint-delay: -3.2s;
+}
+
+.save-date-glint--3 {
+  left: 15%;
+  top: 72%;
+  width: 1.15cqw;
+  height: 1.15cqw;
+  --glint-dur: 7.4s;
+  --glint-delay: -2.1s;
+}
+
+@keyframes saveDateGlint {
+  0% {
+    transform: translate3d(0, 0.6cqw, 0) scale(0.85);
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(0.6cqw, -1.1cqw, 0) scale(1.1);
+    opacity: 0.2;
+  }
+}
+
+/* Editorial Save the Date overlay safely framed on the dark water between top lotuses and foreground lotuses */
+.save-date-copy {
+  position: absolute;
+  inset: 33.5% 5.5% 19%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #f7eedd;
+}
+
+.save-date-title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 11.4cqw;
+  line-height: 1.04;
+  letter-spacing: -0.008em;
+  color: #f7eedd;
+  text-shadow: 0 3px 18px rgba(8, 22, 30, 0.72);
+}
+
+.save-date-divider {
+  width: 62cqw;
+  height: 5.4cqw;
+  margin-top: 2cqw;
+  margin-bottom: 1.4cqw;
+  display: block;
+  filter: drop-shadow(0 2px 10px rgba(8, 22, 30, 0.55));
+}
+
+.save-date-lockup {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  max-width: 82cqw;
+  gap: 3.4cqw;
+  text-shadow: 0 2px 16px rgba(8, 22, 30, 0.78);
+}
+
+.save-date-side {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 4.85cqw;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: #f7eedd;
+}
+
+.save-date-side--left {
+  justify-self: end;
+}
+
+.save-date-side--right {
+  justify-self: start;
+}
+
+.save-date-vrule {
+  width: 1px;
+  height: 10cqw;
+  background: linear-gradient(
+    180deg,
+    rgba(235, 200, 124, 0.15) 0%,
+    rgba(235, 200, 124, 0.9) 50%,
+    rgba(235, 200, 124, 0.15) 100%
+  );
+}
+
+.save-date-day {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 17.5cqw;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: #faf1e2;
+  font-variant-numeric: lining-nums proportional-nums;
+}
+
+.save-date-month-year {
+  margin: 2.2cqw 0 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 6.2cqw;
+  line-height: 1.12;
+  letter-spacing: 0.015em;
+  color: #f7eedd;
+  text-shadow: 0 2px 16px rgba(8, 22, 30, 0.75);
+}
+
+.save-date-message {
+  margin: 4.2cqw auto 0;
+  max-width: 78cqw;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 4.05cqw;
+  line-height: 1.32;
+  letter-spacing: 0.005em;
+  color: #f5ebd9;
+  text-shadow: 0 2px 14px rgba(7, 19, 27, 0.92);
+}
+
+.save-date-cta {
+  margin-top: 5cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4cqw;
+  min-height: 44px;
+  padding: 2.8cqw 7.4cqw;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 236, 189, 0.75);
+  background: linear-gradient(135deg, #f2da9f 0%, #deb46c 48%, #f0d497 78%, #cc9c4f 100%);
+  color: #2b190c;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 3.9cqw;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 250, 232, 0.75),
+    0 10px 24px rgba(6, 16, 22, 0.48);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.save-date-cta:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.save-date-cta:active {
+  transform: scale(0.98);
+}
+
+.save-date-cta:focus-visible {
+  outline: 3px solid #ffe7a6;
+  outline-offset: 4px;
+}
+
+.save-date-cta__icon {
+  width: 4.3cqw;
+  height: 4.3cqw;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-date-glint {
+    display: none;
+  }
+
+  .save-date-cta {
+    transition: none;
+  }
+}
