@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'MonteCarlo';
+  src: url('/invitation-10/fonts/MonteCarlo.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Heather';
+  src: url('/invitation-10/fonts/Heather.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'The Heart of Everything';
+  src: url('/invitation-10/fonts/TheHeartOfEverything.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DelRose';
+  src: url('/invitation-10/fonts/DelRose-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: 'Bright Royale';
+  src: url('/invitation-10/fonts/BrightRoyale.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brother Signature';
+  src: url('/invitation-10/fonts/BrotherSignature.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: 'Jellyka Delicious Cake';
+  src: url('/invitation-10/fonts/JellykaDeliciousCake.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bergstena Script';
+  src: url('/invitation-10/fonts/BergstenaScript.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+
+@font-face {
+  font-family: 'Saudary';
+  src: url('/invitation-10/fonts/Saudary.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silian Rail';
+  src: url('/invitation-10/fonts/SilianRailLight.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silian Rail';
+  src: url('/invitation-10/fonts/SilianRail.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silian Rail';
+  src: url('/invitation-10/fonts/SilianRailBold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silian Rail';
+  src: url('/invitation-10/fonts/SilianRailItalic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@layer utilities {
+  .font-cinzel {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+  .font-cormorant {
+    font-family: 'Cormorant Garamond', 'Cardo', Georgia, serif;
+  }
+  .font-silian {
+    font-family: 'Silian Rail', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .font-sans {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .font-montserrat {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  /* Authentic Calligraphy & Wedding Script Classes */
+  .font-montecarlo {
+    font-family: 'MonteCarlo', cursive;
+  }
+  .font-heather {
+    font-family: 'Heather', cursive;
+  }
+  .font-heart {
+    font-family: 'The Heart of Everything', cursive;
+  }
+  .font-calligraphy {
+    font-family: 'The Heart of Everything', 'MonteCarlo', cursive;
+  }
+  .font-jellyka {
+    font-family: 'Jellyka Delicious Cake', cursive;
+  }
+  .font-pinyon {
+    font-family: 'Pinyon Script', cursive;
+  }
+  .font-greatvibes {
+    font-family: 'Great Vibes', cursive;
+  }
+  .font-allura {
+    font-family: 'Allura', cursive;
+  }
+  .font-alex {
+    font-family: 'Alex Brush', cursive;
+  }
+  .font-italianno {
+    font-family: 'Italianno', cursive;
+  }
+  .font-parisienne {
+    font-family: 'Parisienne', cursive;
+  }
+  .font-bergstena {
+    font-family: 'Bergstena Script', 'Bergstena', cursive;
+  }
+  .font-saudary {
+    font-family: 'Saudary', cursive;
+  }
+  .font-signature {
+    font-family: 'Brother Signature', cursive;
+  }
+  .font-cardo {
+    font-family: 'Cardo', Georgia, serif;
+  }
+  .font-delrose {
+    font-family: 'DelRose', cursive, serif;
+  }
+  .font-bright {
+    font-family: 'Bright Royale', cursive, serif;
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #7A5722 0%, #C69F54 30%, #F5DE9B 50%, #C69F54 75%, #6B491A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gold-gradient-bg {
+    background: linear-gradient(135deg, #AA864B 0%, #E8D39E 50%, #B99558 100%);
+  }
+
+  .gold-foil-border {
+    border-image: linear-gradient(to bottom right, #D8C5A0, #8A6834, #E2D2B2, #96743A) 1;
+  }
+
+  .cathedral-card-shadow {
+    box-shadow: 0 10px 40px -10px rgba(78, 51, 23, 0.12), 0 0 1px 1px rgba(198, 159, 84, 0.25);
+  }
+  
+  .envelope-shadow {
+    box-shadow: 0 25px 60px -15px rgba(46, 16, 44, 0.25), 0 0 0 1px rgba(198, 159, 84, 0.35);
+  }
+}
+
+body {
+  font-family: 'Silian Rail', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FBEADC;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBB288;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A68A57;
+}
+
+/* Shimmer keyframes */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,248,225,0.7) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: goldShimmer 3.5s infinite linear;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.animate-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(197, 164, 109, 0.3), 0 0 40px rgba(197, 164, 109, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(197, 164, 109, 0.6), 0 0 60px rgba(197, 164, 109, 0.3);
+  }
+}
+
+.animate-seal-glow {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+/* Luxury Wedding Photo Marquee */
+@keyframes welcomeMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-welcome-marquee {
+  display: flex;
+  width: max-content;
+  animation: welcomeMarquee 56s linear infinite;
+  will-change: transform;
+}
+
+.animate-welcome-marquee:hover {
+  animation-play-state: paused;
+}
+
+
