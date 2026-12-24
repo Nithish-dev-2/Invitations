@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import sharp from 'sharp';
+const html=await readFile('dist/index.html','utf8');
+assert.ok(html.includes('Sai Sravan &amp; Yashwitha'));
+assert.ok(!/Aathi|Lalitha|aathi-and-sruthi|initial-loader/.test(html));
+assert.ok(html.includes('name="viewport"'));
+const metadata=await sharp('dist/share-thumbnail-v3.jpg').metadata();
+assert.equal(metadata.width,1200);assert.equal(metadata.height,1200);
+assert.equal(metadata.format,'jpeg');
+assert.match(html, /property="og:image" content="https:\/\/[^" ]+\/share-thumbnail-v3\.jpg"/);
+assert.match(html, /property="og:image:type" content="image\/jpeg"/);
+assert.match(html, /property="og:image:secure_url"/);
+assert.match(html, /property="og:image:alt"/);
+assert.ok(!/thumbnail\.jpg\?v=|wedding-preview/.test(html));
+console.log('Invitation metadata and sharing thumbnail verified.');

@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'DelRose';
+  src: url('/invitation-9/fonts/DelRose-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aurellis';
+  src: url('/invitation-9/fonts/Aurellis.otf') format('opentype'),
+       url('/invitation-9/fonts/Aurellis.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bright Royale';
+  src: url('/invitation-9/fonts/BrightRoyale.ttf') format('truetype'),
+       url('/invitation-9/fonts/Bright%20Royale.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BrightRoyale';
+  src: url('/invitation-9/fonts/BrightRoyale.ttf') format('truetype'),
+       url('/invitation-9/fonts/Bright%20Royale.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brother Signature';
+  src: url('/invitation-9/fonts/BrotherSignature.otf') format('opentype'),
+       url('/invitation-9/fonts/Brother%20Signature.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Retro Signature';
+  src: url('/invitation-9/fonts/RetroSignature.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rosemartin';
+  src: url('/invitation-9/fonts/Rosemartin.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-emerald-dark: #0A1E18;
+  --color-emerald-deep: #102C23;
+  --color-emerald-accent: #1C4638;
+  --color-gold-foil: #D4AF37;
+  --color-gold-light: #F3E5AB;
+  --color-gold-dark: #A67C1E;
+  --color-champagne: #FAF6EF;
+  --color-cream: #FDFBF7;
+  --color-charcoal: #19221D;
+  --color-muted: #64756B;
+}
+
+body {
+  background-color: #070D0A;
+  color: #19221D;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Typography Helpers */
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-bodoni {
+  font-family: 'Bodoni Moda', 'Playfair Display', Didot, 'Didot LT STD', 'Hoefler Text', Garamond, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-delrose {
+  font-family: 'DelRose', 'Cormorant Garamond', serif;
+}
+
+.font-aurellis {
+  font-family: 'Aurellis', 'Cinzel', serif;
+}
+
+.font-bright {
+  font-family: 'Bright Royale', 'BrightRoyale', 'Cinzel', serif;
+}
+
+.font-signature {
+  font-family: 'Brother Signature', 'Retro Signature', 'Alex Brush', cursive;
+}
+
+.font-pinyon {
+  font-family: 'Pinyon Script', cursive;
+}
+
+.font-carattere {
+  font-family: 'Carattere', cursive;
+}
+
+.font-rosemartin {
+  font-family: 'Rosemartin', 'Bodoni Moda', 'Playfair Display', serif;
+}
+
+/* Radiant Gold Text Shine Effect */
+@keyframes textShine {
+  0% {
+    background-position: -200% 0;
+  }
+  65% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-text-shine {
+  background: linear-gradient(
+    115deg,
+    #D4AF37 0%,
+    #ECC86C 25%,
+    #FFF8E1 45%,
+    #FFFFFF 50%,
+    #FFF8E1 55%,
+    #ECC86C 75%,
+    #AA7C11 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 3.2s ease-in-out infinite;
+  display: inline-block;
+  filter: drop-shadow(0 0 10px rgba(243, 229, 171, 0.45));
+}
+
+/* Button Surface Diagonal Light Sweep */
+@keyframes buttonSweepShine {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+  }
+  60% {
+    transform: translateX(220%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+.animate-button-sweep {
+  animation: buttonSweepShine 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Gold Gradient Foil Text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF2B2 0%, #D4AF37 40%, #AA7C11 75%, #F5DE7A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gold-subtle {
+  background: linear-gradient(135deg, #F9F1D8 0%, #D8B758 50%, #9B7928 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Shimmer Gold Effect */
+@keyframes shimmerGold {
+  0% {
+    background-position: -250% 0;
+  }
+  100% {
+    background-position: 250% 0;
+  }
+}
+
+.animate-shimmer-gold {
+  background: linear-gradient(90deg, rgba(212,175,55,0) 0%, rgba(243,229,171,0.5) 50%, rgba(212,175,55,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmerGold 3.5s infinite;
+}
+
+/* Ribbon Glow */
+@keyframes ribbonGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.8), inset 0 0 18px rgba(255, 255, 255, 0.6);
+  }
+}
+
+.animate-ribbon-glow {
+  animation: ribbonGlow 2.5s ease-in-out infinite;
+}
+
+/* Scratch Card Canvas */
+canvas.scratch-canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A130E;
+}
+::-webkit-scrollbar-thumb {
+  background: #2E4B3D;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Inside the desktop phone frame: hidden scrollbar so it scrolls like a touch screen */
+html.is-framed {
+  scrollbar-width: none;
+}
+html.is-framed::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile browser basics */
+:root {
+  color-scheme: only light;
+  -webkit-text-size-adjust: 100%; /* iOS: no font zoom on rotate */
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================================================
+   LITE MODE (html.lite — set in index.html for built-in/vendor mobile browsers & weak phones)
+   All section animations stay; only costly ambient effects are dropped.
+   ========================================================================= */
+html.lite *,
+html.lite *::before,
+html.lite *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.lite .animate-ping,
+html.lite .animate-bounce {
+  animation: none !important;
+}
+html.lite img {
+  filter: none !important; /* drop-shadow filters are repainted constantly on old engines */
+}

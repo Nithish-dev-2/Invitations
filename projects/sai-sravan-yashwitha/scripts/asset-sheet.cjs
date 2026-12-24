@@ -1,0 +1,3 @@
+const s=require('sharp'), fs=require('fs');
+const names=fs.readdirSync('public').filter(x=>/webp$/.test(x));
+Promise.all(names.map((n,i)=>s('public/'+n).resize(140,150,{fit:'contain',background:'#fff'}).extend({bottom:26,background:'#fff'}).composite([{input:Buffer.from(`<svg width="140" height="26"><text x="2" y="12" font-size="9">${n.slice(0,28)}</text></svg>`),top:150,left:0}]).toBuffer().then(input=>({input,left:(i%7)*140,top:Math.floor(i/7)*176})))).then(a=>s({create:{width:980,height:Math.ceil(names.length/7)*176,channels:3,background:'#fff'}}).composite(a).jpeg().toFile('tmp/assets.jpg'));

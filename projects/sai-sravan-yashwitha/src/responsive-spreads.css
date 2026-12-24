@@ -1,0 +1,1847 @@
+/* ==========================================================================
+   Tablet & desktop "spreads"
+   --------------------------------------------------------------------------
+   The phone layout is final and must not change, so everything here lives
+   inside min-width media queries (768px+ for tablets, 900px+ for desktop).
+   The only global rule hides the desktop-only companion elements.
+
+   Loaded after index.css; selectors are prefixed with `html body` and use
+   !important where they must beat inline styles or earlier !important rules.
+   ========================================================================== */
+
+/* Companion portraits / thumbnails / details columns exist only for wide screens. */
+.spread-frame,
+.spread-details,
+.gallery-layout__thumbs { display: none; }
+
+/* --------------------------------------------------------------------------
+   Shared: arched gold-framed portrait
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  html body .spread-frame {
+    --frame-radius: 999px 999px 20px 20px;
+    position: relative;
+    display: block;
+    flex: none;
+    margin: 0;
+    padding: 10px;
+    border-radius: var(--frame-radius);
+    background: linear-gradient(150deg, #f6e3b0 0%, #c09347 28%, #f3dca0 52%, #a8782f 78%, #e9cd8c 100%);
+    box-shadow:
+      0 40px 70px -30px rgba(38, 6, 10, .55),
+      0 12px 24px -12px rgba(38, 6, 10, .35);
+  }
+  html body .spread-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--frame-radius);
+  }
+  /* Inner champagne hairline, inset from the photo edge. */
+  html body .spread-frame::after {
+    content: '';
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(255, 238, 200, .75);
+    border-radius: var(--frame-radius);
+    pointer-events: none;
+  }
+  /* Small gold finial above the arch. */
+  html body .spread-frame::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translateX(-50%) rotate(45deg);
+    background: linear-gradient(135deg, #f6e3b0, #b98a3e);
+    box-shadow: 0 2px 6px rgba(38, 6, 10, .3);
+  }
+}
+
+/* ==========================================================================
+   1. Hero (desktop) — names on ivory at left; the HD mandap scene with the
+   couple fills the right side and dissolves into the ivory.
+   ========================================================================== */
+@media (min-width: 900px) {
+  html body .invitation-hero.hero-v2 {
+    --hero-text-left: clamp(40px, 5.5vw, 130px);
+    --hero-text-w: min(600px, 42vw);
+    background:
+      radial-gradient(ellipse 60% 80% at 24% 46%, #fffaf0 0%, #fbf1df 55%, #f2dfc2 100%) !important;
+  }
+  html body .invitation-hero.hero-v2 > picture {
+    position: absolute !important;
+    inset: 0 0 0 auto !important;
+    width: 58% !important;
+    height: 100% !important;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .5) 14%, #000 34%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .5) 14%, #000 34%);
+  }
+  html body .invitation-hero.hero-v2 .invitation-hero__photo {
+    object-fit: cover !important;
+    object-position: 50% 94% !important;
+  }
+  html body .invitation-hero.hero-v2 .hero-v2__shade {
+    background:
+      radial-gradient(ellipse 34% 52% at 25% 47%, rgba(255, 250, 238, .9), rgba(255, 250, 238, 0) 78%) !important;
+  }
+  html body .invitation-hero.hero-v2 .hero-v2__content {
+    top: 50% !important;
+    left: var(--hero-text-left) !important;
+    right: auto !important;
+    width: var(--hero-text-w) !important;
+    padding: 96px 36px 56px;
+    transform: translateY(-52%) !important;
+  }
+  /* Double gold arch outline framing the names — echoes the temple arch. */
+  html body .invitation-hero.hero-v2 .hero-v2__content::before,
+  html body .invitation-hero.hero-v2 .hero-v2__content::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(169, 122, 71, .42);
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+    mask-image: linear-gradient(180deg, #000 70%, transparent);
+  }
+  html body .invitation-hero.hero-v2 .hero-v2__content::after {
+    inset: 10px;
+    border-color: rgba(169, 122, 71, .22);
+  }
+  html body .invitation-hero.hero-v2 .hero-v2__eyebrow {
+    font-size: clamp(15px, 1.2vw, 18px) !important;
+  }
+  html body .invitation-hero.hero-v2 .hero-v2__names h1,
+  html body .invitation-hero.hero-v2 .hero-v2__names h2 {
+    font-size: clamp(58px, 5.4vw, 92px) !important;
+    white-space: nowrap;
+  }
+  /* Countdown between two fine gold rules (no box on the clean ivory). */
+  html body .invitation-hero.hero-v2 .hero-v2__countdown-wrap {
+    max-width: 400px !important;
+    margin-top: clamp(22px, 3.4svh, 38px) !important;
+    padding: 14px 6px !important;
+    border-top: 1px solid rgba(169, 122, 71, .4);
+    border-bottom: 1px solid rgba(169, 122, 71, .4);
+    background: none;
+  }
+}
+
+/* ==========================================================================
+   2. With Grateful Hearts — the couple fills the left half and melts into
+   maroon velvet; heading and message card sit in the right half.
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body #invitation-note.hidden-invite {
+    /* End in the same maroon that starts the family overlay below.
+       The family artwork owns the single transition to ivory. */
+    background:
+      linear-gradient(180deg, #1a0307 0%, #1a0307 40px, transparent 240px, transparent calc(100% - 240px), rgba(26, 3, 7, .6) calc(100% - 150px), rgba(26, 3, 7, .88) calc(100% - 70px), #1a0307 100%),
+      radial-gradient(ellipse 40% 55% at 74% 48%, rgba(150, 52, 40, .3), transparent 72%),
+      radial-gradient(ellipse 80% 80% at 60% 50%, #44101a 0%, #2e0910 55%, #1f0509 100%) !important;
+  }
+  html body #invitation-note .hidden-invite__content {
+    position: static !important;
+    max-width: none !important;
+    min-height: clamp(680px, 92svh, 900px) !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas: ". ." ". header" ". card" ". .";
+    align-items: center;
+    padding: 100px 32px 40px !important;
+  }
+  html body #invitation-note .gratitude-portrait {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 1;
+    width: 52%;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-mask-image:
+      linear-gradient(90deg, #000 52%, transparent 100%),
+      linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, #000 52%, transparent 100%),
+      linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%);
+    mask-composite: intersect;
+  }
+  html body #invitation-note .gratitude-portrait::before,
+  html body #invitation-note .gratitude-portrait::after { display: none; }
+  html body #invitation-note .gratitude-portrait img {
+    border-radius: 0;
+    object-position: 50% 32%;
+  }
+  html body #invitation-note .hidden-invite__content > header {
+    grid-area: header;
+    justify-self: center;
+    max-width: none !important;
+    margin: 0 0 34px !important;
+    z-index: 2;
+  }
+  html body #invitation-note .hidden-invite__content > .reveal-card-3d {
+    grid-area: card;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  html body #invitation-note .gratitude-message-card {
+    max-width: 380px !important;
+    height: 250px !important;
+    box-shadow: 0 30px 60px -22px rgba(0, 0, 0, .75), 0 0 90px rgba(255, 196, 120, .1) !important;
+  }
+  /* The 110px phone spacer below the card is not needed in the spread. */
+  html body #invitation-note > div[aria-hidden="true"].relative.z-10 { height: 0 !important; }
+}
+
+@media (min-width: 1100px) {
+  html body #invitation-note .hidden-invite__content { padding-inline: 48px !important; }
+  html body #invitation-note.hidden-invite header h2 { font-size: 62px !important; }
+  html body #invitation-note.hidden-invite header > p { font-size: 13px !important; }
+  html body #invitation-note .gratitude-message-card {
+    max-width: 440px !important;
+    height: 280px !important;
+  }
+  html body #invitation-note .gratitude-message-card .gratitude-opened p {
+    font-size: 17px !important;
+    max-width: 340px !important;
+  }
+}
+
+/* ==========================================================================
+   3. Our Families — groom and bride side by side on landscape artwork
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body .shared-family-background #parents.family-story {
+    min-height: 0 !important;
+    background:
+      linear-gradient(180deg, rgba(251, 242, 226, .25), rgba(251, 242, 226, .1) 50%, rgba(255, 236, 212, .4)),
+      url('/sai-sravan-yashwitha/backgrounds/family-desktop.webp') center / cover no-repeat,
+      #f8ecd9 !important;
+  }
+  html body #parents.family-story > .fam-spread__layout {
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+      "head head head"
+      "groom and bride";
+    align-items: stretch;
+    column-gap: 18px;
+    padding: 150px 28px 150px !important;
+  }
+  html body #parents .fam-spread__header {
+    grid-area: head;
+    margin-bottom: 40px !important;
+  }
+  html body #parents .fam-spread__person {
+    justify-content: center;
+    padding: 56px 18px 44px;
+    border: 1px solid rgba(197, 160, 89, .45);
+    border-radius: 999px 999px 18px 18px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, .9), rgba(255, 248, 236, .62) 70%);
+    box-shadow:
+      inset 0 0 0 6px rgba(255, 251, 242, .55),
+      inset 0 0 0 7px rgba(197, 160, 89, .28),
+      0 26px 50px -30px rgba(90, 40, 20, .45);
+  }
+  html body #parents .fam-spread__person--groom { grid-area: groom; }
+  html body #parents .fam-spread__person--bride { grid-area: bride; }
+  html body #parents .fam-spread__and {
+    grid-area: and;
+    align-self: center;
+    width: 150px !important;
+    margin: 0 !important;
+  }
+}
+
+@media (min-width: 1100px) {
+  html body #parents.family-story > .fam-spread__layout {
+    column-gap: 36px;
+    padding: 170px 48px 180px !important;
+  }
+  html body #parents .fam-spread__header h2 {
+    font-size: 64px !important;
+  }
+  html body #parents .fam-spread__person {
+    padding: 72px 32px 52px;
+  }
+  html body #parents .fam-spread__person h3 {
+    font-size: 46px !important;
+  }
+  html body #parents .fam-spread__and {
+    width: 210px !important;
+  }
+}
+
+/* ==========================================================================
+   4. Wedding ceremony — desktop layout lives in section 17 (two-column spread)
+   ========================================================================== */
+
+/* ==========================================================================
+   5. Engagement — the arch card on maroon velvet (details column: section 19)
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body .engagement-stage {
+    position: relative;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spread-gap, 44px);
+    margin-top: -2px;
+    padding: 96px 28px 110px;
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 50%, rgba(128, 34, 38, .55), transparent 72%),
+      linear-gradient(180deg, #48141b 0%, #3f1118 50%, #380f17 100%);
+    --spread-gap: 44px;
+  }
+  /* The card keeps the phone composition: positions are %, type scales with the card (cqw). */
+  html body .engagement-stage .engagement-moment {
+    container-type: inline-size;
+    flex: none;
+    width: 380px;
+    max-width: none;
+    margin: 0;
+    border-radius: 10px;
+    box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .7);
+    outline: 1px solid rgba(222, 184, 110, .45);
+    outline-offset: 12px;
+  }
+  html body .engagement-stage .engagement-moment__eyebrow { font-size: clamp(8px, 2.55cqw, 15px); }
+  html body .engagement-stage .engagement-moment h2 { font-size: clamp(35px, 10.5cqw, 66px); }
+  html body .engagement-stage .engagement-moment__intro { font-size: clamp(14px, 3.7cqw, 23px); }
+  html body .engagement-stage .engagement-moment__when { min-height: 22cqw; }
+  html body .engagement-stage .engagement-moment__when span:not(.engagement-moment__separator) { font-size: clamp(7px, 2.05cqw, 13px); }
+  html body .engagement-stage .engagement-moment__when strong { font-size: clamp(14px, 3.95cqw, 24px); }
+  html body .engagement-stage .engagement-moment__separator { height: clamp(30px, 9cqw, 52px); }
+  html body .engagement-stage .engagement-moment__venue { font-size: clamp(14px, 3.7cqw, 23px); }
+  html body .engagement-stage .engagement-moment__directions {
+    font-size: clamp(8.5px, 2.45cqw, 14px);
+    padding: clamp(7px, 2cqw, 12px) clamp(20px, 6cqw, 36px);
+    margin-top: clamp(12px, 3.6cqw, 22px);
+  }
+  html body .engagement-stage .engagement-moment__transition { font-size: clamp(16px, 4.2cqw, 26px); }
+}
+
+@media (min-width: 1100px) {
+  html body .engagement-stage {
+    --spread-gap: clamp(64px, 7vw, 120px);
+    padding: 110px 48px 120px;
+  }
+  html body .engagement-stage .engagement-moment { width: min(500px, 36vw, 54svh); }
+}
+
+/* ==========================================================================
+   6. Reception — the illustrated invitation (details column: section 19)
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body .reception-invitation {
+    height: auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spread-gap, 44px);
+    padding: 40px 28px 110px;
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 50%, rgba(120, 26, 40, .5), transparent 72%),
+      linear-gradient(180deg, #380f17 0%, #360c13 100%) !important;
+    --spread-gap: 44px;
+  }
+  html body .reception-invitation .reception-invitation__canvas {
+    flex: none;
+    width: 380px;
+    max-width: none !important;
+    height: auto;
+    aspect-ratio: 1 / 2;
+    margin: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .75);
+    outline: 1px solid rgba(222, 184, 110, .45);
+    outline-offset: 12px;
+  }
+}
+
+@media (min-width: 1100px) {
+  html body .reception-invitation {
+    --spread-gap: clamp(64px, 7vw, 120px);
+    padding: 40px 48px 120px;
+  }
+  html body .reception-invitation .reception-invitation__canvas { width: min(480px, 36vw, 50svh); }
+}
+
+/* ==========================================================================
+   7. Our Memories — editorial text column beside the framed photograph
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body #gallery {
+    min-height: 0 !important;
+    padding: 96px 32px 104px !important;
+    background:
+      radial-gradient(ellipse 50% 60% at 72% 50%, rgba(255, 214, 165, .45), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 15% 20%, rgba(255, 226, 186, .35), transparent 70%),
+      #fdeedb !important;
+  }
+  /* Fine double rule framing the whole section like stationery. */
+  html body #gallery::before {
+    content: '';
+    position: absolute;
+    inset: 28px;
+    z-index: 1;
+    border: 1px solid rgba(197, 155, 75, .38);
+    outline: 1px solid rgba(197, 155, 75, .2);
+    outline-offset: 6px;
+    pointer-events: none;
+  }
+  html body #gallery .gallery-layout {
+    max-width: 1080px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--showcase-w));
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    grid-template-areas:
+      ". showcase"
+      "header showcase"
+      "caption showcase"
+      "thumbs showcase"
+      "nav showcase"
+      ". showcase";
+    column-gap: var(--spread-gap);
+    align-items: center;
+    --showcase-w: 360px;
+    --spread-gap: 40px;
+  }
+  html body #gallery .gallery-layout__header {
+    grid-area: header;
+    text-align: left !important;
+    margin-bottom: 26px !important;
+  }
+  html body #gallery .gallery-layout__header p { margin-left: 0 !important; }
+  html body #gallery .gallery-layout__showcase {
+    grid-area: showcase;
+    max-width: none !important;
+  }
+  html body #gallery .gallery-layout__caption {
+    grid-area: caption;
+    align-items: flex-start !important;
+    text-align: left !important;
+    margin-top: 0 !important;
+    padding-left: 16px;
+    border-left: 2px solid rgba(197, 155, 75, .55);
+  }
+  html body #gallery .gallery-layout__thumbs {
+    grid-area: thumbs;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 380px;
+    margin-top: 24px;
+  }
+  html body #gallery .gallery-layout__thumbs button {
+    aspect-ratio: 3 / 4;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(197, 155, 75, .5);
+    border-radius: 6px;
+    background: #f6e6cc;
+    opacity: .62;
+    cursor: pointer;
+    transition: opacity .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  html body #gallery .gallery-layout__thumbs button:hover { opacity: .9; transform: translateY(-2px); }
+  html body #gallery .gallery-layout__thumbs button.is-active {
+    opacity: 1;
+    box-shadow: 0 0 0 2px #fdeedb, 0 0 0 3.5px #8c6239, 0 8px 16px -8px rgba(74, 16, 22, .5);
+  }
+  html body #gallery .gallery-layout__thumbs button:focus-visible { outline: 2px solid #4a1016; outline-offset: 3px; }
+  html body #gallery .gallery-layout__thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  html body #gallery .gallery-layout__nav {
+    grid-area: nav;
+    max-width: 380px !important;
+    padding: 0 !important;
+    margin-top: 22px !important;
+  }
+  /* Roomier lightbox on large screens. */
+  html body .gallery-lightbox__panel { max-width: min(1000px, 92vw) !important; }
+}
+
+@media (min-width: 1100px) {
+  html body #gallery { padding: 120px 48px 128px !important; }
+  html body #gallery::before { inset: 36px; }
+  html body #gallery .gallery-layout {
+    --showcase-w: 480px;
+    --spread-gap: clamp(64px, 8vw, 130px);
+  }
+  html body #gallery .gallery-layout__header h2 { font-size: 64px !important; }
+  html body #gallery .gallery-layout__header p { font-size: 18px !important; }
+  html body #gallery .gallery-layout__caption h3 { font-size: 34px !important; }
+  html body #gallery .gallery-layout__caption p { font-size: 18px !important; }
+}
+
+/* ==========================================================================
+   8. Guest guide — arrival details beside the train ticket
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body #guest-guide > section { padding: 104px 32px 110px !important; }
+  html body #guest-guide .guide-layout {
+    max-width: 1100px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    grid-template-areas:
+      "head head"
+      "getting ticket"
+      "arrival ticket";
+    align-items: center;
+    column-gap: var(--spread-gap);
+    --spread-gap: 36px;
+  }
+  html body #guest-guide .guide-layout__header { grid-area: head; margin-bottom: 40px !important; }
+  html body #guest-guide .guide-layout__getting { grid-area: getting; }
+  html body #guest-guide .guide-layout__arrival { grid-area: arrival; margin-bottom: 0 !important; }
+  html body #guest-guide .guide-layout__ticket {
+    grid-area: ticket;
+    align-self: center;
+    width: 340px !important;
+    left: auto !important;
+    translate: none !important;
+  }
+}
+
+@media (min-width: 1100px) {
+  html body #guest-guide > section { padding: 128px 48px 140px !important; }
+  html body #guest-guide .guide-layout { --spread-gap: clamp(64px, 8vw, 120px); }
+  html body #guest-guide .guide-layout__header { margin-bottom: 64px !important; }
+  html body #guest-guide .guide-layout__header h2 { font-size: 62px !important; }
+  html body #guest-guide .guide-layout__header p:last-child { font-size: 18px !important; max-width: 440px !important; }
+  /* Scale the phone-sized blocks proportionally instead of re-tuning every label. */
+  html body #guest-guide .guide-layout__getting,
+  html body #guest-guide .guide-layout__arrival { zoom: 1.18; }
+  html body #guest-guide .guide-layout__ticket { width: 360px !important; zoom: 1.22; }
+}
+
+/* ==========================================================================
+   9. Thank-you footer (desktop) — a wide temple-gateway scene built from
+   pieces of the phone artwork so it has no panel edges:
+     · golden arch with hanging diyas spanning the top (transparent PNG art)
+     · the message centred beneath the arch
+     · the lotus diya (footer-diya-lotus.webp, feathered crop of
+       ornate-gold-diya-arch-bg.webp) resting on a full-width gold strip
+       (footer-strip-tile.webp, seamless, detrended per row)
+   ========================================================================== */
+@media (min-width: 900px) {
+  html body footer.thank-you-footer {
+    --fh: clamp(780px, 100svh, 940px);
+    --strip-h: calc(var(--fh) * .072);
+    --strip-w: calc(var(--strip-h) * 247 / 80);
+    --torana-w: min(1180px, 90vw);
+    --lotus-w: min(640px, 46vw, 66svh);
+    aspect-ratio: auto !important;
+    height: var(--fh);
+    background:
+      url('/Golden%20Ornamental%20Arch%20with%20Hanging%20Diyas.webp') center 0 / var(--torana-w) auto no-repeat,
+      url('/footer-diya-lotus.webp') center bottom calc(var(--strip-h) - 2px) / var(--lotus-w) auto no-repeat,
+      url('/footer-strip-tile.webp') center bottom / var(--strip-w) var(--strip-h) repeat-x,
+      radial-gradient(ellipse 42% 50% at 50% 66%, rgba(255, 246, 232, .95) 0%, rgba(255, 246, 232, 0) 72%),
+      linear-gradient(180deg, #fbeedd 0%, rgb(252, 232, 209) 45%, rgb(252, 229, 203) 100%) !important;
+  }
+  /* Faint gold lattice on the outer walls, clear around the message. */
+  html body footer.thank-you-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 var(--strip-h);
+    pointer-events: none;
+    opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23a5762f' stroke-width='1'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Cpath d='M28 18 C31 23 31 25 28 28 C25 25 25 23 28 18 Z M28 38 C31 33 31 31 28 28 C25 31 25 33 28 38 Z M18 28 C23 25 25 25 28 28 C25 31 23 31 18 28 Z M38 28 C33 25 31 25 28 28 C31 31 33 31 38 28 Z'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image: radial-gradient(ellipse 62% 75% at 50% 50%, transparent 40%, #000 85%);
+    mask-image: radial-gradient(ellipse 62% 75% at 50% 50%, transparent 40%, #000 85%);
+  }
+  html body footer.thank-you-footer::after { content: none; }
+
+  html body footer.thank-you-footer .thank-you-footer__inner {
+    max-width: 520px !important;
+    justify-content: flex-start !important;
+    padding-top: clamp(150px, calc(var(--torana-w) * .158), 190px) !important;
+    padding-bottom: 0 !important;
+  }
+  html body footer.thank-you-footer .thank-you-footer__inner > p:first-child { font-size: 13px !important; }
+  html body footer.thank-you-footer h2 { font-size: 70px !important; }
+  html body footer.thank-you-footer .thank-you-footer__inner > p:nth-of-type(2) {
+    font-size: 21px !important;
+    max-width: 380px !important;
+  }
+  html body footer.thank-you-footer .thank-you-footer__inner > div:last-of-type p { font-size: 34px !important; }
+  html body footer.thank-you-footer .thank-you-footer__inner > p:last-child { font-size: 17px !important; }
+}
+
+/* ==========================================================================
+   Refinements
+   ========================================================================== */
+/* Tablet (768–1099): keep each name on one line inside the arch cards. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  html body #parents.family-story > .fam-spread__layout { column-gap: 12px; padding-inline: 20px !important; }
+  html body #parents .fam-spread__and { width: 92px !important; }
+  html body #parents .fam-spread__person { padding: 52px 14px 40px; }
+  html body #parents .fam-spread__person h3 { font-size: 33px !important; white-space: nowrap; }
+  html body #parents .fam-spread__person p { font-size: 15.5px !important; }
+}
+
+/* ==========================================================================
+   10. Opening screen (desktop) — the temple door stands in a lamp-lit
+   maroon hall, flanked by the couple's names and hanging diyas.
+   ========================================================================== */
+.temple-intro__flank,
+.temple-intro__diya { display: none; }
+
+@media (min-width: 900px) {
+  html body .temple-intro {
+    --stage-w: min(100vw, 56.28svh);
+    --side-w: calc((100vw - var(--stage-w)) / 2);
+    --diya-w: clamp(64px, 5.4vw, 104px);
+    background:
+      radial-gradient(ellipse 30% 62% at 50% 52%, rgba(226, 150, 72, .30), transparent 72%),
+      radial-gradient(ellipse 120% 95% at 50% 50%, #4d1b13 0%, #2e0f09 55%, #1a0704 100%);
+  }
+  /* Faint gold lattice on the hall walls, fading out towards the door. */
+  html body .temple-intro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: .1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23e9c98f' stroke-width='1'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Cpath d='M28 18 C31 23 31 25 28 28 C25 25 25 23 28 18 Z M28 38 C31 33 31 31 28 28 C25 31 25 33 28 38 Z M18 28 C23 25 25 25 28 28 C25 31 23 31 18 28 Z M38 28 C33 25 31 25 28 28 C31 31 33 31 38 28 Z'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='1.6' fill='%23e9c98f'/%3E%3Ccircle cx='56' cy='0' r='1.6' fill='%23e9c98f'/%3E%3Ccircle cx='0' cy='56' r='1.6' fill='%23e9c98f'/%3E%3Ccircle cx='56' cy='56' r='1.6' fill='%23e9c98f'/%3E%3C/svg%3E");
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, transparent 25%, #000 75%);
+    mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, transparent 25%, #000 75%);
+    transition: opacity .6s;
+  }
+  html body .temple-intro__stage {
+    z-index: 1;
+    box-shadow:
+      0 0 0 1px rgba(233, 201, 143, .28),
+      0 0 110px rgba(255, 176, 92, .2),
+      0 40px 120px rgba(0, 0, 0, .65);
+  }
+  html body .temple-intro__flank {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: var(--side-w);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    transform: translateY(-36%);
+    text-align: center;
+    pointer-events: none;
+    transition: opacity .6s ease, transform .8s ease;
+  }
+  html body .temple-intro__flank--left { left: 0; }
+  html body .temple-intro__flank--right { right: 0; }
+  html body .temple-intro__flank-role {
+    font: 600 12px/1 'Cinzel', serif;
+    letter-spacing: .42em;
+    margin-right: -.42em;
+    text-transform: uppercase;
+    color: #d9b26a;
+  }
+  html body .temple-intro__flank-name {
+    padding: 0 .15em .1em;
+    font: 400 clamp(40px, 4.4vw, 80px)/1.15 'Daustley', 'Great Vibes', cursive;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #fff1cc 0%, #ecc777 55%, #b98a3e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 10px rgba(20, 4, 2, .65));
+  }
+  html body .temple-intro__flank-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 150px;
+  }
+  html body .temple-intro__flank-rule::before,
+  html body .temple-intro__flank-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(233, 201, 143, .8));
+  }
+  html body .temple-intro__flank-rule::after { transform: scaleX(-1); }
+  html body .temple-intro__flank-rule i {
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    border: 1px solid #e9c98f;
+  }
+  html body .temple-intro__diya {
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    display: block;
+    width: var(--diya-w);
+    height: auto;
+    pointer-events: none;
+    transform-origin: 50% 0;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45));
+    animation: temple-diya-sway 6s ease-in-out infinite;
+    transition: opacity .6s ease;
+  }
+  html body .temple-intro__diya--left { left: calc(var(--side-w) * .5 - var(--diya-w) / 2); }
+  html body .temple-intro__diya--right {
+    right: calc(var(--side-w) * .5 - var(--diya-w) / 2);
+    scale: -1 1;
+    animation-delay: -3s;
+  }
+  html body .temple-intro--opening::before,
+  html body .temple-intro--opening .temple-intro__diya { opacity: 0; }
+  html body .temple-intro--opening .temple-intro__flank { opacity: 0; transform: translateY(-40%); }
+}
+@keyframes temple-diya-sway {
+  0%, 100% { rotate: -1.6deg; }
+  50% { rotate: 1.6deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .temple-intro__diya { animation: none; }
+}
+
+/* Hero: settle slightly zoomed so the artwork's gold edge pillars stay out of frame. */
+@media (min-width: 900px) {
+  html body .invitation-hero.hero-v2 .invitation-hero__photo {
+    transform: scale(1.24);
+    transform-origin: 50% 80%;
+  }
+  html body .invitation-hero.hero-v2.hero-v2--opened .invitation-hero__photo { transform: scale(1.09); }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  html body .invitation-hero.hero-v2 .invitation-hero__photo,
+  html body .invitation-hero.hero-v2.hero-v2--opened .invitation-hero__photo { transform: scale(1.09); }
+}
+
+/* Very wide screens: let the gratitude text column grow with the canvas. */
+@media (min-width: 1600px) {
+  html body #invitation-note.hidden-invite header h2 { font-size: 76px !important; }
+  html body #invitation-note.hidden-invite header > p { font-size: 14px !important; }
+  html body #invitation-note .gratitude-message-card {
+    max-width: 500px !important;
+    height: 314px !important;
+  }
+  html body #invitation-note .gratitude-message-card .gratitude-opened p { font-size: 19px !important; max-width: 380px !important; }
+}
+
+/* ==========================================================================
+   11. Engagement & Reception, v2 — two halves (card + details column, see
+   section 19), card sized to the screen height so it is never cropped.
+   Overrides sections 5 and 6 above.
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body .engagement-stage,
+  html body .reception-invitation {
+    position: relative;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 0 !important;
+    min-height: 0;
+    padding: 80px 0 !important;
+    overflow: hidden;
+  }
+  html body .engagement-stage {
+    background:
+      radial-gradient(ellipse 34% 55% at 25% 50%, rgba(150, 46, 46, .5), transparent 72%),
+      linear-gradient(180deg, #48141b 0%, #3d1017 50%, #380f17 100%) !important;
+  }
+  html body .reception-invitation {
+    background:
+      radial-gradient(ellipse 34% 55% at 75% 50%, rgba(140, 32, 46, .5), transparent 72%),
+      linear-gradient(180deg, #380f17 0%, #320b12 100%) !important;
+  }
+
+  /* Cards sit in the other half, sized so they always fit. */
+  html body .engagement-stage .engagement-moment {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 1;
+    width: min(44vw, 380px);
+  }
+  html body .reception-invitation .reception-invitation__canvas {
+    grid-column: 2;
+    grid-row: 1;
+    z-index: 1;
+    width: min(42vw, 340px);
+  }
+}
+
+/* Desktop: one screen per spread; the card height follows the window height. */
+@media (min-width: 1100px) {
+  html body .engagement-stage,
+  html body .reception-invitation {
+    min-height: min(100svh, 1080px);
+    padding: 7svh 0 !important;
+  }
+  html body .engagement-stage .engagement-moment { width: min(500px, 38vw, calc(86svh * 9 / 16)); }
+  html body .reception-invitation .reception-invitation__canvas { width: min(470px, 36vw, 43svh); }
+}
+
+/* ==========================================================================
+   12. Our Families, v2 — slim portrait arches with a double gold frame and a
+   finial, a tall calligraphic "and" on a gold axis between them.
+   Overrides section 3 and the tablet refinements above.
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body #parents.family-story > .fam-spread__layout {
+    --card-w: 330px;
+    --card-h: 400px;
+    grid-template-columns: minmax(0, var(--card-w)) auto minmax(0, var(--card-w));
+    justify-content: center;
+    align-items: stretch;
+    column-gap: 18px;
+    padding: 130px 24px 110px !important;
+  }
+  html body #parents .fam-spread__header { margin-bottom: 46px !important; }
+  html body #parents .fam-spread__person {
+    position: relative;
+    min-height: var(--card-h);
+    padding: 92px 22px 46px !important;
+    justify-content: center;
+    border: 1px solid rgba(197, 160, 89, .65) !important;
+    border-radius: 999px 999px 22px 22px !important;
+    background: linear-gradient(180deg, rgba(255, 252, 246, .95) 0%, rgba(255, 248, 236, .88) 100%) !important;
+    box-shadow:
+      inset 0 0 0 9px rgba(255, 252, 246, .75),
+      inset 0 0 0 10px rgba(197, 160, 89, .42),
+      0 34px 60px -34px rgba(90, 40, 20, .5) !important;
+  }
+  /* Gold finial on the crown of each arch. */
+  html body #parents .fam-spread__person::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translateX(-50%) rotate(45deg);
+    background: linear-gradient(135deg, #f6e3b0, #b98a3e);
+    box-shadow: 0 2px 6px rgba(90, 40, 20, .3);
+  }
+  /* Fine gold rule with a diamond under each name. */
+  html body #parents .fam-spread__person h3::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 10px;
+    margin: 8px auto 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' viewBox='0 0 120 10'%3E%3Cdefs%3E%3ClinearGradient id='l' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23c5a059' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23c5a059'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='4.5' width='50' height='1' fill='url(%23l)'/%3E%3Crect x='70' y='4.5' width='50' height='1' fill='url(%23l)' transform='rotate(180 95 5)'/%3E%3Cpath d='M60 1 L64 5 L60 9 L56 5 Z' fill='%23c5a059'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  /* Calligraphic "and" on a vertical gold axis (replaces the phone's horizontal SVG). */
+  html body #parents .fam-spread__and {
+    width: 96px !important;
+    align-self: stretch !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, transparent 8%, rgba(197, 160, 89, .75) 32%, rgba(197, 160, 89, .75) 68%, transparent 92%) center / 1px 100% no-repeat;
+  }
+  html body #parents .fam-spread__and svg { display: none; }
+  html body #parents .fam-spread__and::before {
+    content: 'and';
+    padding: 14px 8px 24px;
+    font: 400 56px/1 'Great Vibes', cursive;
+    color: #5a121c;
+    background: radial-gradient(closest-side, rgba(251, 243, 228, .97) 62%, rgba(251, 243, 228, 0));
+  }
+}
+
+@media (min-width: 1100px) {
+  html body #parents.family-story > .fam-spread__layout {
+    --card-w: 400px;
+    --card-h: 470px;
+    column-gap: 30px;
+    padding: 150px 48px 130px !important;
+  }
+  html body #parents .fam-spread__person { padding: 110px 30px 54px !important; }
+  html body #parents .fam-spread__person h3 { font-size: 42px !important; white-space: nowrap; }
+  html body #parents .fam-spread__and { width: 130px !important; }
+  html body #parents .fam-spread__and::before { font-size: 70px; }
+}
+/* index.css locks .family-story to 100dvh on desktop; let it grow with the cards. */
+@media (min-width: 768px) {
+  html body .shared-family-background #parents.family-story { height: auto !important; }
+}
+
+/* ==========================================================================
+   13. Cards dissolve into the velvet instead of sitting in a rounded
+   "phone" outline. Overrides the outline/radius from sections 5–6.
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body .engagement-stage .engagement-moment,
+  html body .reception-invitation .reception-invitation__canvas {
+    outline: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  /* Arch card: keep the carved pillars crisp, melt the maroon top and fabric hem. */
+  html body .engagement-stage .engagement-moment {
+    -webkit-mask-image:
+      linear-gradient(180deg, transparent 0, #000 7%, #000 90%, transparent 100%),
+      linear-gradient(90deg, transparent 0, #000 2.5%, #000 97.5%, transparent 100%);
+    mask-image:
+      linear-gradient(180deg, transparent 0, #000 7%, #000 90%, transparent 100%),
+      linear-gradient(90deg, transparent 0, #000 2.5%, #000 97.5%, transparent 100%);
+  }
+  /* Reception art is maroon silk at every edge, so it fades out on all sides. */
+  html body .reception-invitation .reception-invitation__canvas {
+    -webkit-mask-image:
+      linear-gradient(180deg, transparent 0, #000 6%, #000 93%, transparent 100%),
+      linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image:
+      linear-gradient(180deg, transparent 0, #000 6%, #000 93%, transparent 100%),
+      linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
+  /* Warm halo behind each card so it reads as lit from within. */
+  html body .engagement-stage::before,
+  html body .reception-invitation::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: min(46vw, 640px);
+    aspect-ratio: 1 / 1.25;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(closest-side, rgba(255, 190, 120, .16), rgba(255, 190, 120, .06) 55%, transparent);
+  }
+  html body .engagement-stage::before { left: 25%; }
+  html body .reception-invitation::before { left: 75%; }
+}
+
+/* ==========================================================================
+   14. Guest guide — travel details on an ivory stationery panel that pairs
+   with the train ticket (same height, same gold framing).
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body #guest-guide .guide-layout {
+    grid-template-rows: auto auto auto;
+    align-items: stretch;
+  }
+  /* The panel is a grid pseudo-element spanning the two left-hand rows. */
+  html body #guest-guide .guide-layout::before {
+    content: '';
+    grid-column: 1;
+    grid-row: 2 / 4;
+    z-index: 0;
+    border: 1.5px solid #d3a54e;
+    border-radius: 22px;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 252, 245, .95), rgba(255, 249, 238, .82) 70%),
+      #fdf4e4;
+    box-shadow:
+      inset 0 0 0 7px rgba(255, 252, 245, .85),
+      inset 0 0 0 8px rgba(197, 155, 75, .45),
+      0 26px 50px -30px rgba(90, 50, 20, .45);
+  }
+  html body #guest-guide .guide-layout__getting,
+  html body #guest-guide .guide-layout__arrival {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    margin: 0 !important;
+  }
+  html body #guest-guide .guide-layout__getting { padding: 34px 34px 10px !important; align-self: end; }
+  html body #guest-guide .guide-layout__arrival { padding: 10px 34px 30px !important; align-self: start; }
+  html body #guest-guide .guide-layout__ticket { align-self: center; }
+}
+@media (min-width: 1100px) {
+  html body #guest-guide .guide-layout__getting { padding: 30px 40px 6px !important; }
+  html body #guest-guide .guide-layout__arrival { padding: 6px 40px 26px !important; }
+}
+@media (min-width: 1100px) {
+  html body #guest-guide .guide-layout__ticket { zoom: 1.3; }
+  html body #guest-guide .guide-layout__getting { padding: 22px 40px 4px !important; }
+  html body #guest-guide .guide-layout__arrival { padding: 4px 40px 18px !important; }
+}
+/* Panel height = ticket height: the left blocks stay a little smaller than the
+   ticket, and the panel's top edge drops below the ticket's "Train options" tab. */
+@media (min-width: 768px) {
+  html body #guest-guide .guide-layout::before { margin: 24px 0 6px; }
+}
+@media (min-width: 1100px) {
+  html body #guest-guide .guide-layout__getting,
+  html body #guest-guide .guide-layout__arrival { zoom: 1.06; }
+  html body #guest-guide .guide-layout__getting { padding: 40px 44px 6px !important; }
+  html body #guest-guide .guide-layout__arrival { padding: 6px 44px 24px !important; }
+  html body #guest-guide .guide-layout::before { margin: 32px 0 8px; }
+}
+/* Ticket: real width instead of CSS zoom (zoom inflated its layout box beyond
+   the drawn frame, so the panel could not match it). Text scaled to suit. */
+@media (min-width: 1100px) {
+  html body #guest-guide .guide-layout__ticket { zoom: 1 !important; width: 440px !important; max-width: none !important; }
+  html body #guest-guide .guide-layout__ticket .text-\[13\.5px\] { font-size: 16.5px; }
+  html body #guest-guide .guide-layout__ticket .text-\[12\.5px\] { font-size: 15px; }
+  html body #guest-guide .guide-layout__ticket .text-\[12px\] { font-size: 14.5px; }
+  html body #guest-guide .guide-layout__ticket .text-\[8\.5px\] { font-size: 10px; }
+  html body #guest-guide .guide-layout::before { margin: 28px 0 6px; }
+}
+/* Align the panel with the ticket's visible frame body (the PNG carries a soft
+   shadow margin and the tab sits above the frame): top ≈ 14%, bottom ≈ 5% of
+   the ticket height. */
+@media (min-width: 768px) {
+  html body #guest-guide .guide-layout::before { margin: 59px 0 21px; }
+}
+@media (min-width: 1100px) {
+  html body #guest-guide .guide-layout::before { margin: 76px 0 27px; }
+  html body #guest-guide .guide-layout__getting { padding-top: 14px !important; }
+  html body #guest-guide .guide-layout__arrival { padding-bottom: 30px !important; }
+}
+/* Tablet: content is taller than the ticket, so the panel fits the content. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  html body #guest-guide .guide-layout::before { margin: 0; }
+  html body #guest-guide .guide-layout__getting { padding-top: 30px !important; }
+  html body #guest-guide .guide-layout__arrival { padding-bottom: 26px !important; }
+}
+@media (min-width: 1100px) {
+  html body #guest-guide .guide-layout__getting { padding-top: 40px !important; }
+  html body #guest-guide .guide-layout__arrival { padding-bottom: 22px !important; }
+}
+
+/* ==========================================================================
+   15. Guest guide background (tablet/desktop) — the phone artwork is a tall
+   portrait that smeared when stretched 2× wide. Wide screens get a vintage
+   travel map of the city (vintage-parchment-map.webp, landscape) toned to
+   sepia under an ivory glow, framed with a fine gold double rule.
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body #guest-guide {
+    background:
+      radial-gradient(ellipse 58% 52% at 50% 50%, rgba(255, 250, 240, .72), rgba(255, 250, 240, .25) 70%, rgba(255, 250, 240, 0)),
+      #fbf0de !important;
+    box-shadow: inset 0 0 140px rgba(176, 124, 62, .12);
+  }
+  html body #guest-guide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('/guide-map-clean.webp') center 42% / cover no-repeat;
+    filter: sepia(.6) saturate(.7) brightness(1.04);
+    opacity: .5;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 180px), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 180px), transparent 100%);
+  }
+  /* Fine gold double rule framing the section, like the gallery above. */
+  html body #guest-guide::after {
+    content: '';
+    position: absolute;
+    inset: 100px 28px 64px;
+    z-index: 0;
+    border: 1px solid rgba(197, 155, 75, .45);
+    border-radius: 14px;
+    outline: 1px solid rgba(197, 155, 75, .22);
+    outline-offset: 6px;
+    pointer-events: none;
+  }
+  html body #guest-guide > section { position: relative; z-index: 1; }
+
+  /* Robust pairing: panel and ticket share the same grid rows, so their outer
+     edges always match whichever is taller (no font-dependent offsets). */
+  html body #guest-guide .guide-layout::before { margin: 0 !important; }
+  html body #guest-guide .guide-layout__getting { padding-top: 34px !important; }
+  html body #guest-guide .guide-layout__arrival { padding-bottom: 30px !important; }
+}
+@media (min-width: 1100px) {
+  html body #guest-guide::after { inset: 104px 36px 70px; }
+  html body #guest-guide .guide-layout__getting { padding-top: 46px !important; }
+  html body #guest-guide .guide-layout__arrival { padding-bottom: 36px !important; }
+}
+/* Desktop: a slightly larger ticket sets the row height, so both columns match. */
+@media (min-width: 1100px) {
+  html body #guest-guide .guide-layout__ticket { width: 480px !important; }
+  html body #guest-guide .guide-layout__ticket .text-\[13\.5px\] { font-size: 18px; }
+  html body #guest-guide .guide-layout__ticket .text-\[12\.5px\] { font-size: 16px; }
+  html body #guest-guide .guide-layout__ticket .text-\[12px\] { font-size: 15.5px; }
+  html body #guest-guide .guide-layout__ticket .text-\[8\.5px\] { font-size: 10.5px; }
+  html body #guest-guide .guide-layout__getting { padding-inline: 32px !important; }
+  html body #guest-guide .guide-layout__arrival { padding-inline: 32px !important; }
+}
+/* Desktop: the 480px ticket (600px box) always out-sizes the left content, so
+   the panel can trim the PNG's soft margins and meet the visible frame body. */
+@media (min-width: 1100px) {
+  html body #guest-guide .guide-layout::before { margin: 76px 0 30px !important; }
+}
+/* Tablet: the header sits higher, so lift the frame's top rule above the eyebrow. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  html body #guest-guide::after { inset: 66px 22px 56px; }
+}
+
+/* ==========================================================================
+   16. Engagement & Reception cards as framed invitations (tablet/desktop).
+   Replaces the soft edge masks of section 13: the phone-only maroon join
+   bands are removed so the real artwork shows edge to edge, and each card
+   gets a square-cornered double gold rule with a lamp-lit drop shadow.
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body .engagement-stage .engagement-moment,
+  html body .reception-invitation .reception-invitation__canvas {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    border: 1px solid #e2c27c !important;
+    border-radius: 0 !important;
+  }
+  html body .engagement-stage .engagement-moment {
+    background: #f6e4c7 url('/engagement-ornate-arch-v3.webp') center / 100% 100% no-repeat !important;
+    box-shadow:
+      0 0 0 6px #43121a,
+      0 0 0 7px rgba(226, 194, 124, .8),
+      0 0 70px rgba(255, 186, 104, .16),
+      0 46px 80px -34px rgba(0, 0, 0, .78) !important;
+  }
+  html body .engagement-stage .engagement-moment::after { content: none !important; }
+
+  html body .reception-invitation .reception-invitation__canvas {
+    box-shadow:
+      0 0 0 6px #330b12,
+      0 0 0 7px rgba(226, 194, 124, .8),
+      0 0 70px rgba(255, 176, 96, .14),
+      0 46px 80px -34px rgba(0, 0, 0, .8) !important;
+  }
+  /* Drop the maroon top bands; the photo now runs cleanly to the top edge. */
+  html body .reception-invitation .reception-invitation__canvas::before,
+  html body .reception-invitation .reception-invitation__canvas::after { content: none !important; }
+  html body .reception-invitation .reception-invitation__original-photo {
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 54%, rgba(0, 0, 0, .7) 68%, rgba(0, 0, 0, .3) 84%, transparent 100%) !important;
+    mask-image: linear-gradient(180deg, #000 0, #000 54%, rgba(0, 0, 0, .7) 68%, rgba(0, 0, 0, .3) 84%, transparent 100%) !important;
+  }
+  html body .reception-invitation .reception-invitation__original-photo::after {
+    background: linear-gradient(180deg, transparent 55%, rgba(65, 14, 22, .32) 80%, #45121a 100%) !important;
+  }
+}
+
+/* ==========================================================================
+   17. Wedding ceremony, desktop spread — the mandapam and date on the left,
+   the details on the right, divided by a fine gold axis. The phone artwork
+   (image.png, portrait) smeared 2.5x when stretched, so the scene is rebuilt
+   from undistorted pieces of it: jasmine (top left), leaf shadows (top
+   right), the brass lamp (bottom left) and the silk (bottom right).
+   ========================================================================== */
+@media (min-width: 900px) {
+  html body #venue {
+    min-height: clamp(760px, 100svh, 940px);
+    background:
+      url('/venue-jasmine.webp') left top / clamp(250px, 24vw, 400px) auto no-repeat,
+      url('/venue-shadows.webp') right top / clamp(190px, 17vw, 270px) auto no-repeat,
+      url('/venue-lamp.webp') left bottom / auto clamp(290px, 42svh, 400px) no-repeat,
+      url('/venue-silk.webp') right bottom / min(620px, 45vw) auto no-repeat,
+      radial-gradient(ellipse 70% 80% at 50% 44%, #feedd5 0%, #fde6ca 55%, #fbdcb9 100%) !important;
+  }
+  /* Bottom join into the engagement maroon: longer and softer on wide screens. */
+  html body #venue > div:last-child {
+    height: 150px !important;
+    background: linear-gradient(to bottom, rgba(72, 20, 27, 0) 0%, rgba(72, 20, 27, .18) 35%, rgba(72, 20, 27, .55) 65%, rgba(72, 20, 27, .88) 88%, #48141b 100%) !important;
+  }
+
+  html body #venue > .venue-spread {
+    max-width: 1060px !important;
+    min-height: inherit;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr repeat(7, auto) 1fr;
+    column-gap: clamp(56px, 6vw, 110px);
+    justify-items: center;
+    align-items: center;
+    padding: 80px 40px 170px !important;
+    /* gold axis between the columns */
+    background: linear-gradient(180deg, transparent 0%, rgba(197, 160, 89, .7) 22%, rgba(197, 160, 89, .7) 78%, transparent 100%) 50% calc(50% - 45px) / 1px 52% no-repeat;
+  }
+  html body #venue > .venue-spread::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 45px);
+    width: 9px;
+    height: 9px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: #c5a059;
+    box-shadow: 0 0 0 4px #fdeacf, 0 0 0 5px rgba(197, 160, 89, .55);
+  }
+  html body #venue > .venue-spread > * { grid-column: 2; }
+  html body #venue > .venue-spread > :nth-child(1) { grid-row: 2; }
+  html body #venue > .venue-spread > :nth-child(2) { grid-row: 3; }
+  html body #venue > .venue-spread > :nth-child(3) { grid-row: 4; }
+  html body #venue > .venue-spread > :nth-child(5) { grid-row: 5; }
+  html body #venue > .venue-spread > :nth-child(6) { grid-row: 6; }
+  html body #venue > .venue-spread > :nth-child(7) { grid-row: 7; }
+  html body #venue > .venue-spread > :nth-child(8) { grid-row: 8; margin-bottom: 0 !important; }
+
+  /* Left column: the mandapam with the date in its lotus halo, enlarged. */
+  html body #venue .venue-spread__art {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    margin: 0 !important;
+    width: 100%;
+    max-width: 500px;
+  }
+  html body #venue .venue-spread__art::before {
+    content: '';
+    position: absolute;
+    inset: -6% -10% 4%;
+    background: radial-gradient(closest-side, rgba(255, 249, 236, .95), rgba(255, 246, 228, .55) 55%, rgba(255, 246, 228, 0));
+    pointer-events: none;
+  }
+  html body #venue .venue-spread__art > div { max-width: none !important; }
+  html body #venue .venue-spread__art .absolute > span:nth-child(1),
+  html body #venue .venue-spread__art .absolute > span:nth-child(3) {
+    font-size: clamp(12px, 1.15vw, 15px) !important;
+  }
+  html body #venue .venue-spread__art .absolute > span:nth-child(2) {
+    font-size: clamp(84px, 8.4vw, 112px) !important;
+  }
+
+  /* Right column typography. */
+  html body #venue .venue-spread > h2 { font-size: clamp(44px, 4.4vw, 58px) !important; }
+  html body #venue .venue-spread > h2::before {
+    content: '';
+    display: block;
+    width: 200px;
+    height: 64px;
+    margin: 0 auto 6px;
+    background: url('/venue-ornament.webp') center / contain no-repeat;
+  }
+  html body #venue .venue-spread > :nth-child(2) { width: 150px !important; margin-block: 14px !important; }
+  html body #venue .venue-spread > :nth-child(3) {
+    font-size: clamp(17px, 1.45vw, 20px) !important;
+    max-width: 330px !important;
+  }
+  html body #venue .venue-spread > :nth-child(5) { margin-top: 34px !important; }
+  html body #venue .venue-spread > :nth-child(5) h4 { font-size: clamp(26px, 2.4vw, 32px) !important; }
+  html body #venue .venue-spread > :nth-child(5) p { font-size: clamp(13px, 1.1vw, 15px) !important; }
+  html body #venue .venue-spread > :nth-child(6) { width: 170px !important; margin-block: 24px !important; }
+  html body #venue .venue-spread > :nth-child(7) > p { font-size: clamp(10.5px, .9vw, 12px) !important; }
+  html body #venue .venue-spread > :nth-child(7) h4 { font-size: clamp(32px, 3.1vw, 42px) !important; }
+  html body #venue .venue-spread > :nth-child(7) address { font-size: clamp(16px, 1.3vw, 18px) !important; }
+  html body #venue .venue-spread > :nth-child(8) { margin-top: 30px !important; }
+  html body #venue .venue-spread > :nth-child(8) a { padding: 15px 38px !important; }
+  html body #venue .venue-spread > :nth-child(8) a > span { font-size: 13.5px !important; }
+}
+
+/* ==========================================================================
+   18. Guest guide -> Thank you: one continuous ivory ground. The phone's
+   divider band is dropped, the guide's vignette runs down the sides only and
+   fades to the footer's top colour, and the footer's chains and lattice fade
+   in from above instead of starting at a hard edge.
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body #guest-guide > div[aria-hidden="true"]:last-child { display: none !important; }
+  html body #guest-guide {
+    background:
+      linear-gradient(180deg, rgba(252, 238, 220, 0) calc(100% - 220px), #fceedc 100%),
+      radial-gradient(ellipse 58% 52% at 50% 50%, rgba(255, 250, 240, .72), rgba(255, 250, 240, .25) 70%, rgba(255, 250, 240, 0)),
+      #fbf0de !important;
+    box-shadow:
+      inset 150px 0 150px -150px rgba(176, 124, 62, .14),
+      inset -150px 0 150px -150px rgba(176, 124, 62, .14) !important;
+  }
+  /* Map fades out well above the join. */
+  html body #guest-guide::before {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 300px), transparent calc(100% - 70px));
+    mask-image: linear-gradient(180deg, transparent 0, #000 140px, #000 calc(100% - 300px), transparent calc(100% - 70px));
+  }
+  /* Tablet footer artwork: dissolve its top edge into the guide ivory. */
+  html body footer.thank-you-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 90px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, #fceedc 0%, rgba(252, 238, 220, .6) 45%, rgba(252, 238, 220, 0) 100%);
+  }
+  html body footer.thank-you-footer {
+    box-shadow:
+      inset 150px 0 150px -150px rgba(176, 124, 62, .14),
+      inset -150px 0 150px -150px rgba(176, 124, 62, .14);
+  }
+}
+@media (min-width: 900px) {
+  /* The arch drops 60px so its chains can fade in from above the crown. */
+  html body footer.thank-you-footer {
+    --arch-top: 60px;
+    --fh: clamp(840px, calc(100svh + 60px), 1000px);
+  }
+  html body footer.thank-you-footer .thank-you-footer__inner {
+    padding-top: calc(clamp(150px, calc(var(--torana-w) * .158), 190px) + var(--arch-top)) !important;
+  }
+  html body footer.thank-you-footer {
+    background:
+      linear-gradient(180deg, #fceedc 0, #fceedc 40px, rgba(252, 238, 220, .7) 70px, rgba(252, 238, 220, 0) 115px),
+      url('/Golden%20Ornamental%20Arch%20with%20Hanging%20Diyas.webp') center var(--arch-top) / var(--torana-w) auto no-repeat,
+      url('/footer-diya-lotus.webp') center bottom calc(var(--strip-h) - 2px) / var(--lotus-w) auto no-repeat,
+      url('/footer-strip-tile.webp') center bottom / var(--strip-w) var(--strip-h) repeat-x,
+      radial-gradient(ellipse 42% 50% at 50% 66%, rgba(255, 246, 232, .95) 0%, rgba(255, 246, 232, 0) 72%),
+      linear-gradient(180deg, #fceedc 0%, rgb(252, 232, 209) 45%, rgb(252, 229, 203) 100%) !important;
+  }
+  /* Restore the lattice (section 9) and let it fade in from the top too. */
+  html body footer.thank-you-footer::before {
+    inset: 0 0 var(--strip-h);
+    height: auto;
+    z-index: auto;
+    opacity: .07;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23a5762f' stroke-width='1'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Cpath d='M28 18 C31 23 31 25 28 28 C25 25 25 23 28 18 Z M28 38 C31 33 31 31 28 28 C25 31 25 33 28 38 Z M18 28 C23 25 25 25 28 28 C25 31 23 31 18 28 Z M38 28 C33 25 31 25 28 28 C31 31 33 31 38 28 Z'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image:
+      radial-gradient(ellipse 62% 75% at 50% 50%, transparent 40%, #000 85%),
+      linear-gradient(180deg, transparent 0, #000 220px);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(ellipse 62% 75% at 50% 50%, transparent 40%, #000 85%),
+      linear-gradient(180deg, transparent 0, #000 220px);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 1600px) {
+  html body #venue > .venue-spread { max-width: 1220px !important; }
+  html body #venue .venue-spread__art { max-width: 580px; }
+  html body #venue .venue-spread__art .absolute > span:nth-child(2) { font-size: 128px !important; }
+  html body #venue .venue-spread__art .absolute > span:nth-child(1),
+  html body #venue .venue-spread__art .absolute > span:nth-child(3) { font-size: 16.5px !important; }
+  html body #venue .venue-spread > h2 { font-size: 66px !important; }
+  html body #venue .venue-spread > :nth-child(3) { font-size: 21px !important; max-width: 360px !important; }
+  html body #venue .venue-spread > :nth-child(5) h4 { font-size: 35px !important; }
+  html body #venue .venue-spread > :nth-child(7) h4 { font-size: 46px !important; }
+}
+
+/* ==========================================================================
+   19. Engagement & Reception details column (tablet/desktop) — replaces the
+   companion photos. Ivory and gold type on the velvet, inside a fine gold
+   arch outline that echoes the hero; date, time and venue as an engraved
+   list; directions + save-the-date actions.
+   ========================================================================== */
+@media (min-width: 768px) {
+  html body .spread-details {
+    position: relative;
+    z-index: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(400px, calc(100% - 48px));
+    padding: 64px 30px 34px;
+    text-align: center;
+    color: #f6e7cc;
+  }
+  html body .engagement-stage__details { grid-column: 2; }
+  html body .reception-invitation__details { grid-column: 1; }
+
+  /* Double gold arch outline, fading out toward the foot. */
+  html body .spread-details::before,
+  html body .spread-details::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(226, 194, 124, .42);
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  }
+  html body .spread-details::before {
+    background: radial-gradient(ellipse 70% 45% at 50% 30%, rgba(255, 196, 128, .08), transparent 75%);
+  }
+  html body .spread-details::after {
+    inset: 9px;
+    border-color: rgba(226, 194, 124, .2);
+  }
+
+  html body .spread-details__eyebrow {
+    margin: 0;
+    font: 600 10.5px/1.4 'Cinzel', serif;
+    letter-spacing: .34em;
+    margin-right: -.34em;
+    text-transform: uppercase;
+    color: #d9b46a;
+  }
+  html body .spread-details__title {
+    margin: 10px 0 0;
+    font: 500 46px/1 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -.01em;
+    color: #fbefd8;
+  }
+  html body .spread-details__title em {
+    display: block;
+    margin-top: -2px;
+    font: 400 40px/1.1 'Great Vibes', cursive;
+    letter-spacing: 0;
+    color: #e2c27c;
+  }
+  html body .spread-details__rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 130px;
+    margin: 16px 0 14px;
+  }
+  html body .spread-details__rule span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #c9a45c); }
+  html body .spread-details__rule span:last-child { transform: scaleX(-1); }
+  html body .spread-details__rule i { width: 6px; height: 6px; transform: rotate(45deg); background: #d9b46a; }
+  html body .spread-details__intro {
+    margin: 0;
+    font: italic 400 17px/1.45 'Cormorant Garamond', Georgia, serif;
+    color: #e8d4b4;
+  }
+
+  /* Engraved list: icon medallion | label over value. */
+  html body .spread-details__rows {
+    width: 100%;
+    margin: 24px 0 0;
+    border-top: 1px solid rgba(226, 194, 124, .28);
+  }
+  html body .spread-details__row {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    align-items: center;
+    padding: 12px 4px;
+    text-align: left;
+    border-bottom: 1px solid rgba(226, 194, 124, .28);
+  }
+  html body .spread-details__icon {
+    grid-row: 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(226, 194, 124, .6);
+    box-shadow: inset 0 0 0 3px rgba(60, 12, 20, .9), inset 0 0 0 4px rgba(226, 194, 124, .25);
+    color: #e2c27c;
+  }
+  html body .spread-details__icon svg { width: 19px; height: 19px; }
+  html body .spread-details__row dt {
+    align-self: end;
+    font: 600 9.5px/1.3 'Cinzel', serif;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: #c9a45c;
+  }
+  html body .spread-details__row dd {
+    align-self: start;
+    margin: 3px 0 0;
+    font: 600 19px/1.25 'Cormorant Garamond', Georgia, serif;
+    color: #fbefd8;
+  }
+  html body .spread-details__row dd small {
+    display: block;
+    margin-top: 1px;
+    font: italic 400 14.5px/1.3 'Cormorant Garamond', Georgia, serif;
+    color: #d8c09c;
+  }
+
+  html body .spread-details__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  html body .spread-details__actions a {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 22px;
+    border: 1px solid rgba(226, 194, 124, .75);
+    border-radius: 999px;
+    font: 700 10.5px/1 'Cinzel', serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #f6e4c0;
+    text-decoration: none;
+    transition: background-color .2s, color .2s, transform .2s;
+  }
+  html body .spread-details__actions a:hover { background: rgba(226, 194, 124, .12); transform: translateY(-1px); }
+  html body .spread-details__actions a.is-primary {
+    border-color: #f1d79c;
+    background: linear-gradient(135deg, #f3dca0 0%, #d5ab5e 50%, #f0d593 100%);
+    color: #4a0e17;
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6);
+  }
+  html body .spread-details__actions a.is-primary:hover { filter: brightness(1.06); }
+  html body .spread-details__actions a:focus-visible { outline: 2px solid #e2c27c; outline-offset: 3px; }
+
+  html body .spread-details__closing {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 0;
+    font: italic 400 17px/1.3 'Cormorant Garamond', Georgia, serif;
+    color: #e2c27c;
+  }
+  html body .spread-details__closing::before,
+  html body .spread-details__closing::after { content: ''; width: 34px; height: 1px; background: rgba(226, 194, 124, .6); }
+}
+
+@media (min-width: 1100px) {
+  html body .spread-details { width: min(500px, calc(100% - 80px)); padding: clamp(46px, 7.4svh, 84px) 34px 30px; }
+  html body .spread-details__eyebrow { font-size: 12px; }
+  html body .spread-details__title { font-size: clamp(46px, 6.6svh, 66px); }
+  html body .spread-details__title em { font-size: clamp(40px, 5.8svh, 58px); }
+  html body .spread-details__rule { margin: clamp(12px, 2svh, 22px) 0 clamp(10px, 1.7svh, 18px); }
+  html body .spread-details__intro { font-size: clamp(17px, 2.4svh, 21px); }
+  html body .spread-details__rows { margin-top: clamp(16px, 2.6svh, 32px); }
+  html body .spread-details__row { padding: clamp(8px, 1.4svh, 16px) 6px; grid-template-columns: 46px 1fr; column-gap: 18px; }
+  html body .spread-details__icon { width: 46px; height: 46px; }
+  html body .spread-details__icon svg { width: 21px; height: 21px; }
+  html body .spread-details__row dt { font-size: 10.5px; }
+  html body .spread-details__row dd { font-size: clamp(20px, 2.9svh, 23px); }
+  html body .spread-details__row dd small { font-size: 16px; }
+  html body .spread-details__actions { margin-top: clamp(16px, 2.6svh, 32px); gap: 12px; }
+  html body .spread-details__actions a { padding: 14px 24px; font-size: 11px; letter-spacing: .17em; }
+  html body .spread-details__closing { margin-top: clamp(12px, 2svh, 26px); font-size: 19px; }
+}
+/* Wide screens: keep the card and its details as one composed pair. */
+@media (min-width: 1100px) {
+  html body .engagement-stage,
+  html body .reception-invitation {
+    grid-template-columns: minmax(0, 640px) minmax(0, 640px);
+    justify-content: center;
+  }
+  html body .engagement-stage::before { left: calc(50% - min(25vw, 320px)); }
+  html body .reception-invitation::before { left: calc(50% + min(25vw, 320px)); }
+}
+@media (min-width: 1600px) {
+  html body .spread-details { width: min(540px, calc(100% - 80px)); }
+  html body .spread-details__eyebrow { font-size: 13px; }
+  html body .spread-details__title { font-size: 76px; }
+  html body .spread-details__title em { font-size: 64px; }
+  html body .spread-details__intro { font-size: 23px; }
+  html body .spread-details__row { padding: 18px 6px; grid-template-columns: 52px 1fr; column-gap: 20px; }
+  html body .spread-details__icon { width: 52px; height: 52px; }
+  html body .spread-details__icon svg { width: 23px; height: 23px; }
+  html body .spread-details__row dt { font-size: 11.5px; }
+  html body .spread-details__row dd { font-size: 25px; }
+  html body .spread-details__row dd small { font-size: 17px; }
+  html body .spread-details__actions a { padding: 16px 28px; font-size: 12px; }
+}
+
+/* Full-screen entrance artwork for desktop and tablet. */
+.temple-intro__hall { display: none; }
+@media (min-width: 600px) and (min-aspect-ratio: 4/3) {
+  html body .temple-intro { background: #39130a; }
+  .temple-intro__hall {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity .9s ease, transform 1.4s ease;
+  }
+  .temple-intro__hall img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  html body .temple-intro::before,
+  html body .temple-intro__diya,
+  html body .temple-intro__flank,
+  html body .temple-intro__door,
+  html body .temple-intro__arch { display: none; }
+  html body .temple-intro__stage {
+    width: min(72vw, 620px, 105svh);
+    height: var(--app-h, 100svh);
+    background: transparent;
+    box-shadow: none;
+    z-index: 1;
+    overflow: visible;
+  }
+  html body .temple-intro__content {
+    top: 51%;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+  }
+  html body .temple-intro__eyebrow { font-size: clamp(10px, 2.2cqw, 13px); }
+  html body .temple-intro__content h1 { font-size: clamp(38px, 10cqw, 64px); }
+  html body .temple-intro__subtitle { font-size: clamp(20px, 4.6cqw, 28px); }
+  html body .temple-intro__date { font-size: clamp(23px, 5.2cqw, 30px); margin-top: 4cqw; }
+  html body .temple-intro__button {
+    min-height: 48px;
+    min-width: 0;
+    width: clamp(230px, 54cqw, 300px);
+    padding: 16px 24px;
+    margin-top: 5cqw;
+    gap: 16px;
+  }
+  html body .temple-intro__button-label { font-size: 12px; }
+  html body .temple-intro--opening { background: transparent; }
+  .temple-intro--opening .temple-intro__hall { opacity: 0; transform: scale(1.08); }
+  html body .temple-intro--opening .temple-intro__content { transform: translateY(calc(-50% - 12px)); }
+}
+@media (max-aspect-ratio: 4/3) {
+  html body .temple-intro { background: #4c200e; }
+  html body .temple-intro::before,
+  html body .temple-intro__flank,
+  html body .temple-intro__diya { display: none; }
+  html body .temple-intro__stage { width: 100%; height: var(--app-h, 100svh); box-shadow: none; }
+  html body .temple-intro__content h1 { font-size: clamp(32px, 9cqw, 64px); }
+  html body .temple-intro__eyebrow { font-size: clamp(9px, 2.3cqw, 15px); }
+  html body .temple-intro__subtitle { font-size: clamp(18px, 4.3cqw, 30px); }
+  html body .temple-intro__date { font-size: clamp(20px, 4.8cqw, 32px); }
+  html body .temple-intro__button { min-height: 44px; }
+  html body .temple-intro--opening { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .temple-intro__hall { transition: none; }
+}
+
+/* Maroon-to-ivory handoff into the family artwork. */
+html body .shared-family-background {
+  margin-top: -48px;
+}
+html body .shared-family-background #parents.family-story {
+  -webkit-mask-image: none;
+  mask-image: none;
+  isolation: isolate;
+}
+html body .shared-family-background #parents.family-story::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(108px, 13vw, 140px);
+  z-index: 1;
+  opacity: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    #1a0307 0%,
+    rgba(26, 3, 7, .99) 8%,
+    rgba(45, 10, 14, .90) 25%,
+    rgba(83, 32, 27, .66) 44%,
+    rgba(143, 83, 44, .32) 64%,
+    rgba(197, 148, 81, .09) 82%,
+    rgba(26, 3, 7, 0) 100%);
+}
+html body #parents.family-story > .fam-spread__layout {
+  padding-top: clamp(140px, 16vw, 175px) !important;
+}
+
+/* Balanced family cards: matching rows, gentler arches and legible details. */
+@media (min-width: 768px) {
+  html body #parents.family-story > .fam-spread__layout {
+    --card-w: 380px;
+    grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr);
+    max-width: 1040px !important;
+    column-gap: clamp(12px, 2vw, 28px);
+    padding-inline: clamp(24px, 4vw, 48px) !important;
+  }
+  html body #parents .fam-spread__person {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 32px 78px 28px minmax(78px, auto) 28px;
+    align-content: start;
+    justify-items: center;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    min-height: 0;
+    margin: 0;
+    padding: 80px clamp(18px, 2.2vw, 30px) 38px !important;
+    border-radius: 48% 48% 14px 14px !important;
+    border-color: #cba46099 !important;
+    background: linear-gradient(160deg, #fffcf6f5, #fcf2e0f0) !important;
+    box-shadow: inset 0 0 0 7px #fffbf280, inset 0 0 0 8px #c5a05940, 0 18px 36px -24px #653b2d66 !important;
+  }
+  html body #parents .fam-spread__person > svg {
+    width: 172px;
+    height: 32px;
+    margin: 0;
+  }
+  html body #parents .fam-spread__person h3 {
+    font-size: clamp(29px, 3.2vw, 38px) !important;
+    font-weight: 600;
+    line-height: 1.15;
+    white-space: normal;
+    text-wrap: balance;
+    margin: 0;
+  }
+  html body #parents .fam-spread__person h3::after { margin-top: 12px; width: 108px; }
+  html body #parents .fam-spread__person > p { margin: 0; text-wrap: balance; }
+  html body #parents .fam-spread__person > p:nth-of-type(1) {
+    font-size: 17px !important;
+    color: #8d5a48;
+  }
+  html body #parents .fam-spread__person > p:nth-of-type(2) {
+    font-size: clamp(17px, 1.8vw, 20px) !important;
+    line-height: 1.55;
+    font-weight: 600;
+    color: #43201d;
+  }
+  html body #parents .fam-spread__person > p:last-child {
+    font-size: clamp(14px, 1.45vw, 16px) !important;
+    line-height: 1.4;
+    font-weight: 500;
+    color: #8b683d;
+  }
+  html body #parents .fam-spread__person::before { width: 10px; height: 10px; top: -5px; }
+  html body #parents .fam-spread__and {
+    width: 76px !important;
+    background-size: 1px 70%;
+  }
+  html body #parents .fam-spread__and::before { font-size: 49px; padding: 18px 6px; }
+}
+
+/* A couple portrait accompanies the engagement details on larger screens. */
+.engagement-moment__couple { display: none; }
+@media (min-width: 768px) {
+  html body .engagement-stage .engagement-moment {
+    width: min(42vw, 480px, 58.5svh);
+    aspect-ratio: 3 / 4;
+    height: auto;
+    padding: 0 !important;
+    background: #401219 !important;
+    border-radius: 220px 220px 10px 10px !important;
+    overflow: hidden;
+    box-shadow: 0 0 0 5px #43121a, 0 0 0 6px #d6b47499, 0 28px 55px -25px #160307bb !important;
+  }
+  .engagement-moment__couple { display: block; position: absolute; inset: 0; }
+  .engagement-moment__couple img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 38%;
+  }
+  html body .engagement-moment__content,
+  html body .engagement-moment__transition { display: none; }
+}
+
+/* Reception portrait pairs with the existing details column. */
+.reception-invitation__couple { display: none; }
+@media (min-width: 768px) {
+  html body .reception-invitation .reception-invitation__canvas {
+    width: min(42vw, 480px, 58.5svh);
+    aspect-ratio: 3 / 4;
+    height: auto;
+    min-height: 0;
+    padding: 0 !important;
+    background: #330b12 !important;
+    border-radius: 220px 220px 10px 10px !important;
+    overflow: hidden;
+    box-shadow: 0 0 0 5px #330b12, 0 0 0 6px #d6b47499, 0 28px 55px -25px #160307bb !important;
+  }
+  html body .reception-invitation__canvas > :not(.reception-invitation__couple) { display: none !important; }
+  html body .reception-invitation__canvas .reception-invitation__couple {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .reception-invitation__couple img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 53% 50%;
+  }
+}
+
+/* Unframed couple photography, feathered into the surrounding velvet. */
+@media (min-width: 768px) {
+  html body .engagement-stage .engagement-moment,
+  html body .reception-invitation .reception-invitation__canvas {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 7%, #000 85%, transparent) !important;
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 7%, #000 85%, transparent) !important;
+    mask-composite: intersect;
+  }
+}
+
+/* Open section layouts without decorative perimeter rules. */
+html body #gallery::before,
+html body #guest-guide::after {
+  content: none !important;
+  display: none !important;
+}
+html body #gallery,
+html body #guest-guide {
+  border: 0 !important;
+  outline: 0 !important;
+}
+
+.invitation-credit {
+  position: relative;
+  padding: 8px 16px max(8px, env(safe-area-inset-bottom));
+  background: #fff0da;
+  color: #79502e;
+  text-align: center;
+  font: 400 11px/1.4 Georgia, serif;
+}
+.invitation-credit p { margin: 0 0 2px; }
+.invitation-credit strong { color: #641b24; font-weight: 500; }
+.invitation-credit a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+  color: #641b24;
+  font-size: 11px;
+  font-weight: 400;
+  text-decoration: none;
+  text-underline-offset: 5px;
+  text-decoration-color: #b78a4866;
+  transition: color .2s;
+}
+.invitation-credit a:hover { color: #9a622d; }
+.invitation-credit a:focus-visible { outline: 2px solid #9a622d; outline-offset: 5px; }
+
+/* One transform animation per flower, with no extra 3D surfaces or filters. */
+.celebration-flower-shower { perspective: none; contain: layout paint; }
+.celebration-flower-shower i { filter: none !important; }
+.celebration-flower-shower i > span {
+  animation: none !important;
+  transform-style: flat;
+  will-change: auto;
+}
+.celebration-flower-shower i > span::before,
+.celebration-flower-shower i > span::after { box-shadow: none; }
+
+.family-story__mobile-handoff { display: none; }
+@media (max-width: 767px) {
+  html body .shared-family-background { margin-top: -32px; }
+  html body .shared-family-background #parents.family-story { padding-top: 0 !important; }
+  html body .shared-family-background #parents.family-story::before { display: none; }
+  html body #parents.family-story > .fam-spread__layout { padding-top: 175px !important; }
+  #parents .family-story__mobile-handoff {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 160px;
+    z-index: 20;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+      #1a0307 0%,
+      rgba(26, 3, 7, .98) 10%,
+      rgba(43, 10, 12, .88) 26%,
+      rgba(78, 28, 22, .65) 45%,
+      rgba(132, 70, 34, .32) 66%,
+      rgba(188, 133, 64, .08) 85%,
+      transparent 100%);
+  }
+}

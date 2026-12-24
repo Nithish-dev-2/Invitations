@@ -1,0 +1,163 @@
+/* Full illustrated reception invitation with accessible live event details. */
+.reception-invitation {
+  height: 125svh;
+  overflow: hidden;
+  background: #360c13;
+  color: #f7e4bd;
+}
+.reception-invitation__canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  container-type: inline-size;
+  background: #360c13;
+}
+/* Keep the decorative lower artwork, but never expose its embedded red-saree
+   portrait while the original blue-saree photograph loads. */
+.reception-invitation__artwork {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('/reception-full-couple-bg-v3.webp') center / 100% 100% no-repeat;
+  clip-path: inset(34% 0 0);
+  -webkit-mask-image: linear-gradient(180deg, transparent 34%, #000 39%);
+  mask-image: linear-gradient(180deg, transparent 34%, #000 39%);
+}
+/* Heading sits centred in the band between the photo and the date frame. */
+.reception-invitation__heading {
+  position: absolute;
+  top: 32%;
+  left: 6%;
+  width: 88%;
+  height: 15%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.reception-invitation__heading h2 {
+  margin: 0;
+  font: 500 14cqw/1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .04em;
+  color: #f6d891;
+  text-shadow: 0 2px 14px rgba(30, 4, 8, .7), 0 0 30px rgba(246, 200, 120, .15);
+}
+.reception-invitation__rule { display: flex; align-items: center; gap: 2cqw; width: 34%; margin: 2.6cqw auto 2.4cqw; }
+.reception-invitation__rule span { height: 1px; background: linear-gradient(90deg, transparent, #d9ad58); flex: 1; }
+.reception-invitation__rule span:last-child { transform: rotate(180deg); }
+.reception-invitation__rule i { width: 1.4cqw; height: 1.4cqw; flex: none; transform: rotate(45deg); border: 1px solid #e3bc6c; }
+.reception-invitation__welcome {
+  margin: 0;
+  font: italic 500 4.1cqw/1.4 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .02em;
+  color: #f7e3bd;
+}
+/* Date card content, centred inside the illustrated frame. */
+.reception-invitation__date {
+  position: absolute;
+  top: 47%;
+  left: 23%;
+  width: 54%;
+  height: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 1cqw;
+  color: #531320;
+  font-variant-numeric: lining-nums; /* no dropping old-style figures */
+}
+.reception-invitation__glasses { width: 6.5cqw; height: 5cqw; color: #a37633; margin-bottom: 1.4cqw; }
+.reception-invitation__weekday { font: 700 2.7cqw/1.3 'Cinzel', serif; letter-spacing: .3em; margin-right: -.3em; color: #5e3216; }
+.reception-invitation__date strong {
+  margin: .8cqw 0 .4cqw;
+  font: 400 16cqw/1 'Playfair Display', 'Bodoni Moda', Georgia, serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: .01em;
+  color: #4a0f19;
+}
+.reception-invitation__month { font: 700 2.9cqw/1.4 'Cinzel', serif; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; color: #4f1a14; }
+.reception-invitation__date-rule { display: flex; align-items: center; gap: 1.6cqw; width: 62%; margin: 2cqw 0; }
+.reception-invitation__date-rule::before, .reception-invitation__date-rule::after { content: ''; height: 1px; background: #b98c4b88; flex: 1; }
+.reception-invitation__date-rule i { width: 1.2cqw; height: 1.2cqw; flex: none; transform: rotate(45deg); background: #b98c4b; }
+.reception-invitation__date > p { margin: 0; font: 700 3cqw/1.2 'Cinzel', serif; text-transform: uppercase; letter-spacing: .18em; margin-right: -.18em; color: #47101a; }
+.reception-invitation__venue {
+  position: absolute;
+  top: 75%;
+  left: 12%;
+  width: 76%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.reception-invitation__venue > svg { width: 3.5cqw; height: 4cqw; margin: 0 auto 1.4cqw; color: #d9ad58; }
+.reception-invitation__venue h3 { margin: 0; font: 500 6.4cqw/1.15 'Cormorant Garamond', serif; color: #ffedc8; }
+.reception-invitation__venue address { margin-top: 1.4cqw; font: italic 500 3.6cqw/1.3 'Cormorant Garamond', serif; color: #f2dcb8; }
+.reception-invitation__venue a { display: inline-flex; align-items: center; justify-content: center; gap: 2.4cqw; margin: 4.6cqw auto 0; border: 1px solid #dcba73; border-radius: 8cqw; padding: .9cqw .9cqw .9cqw 4.6cqw; color: #ffedc8; text-decoration: none; font: 500 2.6cqw/1.3 'Cinzel', serif; letter-spacing: .14em; background: #380d1366; }
+.reception-invitation__venue a span { display: grid; place-items: center; width: 5.5cqw; height: 5.5cqw; border-radius: 50%; background: linear-gradient(135deg, #f4d58e, #c29443); color: #3b1710; font: 400 4cqw/1 Georgia, serif; }
+.reception-invitation__venue a:hover { background: #6e263d; }
+/* Directions + Save the date stacked at one shared width. */
+.reception-invitation__actions { display: grid; gap: 2.6cqw; margin-top: 4.6cqw; }
+.reception-invitation__actions a { margin: 0; justify-content: space-between; }
+.reception-invitation__venue a.reception-invitation__save {
+  border-color: #f1d48f;
+  background: linear-gradient(135deg, #f6dc9c 0%, #dcb465 48%, #c29443 100%);
+  box-shadow: 0 3px 14px rgba(20, 2, 6, .35), inset 0 1px 0 rgba(255, 248, 225, .6);
+  color: #4a1309;
+  font-weight: 700;
+}
+.reception-invitation__venue a.reception-invitation__save span { background: #4a1309; color: #f6d891; }
+.reception-invitation__save svg { width: 58%; height: 58%; }
+.reception-invitation__venue a.reception-invitation__save:hover { background: linear-gradient(135deg, #fae6b4 0%, #e6c277 48%, #cc9f4e 100%); }
+.reception-invitation__venue a:focus-visible { outline: 2px solid #ffedc8; outline-offset: 4px; }
+@media (min-width: 900px) {
+  .reception-invitation__canvas { max-width: min(720px, 62.5svh); }
+}
+
+/* Original photograph retains the couple's actual clothing and colors. */
+.reception-invitation__original-photo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 36%;
+  overflow: hidden;
+  background: transparent;
+  /* Fade the photo itself out so it dissolves into the maroon artwork below. */
+  /* Fades in from the maroon above and dissolves into the artwork below. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 6%, rgba(0,0,0,.75) 13%, #000 20%, #000 52%, rgba(0,0,0,.88) 62%, rgba(0,0,0,.62) 72%, rgba(0,0,0,.32) 82%, rgba(0,0,0,.1) 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 6%, rgba(0,0,0,.75) 13%, #000 20%, #000 52%, rgba(0,0,0,.88) 62%, rgba(0,0,0,.62) 72%, rgba(0,0,0,.32) 82%, rgba(0,0,0,.1) 92%, transparent 100%);
+}
+/* Solid maroon behind the photo's faded top so it meets the venue section's fade exactly. */
+.reception-invitation__canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #360c13 0%, #360c13 40%, rgba(54, 12, 19, 0) 100%);
+}
+.reception-invitation__original-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 77%;
+  filter: brightness(1.12) contrast(1.025);
+}
+.reception-invitation__original-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Gentle warm maroon tint as it fades, so the colours meet smoothly. */
+  background: linear-gradient(180deg, transparent 45%, rgba(70, 14, 24, .22) 70%, rgba(62, 12, 20, .45) 100%);
+}
+.reception-invitation__heading { z-index: 1; }
+
+/* Darken just the portrait edge to meet the engagement interlude. */
+.reception-invitation__original-photo::after {
+  background: linear-gradient(180deg, #382015 0%, transparent 15%, transparent 60%, rgba(65, 14, 22, .35) 80%, #45121a 100%);
+}

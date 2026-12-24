@@ -1,0 +1,1026 @@
+@font-face{font-family:Serif;src:url('/sai-sravan-yashwitha/fonts/cormorant-garamond-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:InvitationSerif;src:url('/sai-sravan-yashwitha/fonts/playfair-display-400.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:OpeningSerif;src:url('/sai-sravan-yashwitha/fonts/eb-garamond.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+@font-face{font-family:CardSerif;src:url('/sai-sravan-yashwitha/fonts/cormorant-garamond-italic.woff2') format('woff2');font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:CardCaps;src:url('/sai-sravan-yashwitha/fonts/cinzel-variable.woff2') format('woff2');font-style:normal;font-weight:400 900;font-display:swap}
+@font-face{font-family:InvitationSerif;src:url('/sai-sravan-yashwitha/fonts/playfair-display-italic.woff2') format('woff2');font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:Caps;src:url('/sai-sravan-yashwitha/fonts/cinzel-600.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Script;src:url('/sai-sravan-yashwitha/Peristiwa.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Flow;src:url('/sai-sravan-yashwitha/Madina.woff2') format('woff2');font-display:swap}
+
+:root{--maroon:#7a1c22;--brown:#5e2a1e;--olive:#3f4b2b;--gold:#e8c486;--gold-deep:#b8862e;font-family:Serif,Georgia,serif;color:var(--maroon);background:#2a0d0f;font-synthesis:none;font-size:16px}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;background:#2a0d0f}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold-deep);outline-offset:4px}
+p{margin:0}h1,h2,h3,h4{font-weight:400;margin:0}
+
+/* App shell */
+.invitation-app{height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at center,#5a2a22,#1e0a0b 80%)}
+.slide-viewport{height:100%;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y proximity;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* Slide card: artwork is anchored top/bottom and a stretched 1px fill covers taller screens. */
+.invite-card{--u:min(1vw,5.4px);position:relative;width:min(100%,540px,max(58vh,340px));min-height:100%;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;container-type:inline-size;background-color:#efe0c6}
+/* Scrolling stack: pages follow one another downwards; each page's content waits until it scrolls into view. */
+.invite-stack{animation:drop .8s cubic-bezier(.2,.7,.2,1) both}
+.invite-stack .invite-card{min-height:100vh;min-height:100dvh;scroll-snap-align:start}
+.invite-stack .invite-card+.invite-card{box-shadow:0 -1px 0 #c7a16a99}
+.invite-stack .invite-card:not(.in-view) .card-content>*{animation-play-state:paused}
+/* Page 1 fits one screen: the text starts where the screen height allows (between 20% and 61% of the
+   page width, measured from the top) and the couple artwork moves up by the same amount so the feet
+   stay just above the monogram. --k is the text block plus bottom margin, as a multiple of the width. */
+.invite-stack .slide-1{--k:1.55;--pt:clamp(20%,100vh - var(--k)*100%,61%)}
+.invite-stack .slide-1:after{margin-top:clamp(-41%,100vh - (var(--k) + .61)*100%,0%)}
+@supports (height:100dvh){
+  .invite-stack .slide-1{--pt:clamp(20%,100dvh - var(--k)*100%,61%)}
+  .invite-stack .slide-1:after{margin-top:clamp(-41%,100dvh - (var(--k) + .61)*100%,0%)}
+}
+@media (max-height:700px){.invite-stack .slide-1{--k:1.43}.invite-stack .slide-1>*{--u:.9cqw}}
+@supports (width:1cqw){.invite-card>*{--u:1cqw}}
+.card-content{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:var(--pt,6%) var(--pr,9%) max(var(--pb,20%),56px) var(--pl,9%)}
+.card-content>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.card-content>:first-child{margin-top:auto}.card-content>:last-child{margin-bottom:auto}
+.card-content>:nth-child(1){animation-delay:.15s}.card-content>:nth-child(2){animation-delay:.25s}.card-content>:nth-child(3){animation-delay:.35s}.card-content>:nth-child(4){animation-delay:.45s}.card-content>:nth-child(5){animation-delay:.55s}.card-content>:nth-child(6){animation-delay:.65s}.card-content>:nth-child(7){animation-delay:.75s}.card-content>:nth-child(8){animation-delay:.85s}.card-content>:nth-child(9){animation-delay:.95s}.card-content>:nth-child(10){animation-delay:1.05s}.card-content>:nth-child(n+11){animation-delay:1.15s}
+
+/* Artwork layers: bottom art (::before) and optional top art (::after); their edges are pre-faded into --paper,
+   which fills whatever extra height a tall phone has. --hb/--ht are height÷width of each image. */
+.invite-card{background:var(--paper,#efdcc0)}
+.invite-card:before,.invite-card:after{content:'';position:absolute;left:0;right:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
+.invite-card:before{bottom:0;height:0;padding-top:calc(var(--hb,1.5)*100%);background-image:var(--art-b);}
+.invite-card:after{top:0;height:0;padding-top:calc(var(--ht,1)*100%);background-image:var(--art-t);display:none}
+.slide-1:after,.slide-4:after{display:block}
+
+.slide-1{--pt:55%;--pb:14%;--pl:10%;--pr:10%;--paper:#f2d0aa;--hb:.5656;--ht:.9178;--art-b:url('/sai-sravan-yashwitha/invitation/site/together.webp');--art-t:url('/sai-sravan-yashwitha/invitation/site/together-top.webp')}
+.slide-2{--pt:5%;--pb:36%;--pl:11%;--pr:35%;--paper:#e9cba6;--hb:1.5656;--art-b:url('/sai-sravan-yashwitha/invitation/site/parents-mobile-v2.webp')}
+.slide-3{--pt:5%;--pb:44%;--pl:19%;--pr:19%;--paper:#efcf9e;--hb:1.5289;--art-b:url('/sai-sravan-yashwitha/invitation/site/celebrations-festive-mobile-v6.webp')}
+.slide-4{--pt:7%;--pb:97%;--pl:14%;--pr:14%;--paper:#f9b67f;--hb:1.1833;--ht:.5556;--art-b:url('/sai-sravan-yashwitha/invitation/site/wedding.webp');--art-t:url('/sai-sravan-yashwitha/invitation/site/wedding-top.webp')}
+.slide-5{--pt:6%;--pb:80%;--pl:22%;--pr:9%;--paper:#2c0a10;--hb:1.6144;color:#fbe7c3;--art-b:url('/sai-sravan-yashwitha/invitation/site/reception-mobile-v2.webp')}
+.slide-6{--pt:22%;--pb:30%;--pl:9%;--pr:9%;--paper:#540a09;--hb:1.5;color:var(--gold);--art-b:url('/sai-sravan-yashwitha/invitation/site/closing.webp')}
+
+/* Shared typography (sizes scale with the card width via --u) */
+.ganesha{width:calc(var(--u)*13);height:calc(var(--u)*15);object-fit:contain;margin-bottom:calc(var(--u)*2);filter:sepia(.35) saturate(1.5) brightness(.82) drop-shadow(0 1px 1px #7a4a1a40)}
+.slide-5 .ganesha,.slide-6 .ganesha{filter:none}
+.caps{font-family:Caps,Serif,serif;text-transform:uppercase;letter-spacing:.16em;font-size:calc(var(--u)*3);line-height:1.6;color:var(--brown)}
+.caps.small{font-size:calc(var(--u)*2.6);letter-spacing:.2em}
+.divider{display:block;width:calc(var(--u)*42);max-width:80%;height:auto;margin:calc(var(--u)*2.4) auto}
+.names{font-family:Script,Serif,serif;color:var(--maroon);font-size:calc(var(--u)*11.5);line-height:1.08;display:flex;flex-direction:column;align-items:center}
+.names em{font-style:normal;font-family:Script,serif;font-size:.62em;line-height:1;color:var(--gold-deep)}
+.invite-line{font-family:Serif,serif;font-size:calc(var(--u)*3.8);line-height:1.45;margin:calc(var(--u)*1.5) 0 calc(var(--u)*2)}
+.script-title{font-family:Script,serif;font-size:calc(var(--u)*17);line-height:1.05;color:var(--maroon)}
+.script-line{font-family:Flow,Script,serif;font-size:calc(var(--u)*6);line-height:1.2;color:var(--maroon)}
+.date{font-size:calc(var(--u)*3.4);margin-top:calc(var(--u)*2);color:var(--maroon)}
+.time{font-size:calc(var(--u)*3.2);color:var(--maroon)}
+.venue{font-size:calc(var(--u)*4.4);letter-spacing:.1em;color:var(--maroon);line-height:1.3}
+.address{font-size:calc(var(--u)*3.8);line-height:1.4;margin-top:calc(var(--u)*1)}
+.location{display:inline-flex;align-items:center;gap:.5em;margin-top:calc(var(--u)*4);padding:calc(var(--u)*2.4) calc(var(--u)*5.5);min-height:44px;border-radius:999px;background:var(--maroon);color:#fbe9cf;text-decoration:none;font-family:Caps,serif;font-size:calc(var(--u)*2.8);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 18px #5a10183d}
+.location:hover{background:#651419}
+.location span{font-size:1.4em;line-height:0}
+
+/* 1 · Together */
+.slide-1 .ganesha{width:calc(var(--u)*10);height:calc(var(--u)*11.5);margin-bottom:0}
+.logo{width:calc(var(--u)*28);height:calc(var(--u)*28);object-fit:contain;margin:calc(var(--u)*.5) 0 calc(var(--u)*1)}
+.title-caps{font-size:calc(var(--u)*5.8);letter-spacing:.14em;color:var(--brown);line-height:1.2}
+.slide-1 .divider{margin:calc(var(--u)*.6) auto calc(var(--u)*.8);width:calc(var(--u)*30)}
+.slide-1 .invite-line{font-size:calc(var(--u)*3.6);margin:calc(var(--u)*1) 0 calc(var(--u)*1)}
+.slide-1 .names{font-size:calc(var(--u)*10);margin:calc(var(--u)*.5) 0}
+.slide-1 .date{margin-top:calc(var(--u)*1)}
+.date-row{display:flex;flex-direction:column;align-items:center}
+.date-row .meta-dot{display:inline-block;margin:0 .35em}
+.date-row .city-dot,.tablet-divider,.parents-bottom-divider,.tablet-br,.date-calendar,.addr-space{display:none}
+.countdown-wrap{margin-top:calc(var(--u)*2.5)}
+.countdown{display:flex;justify-content:center;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*1.5)}
+.countdown>div{min-width:calc(var(--u)*13.5);padding:calc(var(--u)*1.4) 0;border:1px solid #a7793d80;border-radius:calc(var(--u)*2);background:#fff8ea8c}
+.countdown strong{display:block;font-family:Serif,serif;font-weight:600;font-size:calc(var(--u)*6);line-height:1.05;color:var(--maroon)}
+.countdown span{display:block;font-family:Caps,serif;font-size:calc(var(--u)*2.1);letter-spacing:.14em;text-transform:uppercase;color:var(--brown)}
+
+/* 2 · Parents (banana-leaf blessing card) */
+.blessing-head{white-space:nowrap;color:var(--olive);font-size:calc(var(--u)*3.4);letter-spacing:.15em;line-height:1.5;margin-bottom:calc(var(--u)*2.5)}
+.blessing-head span{font-size:.85em;letter-spacing:.22em}
+.names.single{font-size:calc(var(--u)*11)}
+.slide-2 .script-line{font-size:calc(var(--u)*7.2);margin-top:calc(var(--u)*.5)}
+.parent-names{font-size:calc(var(--u)*3.85);line-height:1.3;color:#5b1d1a}
+.parent-names b{font-weight:600;font-family:Serif,serif;color:var(--maroon)}
+.with-divider{margin:calc(var(--u)*2) 0 calc(var(--u)*1)}
+.with-divider .divider{margin:0 auto calc(var(--u)*1);width:calc(var(--u)*36)}
+.slide-2 .invite-line{font-synthesis:style;font-style:italic;font-size:calc(var(--u)*4.3);line-height:1.35;margin-top:calc(var(--u)*3.5);color:var(--olive)}
+
+/* 3 · Celebrations */
+.our{font-family:Script,serif;font-size:calc(var(--u)*7);line-height:1;color:var(--maroon)}
+.slide-3 .script-title{font-size:calc(var(--u)*14)}
+.celebrations-caps{font-size:calc(var(--u)*3.3);letter-spacing:.3em;margin-top:calc(var(--u)*-.5)}
+.slide-3 .divider{margin:calc(var(--u)*1.6) auto;width:calc(var(--u)*34)}
+.celebration-group{width:100%}
+.celebration-group h3{font-size:calc(var(--u)*3.2);letter-spacing:.24em;color:var(--olive);margin-bottom:calc(var(--u)*1)}
+.event{display:grid;grid-template-columns:calc(var(--u)*11) 1fr;align-items:center;gap:calc(var(--u)*1.8);text-align:left;margin:calc(var(--u)*1.2) 0}
+.event img{width:100%;height:calc(var(--u)*10.5);object-fit:contain}
+.event h4{font-family:Script,serif;font-size:calc(var(--u)*5.2);line-height:1.15;color:var(--maroon);white-space:nowrap}
+.event .caps{font-size:calc(var(--u)*2.25);letter-spacing:.08em;line-height:1.5}
+.residence{font-family:Flow,Script,serif;font-size:calc(var(--u)*5);color:var(--olive);margin-top:calc(var(--u)*.5)}
+
+/* 4 · Wedding (sunset) */
+.slide-4 .caps.small{color:#5a1a14}
+.slide-4 .ganesha{filter:drop-shadow(0 2px 6px #fff4)}
+.slide-4 .script-title{font-size:calc(var(--u)*19);text-shadow:0 2px 12px #ffd8b066}
+
+/* 5 · Reception (evening) */
+.slide-5 .caps,.slide-5 .date,.slide-5 .time,.slide-5 .venue{color:#fbe2b4}
+.slide-5 .script-title{color:var(--gold);font-size:calc(var(--u)*16);text-shadow:0 2px 14px #00000066}
+.slide-5 .caps.small{color:#f2d3a0;max-width:calc(var(--u)*60)}
+.toast{width:calc(var(--u)*17);height:calc(var(--u)*15);object-fit:contain;margin:calc(var(--u)*-1) 0 calc(var(--u)*1)}
+.hall{font-family:Flow,Script,serif;font-size:calc(var(--u)*6);color:var(--gold);line-height:1.2}
+.slide-5 .address{color:#fbe7c3}
+.slide-5 .location{background:var(--gold);color:#4a1016}
+.fairy-lights{position:absolute;inset:0 0 auto 0;height:20%;z-index:1;pointer-events:none}
+.fairy-lights i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe3a1;box-shadow:0 0 8px 3px #ffcf6b99;animation:twinkle 2.4s ease-in-out infinite alternate}
+
+/* 6 · Closing (maroon) */
+.slide-6 .ganesha{width:calc(var(--u)*13);height:calc(var(--u)*15)}
+.closing-line{font-family:Serif,serif;font-synthesis:style;font-style:italic;font-size:calc(var(--u)*4.1);line-height:1.5;letter-spacing:.07em;color:var(--gold);max-width:calc(var(--u)*72)}
+.slide-6 .divider{width:calc(var(--u)*34);margin:calc(var(--u)*1.8) auto}
+.with-love{font-family:Caps,serif;font-size:calc(var(--u)*4);letter-spacing:.2em;color:#f0d6a6;margin-top:calc(var(--u)*1)}
+.closing-names{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 .25em;color:var(--gold);font-size:calc(var(--u)*9.5);margin:calc(var(--u)*.5) 0 calc(var(--u)*1)}
+.closing-names em{color:#f4dcae;font-size:.8em}
+.invited-by .caps{color:#f0d6a6}
+.invited-by h4{font-size:calc(var(--u)*3.2);letter-spacing:.2em;color:var(--gold);margin-top:calc(var(--u)*2.6)}
+.invited-by p:not(.caps){font-size:calc(var(--u)*4.1);line-height:1.45;color:#f7e3bd}
+.location.gold{background:#3d0709d9;border:1px solid #d9b36e;color:var(--gold);box-shadow:0 4px 14px #0006;margin-top:calc(var(--u)*3)}
+.invited-by h4{margin-top:calc(var(--u)*2)}
+.slide-3 .hang{width:13%}
+.hang{position:absolute;top:0;z-index:1;width:15%;pointer-events:none;transform-origin:top center;animation:sway 5s ease-in-out infinite alternate}
+.hang-left{left:-2%}.hang-right{right:-2%;transform:scaleX(-1);animation-name:sway-r}
+.hang-lamp{position:absolute;top:0;left:50%;width:10%;z-index:1;margin-left:-5%;display:none}
+
+/* Falling petals */
+.petals{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-4%;border-radius:80% 0 80% 0;opacity:.85;animation:fall linear infinite}
+.petal-0{background:linear-gradient(135deg,#d9262b,#8f0f17)}.petal-1{background:linear-gradient(135deg,#ff8c3a,#d65a12)}.petal-2{background:linear-gradient(135deg,#e6413a,#a3151c)}
+.slide-6 .petal,.slide-5 .petal{opacity:.6}
+
+/* Navigation */
+.music-toggle{position:fixed;right:max(10px,calc((100vw - min(100vw,540px,max(58vh,340px)))/2 + 10px));top:max(10px,env(safe-area-inset-top));z-index:20;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #b48d52;border-radius:50%;background:#fff7e8e6;color:#7a1c22;box-shadow:0 3px 10px #0000002e;cursor:pointer}
+.music-toggle[aria-pressed="true"] svg{animation:beat 1.8s ease-in-out infinite}
+.music-toggle[aria-pressed="false"]{color:#8a6a55}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:4px;margin:calc(var(--u)*3) auto 0;padding:6px 14px;min-height:44px;border:0;background:none;color:var(--brown);font-family:Caps,serif;font-size:calc(var(--u)*2.3);letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.scroll-cue i{display:block;width:calc(var(--u)*5.5);height:calc(var(--u)*5.5);min-width:22px;min-height:22px;border:1px solid #a7793d;border-radius:50%;background:#fff8ea99 no-repeat center/45% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237a1c22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");animation:nudge 1.6s ease-in-out infinite}
+
+/* Intro envelope (video loop of the reference opening) */
+.intro-envelope{width:min(100%,540px);height:100vh;height:100svh;margin:0 auto;background:#67141b;overflow:hidden}
+.envelope-trigger{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.envelope-trigger:focus-visible{outline:3px solid #f7d897;outline-offset:-5px}
+.intro-envelope{container-type:size}
+.intro-envelope-art{display:block;width:100%;height:100%;object-fit:contain;background:#67141b;transform-origin:50% 52%;transition:transform .7s cubic-bezier(.55,0,.35,1),opacity .7s ease-in,filter .7s ease-in}
+.intro-envelope.is-opening .intro-envelope-art{transform:scale(1.14);opacity:0;filter:brightness(1.35)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@keyframes drop{from{opacity:0;transform:translateY(-36px)}to{opacity:1;transform:none}}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(28px,55vh,0) rotate(200deg)}100%{transform:translate3d(-12px,112vh,0) rotate(420deg)}}
+@keyframes twinkle{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+@keyframes sway-r{from{transform:scaleX(-1) rotate(-1.5deg)}to{transform:scaleX(-1) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.petals,.fairy-lights{display:none}}
+@media(max-height:700px) and (max-width:500px){.invite-card>*{--u:.9cqw}}
+
+/* Print / PDF: one 135 × 240 mm page per screen */
+.print-invitation{max-width:540px;margin:auto}
+@media print{
+  @page{size:135mm 240mm;margin:0}
+  html,body,#root{height:auto;background:#fff}
+  .print-invitation{width:135mm;max-width:none}
+  .intro-envelope.print-cover,.invite-card{width:135mm;height:240mm;min-height:0;margin:0;break-after:page;break-inside:avoid;animation:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .intro-envelope.print-cover{background:#67141b}
+  .intro-envelope.print-cover .intro-envelope-art{width:100%;height:100%}
+  .invite-card>*{--u:.86cqw}
+  .card-content{padding-bottom:var(--pb,20%)}
+  .card-content>*,.hang{animation:none!important}
+  .slide-1{--pt:55%;--pb:20%}
+  .slide-4{--pt:4%}
+  .slide-4>*{--u:.76cqw}
+  .countdown-wrap,.music-toggle,.scroll-cue,.petals,.fairy-lights{display:none}
+  .invite-card:last-child{break-after:auto}
+}
+/* Celebrations: the artwork stays still behind the page; the header sits on it and all the
+   ceremonies sit together in one soft paper box, so the text never runs over pillars or lanterns. */
+.slide-3{--pt:22px;--pb:92px;--pl:5%;--pr:5%;overflow:clip}
+.slide-3:before,.slide-3:after{display:none}
+.celebration-backdrop{position:sticky;top:0;flex:0 0 100svh;height:100svh;margin-bottom:-100svh;z-index:0;pointer-events:none;background:var(--paper) url('/sai-sravan-yashwitha/invitation/site/celebrations-festive-mobile-v6.webp') center bottom/100% 100% no-repeat}
+.celebration-backdrop:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 46% 26% at 50% 13%,#f3d7aee6,#f3d7ae00)}
+.slide-3 .card-content{flex:none;padding-top:22px;padding-bottom:92px}
+.slide-3 .card-content>*,.slide-3 .event,.slide-3 .divider{animation:none!important}
+.slide-3 .card-content>:first-child{margin-top:0}
+.slide-3 .card-content>:last-child{margin-bottom:0}
+.slide-3 .ganesha{width:46px;height:52px;margin-bottom:6px}
+.slide-3 .our{font-size:clamp(1.5rem,6.4cqw,2rem)}
+.slide-3 .script-title{font-size:clamp(3.2rem,14.5cqw,4.8rem)}
+.slide-3 .celebrations-caps{font-size:clamp(.8rem,3.4cqw,1rem);letter-spacing:.26em;margin-top:2px}
+.slide-3 .divider{width:38%;max-width:160px;margin:10px auto 14px}
+.slide-3 .celebration-box{width:100%;max-width:440px;padding:18px clamp(14px,4.5cqw,24px) 14px;border:1px solid #c9a46a;border-radius:22px;background:#fbefdcf0;box-shadow:0 8px 24px #6b3a1426,inset 0 0 0 5px #fbefdc,inset 0 0 0 6px #e3c592}
+.slide-3 .celebration-group{width:100%}
+.slide-3 .celebration-box .divider{margin:14px auto 12px}
+.slide-3 .celebration-group h3{font-size:clamp(.85rem,3.6cqw,1.05rem);letter-spacing:.2em;margin:0 0 8px}
+.slide-3 .event{grid-template-columns:clamp(60px,17cqw,78px) minmax(0,1fr);gap:clamp(12px,3.6cqw,18px);align-items:center;margin:0;padding:12px 4px;border-top:1px dashed #c9a46a99}
+.slide-3 .event img{width:clamp(60px,17cqw,78px);height:clamp(60px,17cqw,78px);padding:clamp(7px,2cqw,10px);box-sizing:border-box;border:1px solid #d6b47a;border-radius:50%;background:radial-gradient(circle,#fffaf0 55%,#f6e3c2);box-shadow:0 2px 8px #8a5a2224}
+.slide-3 .event>div{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.slide-3 .event h4{font-size:clamp(1.25rem,5.3cqw,1.75rem);line-height:1.15;white-space:nowrap;margin-bottom:4px}
+.slide-3 .event .caps{font-size:clamp(.7rem,3cqw,.88rem);letter-spacing:.05em;line-height:1.45}
+.slide-3 .event .at{color:var(--maroon)}
+.slide-3 .residence{font-size:clamp(1.25rem,5.2cqw,1.65rem);line-height:1.2;margin:0;padding-top:10px;border-top:1px dashed #c9a46a99}
+@media print{
+ .slide-3{--pl:8%;--pr:8%;overflow:hidden}
+ .celebration-backdrop{position:absolute;inset:0;height:100%;margin:0;background-size:100% 100%}
+ .slide-3 .card-content{padding-top:16px;padding-bottom:80px}
+ .slide-3 .ganesha{width:40px;height:44px;margin-bottom:2px}
+ .slide-3 .our{font-size:1.4rem}
+ .slide-3 .script-title{font-size:3.3rem}
+ .slide-3 .celebrations-caps{font-size:.8rem}
+ .slide-3 .divider{margin:8px auto 10px}
+ .slide-3 .celebration-box{padding:12px 16px 8px}
+ .slide-3 .celebration-box .divider{margin:8px auto}
+ .slide-3 .event{grid-template-columns:54px minmax(0,1fr);padding:7px 2px}
+ .slide-3 .event img{width:54px;height:54px;padding:6px}
+ .slide-3 .event h4{font-size:1.35rem}
+ .slide-3 .event .caps{font-size:.72rem}
+ .slide-3 .residence{font-size:1.25rem;padding-top:6px}
+}
+.slide-3 .celebration-heading{display:flex;align-items:baseline;justify-content:center;gap:.16em;white-space:nowrap}
+/* Stable mobile composition: no viewport-driven width changes, zoom or entrance shifts. */
+@media screen{
+ html,body,#root{overflow:hidden}
+ .invitation-app{height:var(--screen-height,100svh)}
+ .slide-viewport{scroll-snap-type:none}
+ .invite-card{width:min(100%,540px)}
+ .invite-stack{animation:none}
+ .invite-stack .invite-card{min-height:var(--screen-height,100svh);scroll-snap-align:none}
+ .invite-stack .slide-1{--pt:clamp(20%,var(--screen-height,100svh) - var(--k)*100%,61%)}
+ .invite-stack .slide-1:after{margin-top:clamp(-41%,var(--screen-height,100svh) - (var(--k) + .61)*100%,0%)}
+ .card-content>*{animation:none!important}
+ .intro-envelope{height:var(--screen-height,100svh)}
+ .intro-envelope-art,.intro-envelope.is-opening .intro-envelope-art{object-fit:cover;transform:none;transition:none;filter:none;opacity:1}
+ .celebration-backdrop{flex-basis:var(--screen-height,100svh);height:var(--screen-height,100svh);margin-bottom:calc(-1 * var(--screen-height,100svh))}
+ .music-toggle{top:max(12px,calc(env(safe-area-inset-top) + 8px))}
+}
+/* Mobile parents card: balanced margins and a quiet center reserved for the family names. */
+@media screen{
+ .slide-2{--pt:7%;--pb:24%;--pl:13%;--pr:13%;background:#e9cba6}
+ .slide-2:before{inset:0;height:auto;padding:0;background-image:url('/sai-sravan-yashwitha/invitation/site/parents-mobile-v2.webp');background-size:100% 100%;background-position:center}
+ .slide-2 .card-content{justify-content:flex-start;padding-top:clamp(28px,7cqw,40px)}
+ .slide-2 .card-content>:first-child{margin-top:0}
+ .slide-2 .card-content>:last-child{margin-bottom:0}
+ .slide-2 .blessing-head{font-size:clamp(.8rem,3.4cqw,1.125rem);letter-spacing:.13em}
+ .slide-2 .parent-names{font-size:clamp(.875rem,3.85cqw,1.2rem);line-height:1.4}
+ .slide-2 .invite-line{max-width:100%;font-size:clamp(1rem,4.3cqw,1.4rem)}
+}
+@media screen{
+ .slide-2 .ganesha{width:44px;height:48px;margin-bottom:6px}
+ .slide-2 .script-line{font-size:clamp(1.3rem,6cqw,1.9rem);line-height:1.1}
+ .slide-2 .with-divider{margin:calc(var(--u)*1.5) 0 calc(var(--u)*.7)}
+}
+@media screen{
+ .slide-3 .celebration-heading .our{font-size:inherit;line-height:inherit}
+}
+/* Opening screen: the reference envelope video fills the screen like the reference (cover); tapping it
+   fades the envelope out to the first page's paper colour (opacity only, no zoom), then the first
+   page fades in. */
+@media screen{
+ .intro-envelope{transition:background-color .55s ease}
+ .intro-envelope .intro-envelope-art{object-fit:cover;transform:none;filter:none;opacity:1;transition:opacity .55s ease}
+ .intro-envelope.is-opening{background-color:#f2d0aa}
+ .intro-envelope.is-opening .intro-envelope-art{opacity:0;transition:opacity .55s ease}
+ .invite-stack{animation:stack-in .6s ease both}
+}
+@keyframes stack-in{from{opacity:0}to{opacity:1}}
+/* Closing page: the text starts just under the hanging garlands and stays together, leaving the palace
+   scene at the bottom clear; the families sit in a soft framed panel so they read over any artwork. */
+@media screen{
+ .slide-6 .card-content{justify-content:flex-start;padding-top:clamp(44px,13%,76px);padding-bottom:clamp(40px,12%,72px)}
+ .slide-6 .card-content>:first-child{margin-top:0}
+ .slide-6 .card-content>:last-child{margin-bottom:0}
+ .slide-6 .ganesha{width:calc(var(--u)*11);height:calc(var(--u)*12.5);margin-bottom:calc(var(--u)*2.5)}
+ .slide-6 .closing-line{font-size:calc(var(--u)*3.9);line-height:1.45;max-width:calc(var(--u)*70);text-wrap:balance}
+ .slide-6 .divider{width:calc(var(--u)*30);margin:calc(var(--u)*2.2) auto}
+ .slide-6 .with-love{margin-top:calc(var(--u)*1.5)}
+ .slide-6 .closing-names{margin:calc(var(--u)*1) 0 calc(var(--u)*3)}
+ .slide-6 .invited-by{width:100%;padding:calc(var(--u)*3.2) calc(var(--u)*4) calc(var(--u)*3.6);border:1px solid #d9b36e8c;border-radius:18px;background:linear-gradient(#3d0709c4,#2a0506cc);box-shadow:0 8px 24px #0000004d,inset 0 0 0 4px #3d070900,inset 0 0 0 5px #d9b36e26}
+ .slide-6 .invited-by>.caps.small{font-size:calc(var(--u)*2.7);letter-spacing:.3em}
+ .slide-6 .invited-by h4{margin-top:calc(var(--u)*2.4);margin-bottom:calc(var(--u)*.6)}
+ .slide-6 .invited-by h4:first-of-type{margin-top:calc(var(--u)*1.6)}
+ .slide-6 .invited-by p:not(.caps){font-size:calc(var(--u)*3.9);line-height:1.5}
+ .slide-6 .location.gold{margin-top:calc(var(--u)*4)}
+}
+/* Reception portrait composition: centered details above the evening venue artwork. */
+@media screen{
+ .slide-5{--pt:24px;--pb:35%;--pl:12%;--pr:12%;background:#2c0a10}
+ .slide-5:before{inset:0;height:auto;padding:0;background-image:url('/sai-sravan-yashwitha/invitation/site/reception-mobile-v2.webp');background-size:100% 100%;background-position:center}
+ .slide-5 .card-content{justify-content:flex-start;padding-top:24px}
+ .slide-5 .card-content>:first-child{margin-top:0}
+ .slide-5 .card-content>:last-child{margin-bottom:0}
+ .slide-5 .ganesha{width:40px;height:46px;margin-bottom:3px}
+ .slide-5 .toast{width:42px;height:36px;margin:0 0 7px}
+ .slide-5 .caps.small{max-width:100%;font-size:clamp(.75rem,2.8cqw,.95rem);letter-spacing:.12em;line-height:1.45}
+ .slide-5 .script-title{font-size:clamp(3.25rem,15cqw,5rem);margin:4px 0 8px;line-height:1.05}
+ .slide-5 .date,.slide-5 .time{font-size:clamp(.875rem,3.5cqw,1.15rem);letter-spacing:.075em;line-height:1.5}
+ .slide-5 .date{margin-top:4px}
+ .slide-5 .divider{margin:9px auto;width:38%}
+ .slide-5 .venue{font-size:clamp(1rem,4.4cqw,1.45rem);letter-spacing:.09em}
+ .slide-5 .hall{font-size:clamp(1.45rem,6cqw,2rem);line-height:1.2}
+ .slide-5 .address{font-size:clamp(.875rem,3.8cqw,1.15rem);line-height:1.4;margin-top:5px}
+ .slide-5 .location{margin-top:14px;font-size:clamp(.75rem,3cqw,.95rem);letter-spacing:.13em;padding:11px 22px}
+}
+@media screen{
+ .reception-symbols{display:flex;flex-direction:column;align-items:center}
+}
+@media screen and (max-height:720px){
+ .slide-5 .card-content{padding-top:20px}
+ .slide-5 .reception-symbols{flex-direction:row;align-items:center;gap:14px;margin-bottom:4px}
+ .slide-5 .reception-symbols .ganesha,.slide-5 .reception-symbols .toast{margin:0}
+ .slide-5 .script-title{margin:0 0 4px}
+ .slide-5 .location{margin-top:10px}
+}
+/* Each celebration has its own card and a large, uncluttered ceremony illustration. */
+@media screen{
+ .slide-3 .celebration-cards{padding:0;border:0;border-radius:0;background:none;box-shadow:none;max-width:440px}
+ .slide-3 .celebration-cards .celebration-group{display:flex;flex-direction:column;gap:14px}
+ .slide-3 .celebration-cards .celebration-group h3{margin:2px 0 0;font-size:clamp(.95rem,3.9cqw,1.2rem);text-shadow:0 1px 5px #fff3d9}
+ .slide-3 .ceremony-card{grid-template-columns:clamp(66px,19cqw,88px) minmax(0,1fr);gap:clamp(12px,3.5cqw,18px);margin:0;padding:18px 14px;border:1px solid #c9a46a;border-radius:18px;background:#fbefdcee;box-shadow:0 4px 16px #6b3a1421,inset 0 0 0 3px #fff7e4,inset 0 0 0 4px #e4c99c;align-items:center}
+ .slide-3 .ceremony-card img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+ .slide-3 .ceremony-card h4{font-size:clamp(1.35rem,5.5cqw,1.9rem);line-height:1.2;white-space:normal;margin-bottom:7px}
+ .slide-3 .ceremony-card .caps{font-size:clamp(.875rem,3.35cqw,1.05rem);letter-spacing:.025em;line-height:1.45}
+ .slide-3 .ceremony-card .at{margin-top:3px}
+ .slide-3 .ceremony-residence{font-family:Flow,Script,serif;font-size:clamp(1.2rem,4.7cqw,1.6rem);color:var(--olive);line-height:1.2;margin-top:9px}
+ .slide-3 .celebration-cards>.divider{margin:22px auto}
+}
+@media screen{
+ .slide-3 .celebration-cards .celebration-group h3{align-self:center;padding:7px 14px;border:1px solid #d6b47a;border-radius:999px;background:#fbefdcf0;text-shadow:none}
+}
+/* Join neighboring artwork through a shared edge color, below all invitation text. */
+@media screen{
+ .invite-stack .invite-card+.invite-card{box-shadow:none}
+ .slide-1{--blend-next:#f2c192}
+ .slide-2{--blend-current:#f2c192;--blend-next:#eece9c}
+ .slide-3{--blend-current:#eece9c;--blend-next:#fa896c}
+ .slide-4{--blend-current:#fa896c;--blend-next:#2e040d}
+ .slide-5{--blend-current:#2e040d;--blend-next:#540a09}
+ .slide-6{--blend-current:#540a09}
+ .section-blend{position:absolute;inset:0;z-index:1;pointer-events:none}
+ .section-blend:before,.section-blend:after{content:'';position:absolute;left:0;right:0;pointer-events:none}
+ .section-blend:before{top:0;height:clamp(28px,10cqw,54px);background:linear-gradient(to bottom,var(--blend-current) 0%,transparent 100%)}
+ .section-blend:after{bottom:0;height:clamp(72px,24cqw,130px);background:linear-gradient(to bottom,transparent 0%,var(--blend-next) 100%)}
+ .slide-1 .section-blend:before,.slide-6 .section-blend:after,
+ .slide-3 .section-blend:after,.slide-4 .section-blend:before{display:none}
+}
+.logo{flex-shrink:0}
+.closing-message{width:100%;color:var(--gold)}
+.closing-message summary{list-style:none;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;min-height:250px;padding:50px 28px;border:1px solid #d4b67b;border-radius:18px;background:#fff0cf url('/sai-sravan-yashwitha/invitation/site/message-card-generated.webp') center/100% 100% no-repeat;color:#671a22;box-shadow:0 10px 28px #1700014d,inset 0 0 0 4px #fff7e0;touch-action:manipulation}
+.closing-message summary::-webkit-details-marker{display:none}
+.closing-message summary:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.message-heading{font-family:Caps,serif;font-size:.75rem;letter-spacing:.25em;color:#92672f;text-transform:uppercase;line-height:1.6}
+.message-rule{display:flex;align-items:center;gap:10px;color:#b68a42;font-size:.6rem;margin:12px 0 14px}
+.message-rule:before,.message-rule:after{content:'';width:40px;height:1px;background:#bd9559}
+.message-action{font-family:Serif,Georgia,serif;font-style:italic;font-size:clamp(3.25rem,16cqw,5rem);line-height:1.05;color:#671a22}
+.message-open,.message-close{font-family:Caps,serif;font-size:.75rem;letter-spacing:.18em;margin-top:14px;text-transform:uppercase}
+.message-open:before{content:'';display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:#8e2630;box-shadow:0 0 0 6px #8e263014;vertical-align:middle}
+.message-close,.closing-message[open] .message-open{display:none}
+.closing-message[open] .message-close{display:block}
+.closing-message-body{display:flex;flex-direction:column;align-items:center;padding-top:24px}
+.closing-message[open] .closing-message-body{animation:message-reveal .45s ease-out}
+@keyframes message-reveal{from{opacity:0}to{opacity:1}}
+.closing-message{border:1px solid #d4b67b;border-radius:18px;background:#fff0cf url('/sai-sravan-yashwitha/invitation/site/message-card-generated.webp') center/100% 100% no-repeat;box-shadow:0 10px 28px #1700014d,inset 0 0 0 4px #fff7e0;color:#671a22;overflow:hidden}
+.closing-message summary{border:0;border-radius:0;background:none;box-shadow:none}
+.closing-message[open] summary{min-height:0;padding:38px 28px 12px}
+.closing-message[open] .message-action{display:none}
+.closing-message[open] .message-rule{margin-bottom:0}
+.closing-message[open] .message-close{font-size:.65rem;letter-spacing:.12em;color:#92672f}
+.closing-message-body{padding:10px 28px 32px}
+.slide-6 .closing-message .closing-line{color:#671a22;font-size:clamp(1rem,4.5cqw,1.4rem);line-height:1.5;letter-spacing:.025em;max-width:100%;font-style:italic}
+.slide-6 .closing-message .divider{filter:sepia(1) saturate(1.4) brightness(.65);margin:14px auto;width:38%}
+.slide-6 .closing-message+.with-love{margin-top:24px}
+.closing-message{background:transparent url('/sai-sravan-yashwitha/invitation/site/message-card-generated.webp') center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none}
+.closing-message summary{padding:54px 32px}
+.closing-message[open] summary{padding:22px 28px 0}
+.closing-message[open] summary .message-heading,.closing-message[open] summary .message-rule{display:none}
+.closing-message-body{padding:18px 12% 48px;gap:14px}
+.letter-heading{font-family:Caps,serif;color:#76522e;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.8rem,3.3cqw,1.1rem);line-height:1.6}
+.closing-message-body .message-rule{margin:2px 0 8px}
+.slide-6 .closing-message .closing-line{color:#4b2d19;font-size:clamp(1rem,4.5cqw,1.4rem);line-height:1.65}
+.blessed-presence{font-family:Caps,serif;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(.75rem,3cqw,1rem);color:#d1b16f;margin:22px auto 12px;line-height:1.7}
+/* Reference geometry: 936 × 684 card, with all type and spacing scaling together. */
+.closing-message{position:relative;aspect-ratio:936/684;container-type:inline-size}
+.closing-message summary{min-height:0;height:100%;padding:10%;position:absolute;inset:0}
+.closing-message[open] summary{position:absolute;inset:0;padding:0;z-index:3;min-height:0}
+.closing-message[open] summary>*{opacity:0}
+.closing-message .closing-message-body{position:absolute;inset:0;padding:15% 10% 10%;gap:0;pointer-events:none}
+.closing-message .letter-heading{font-family:Georgia,serif;font-weight:600;font-size:3.15cqw;letter-spacing:.16em;line-height:1.2;white-space:nowrap}
+.closing-message .closing-message-body .message-rule{font-size:2.1cqw;gap:2cqw;margin:4.7cqw 0 3.7cqw;line-height:1}
+.closing-message .closing-message-body .message-rule:before,.closing-message .closing-message-body .message-rule:after{width:11cqw;height:1px}
+.slide-6 .closing-message .closing-line{font-size:4.65cqw;line-height:1.6;letter-spacing:0;max-width:none;width:100%;text-wrap:initial;font-weight:600}
+.closing-message .closing-line span{display:block;white-space:nowrap}
+.slide-6 .closing-message .closing-line+.closing-line{margin-top:1.2cqw}
+/* Serif pairing from the Aathi & Sruthi reference: lyrical copy and clear practical details. */
+.invite-line,.closing-line{font-family:Serif,'Cormorant Garamond',Georgia,serif;font-weight:600}
+.invite-line{letter-spacing:.01em;line-height:1.5}
+.parent-names,.address,.countdown,.invited-by p:not(.caps),.slide-3 .celebration-date,.slide-3 .ceremony-time,.slide-3 .celebration-venue{font-family:'Times New Roman',Times,serif;font-weight:400;font-variant-numeric:lining-nums tabular-nums}
+.slide-3 .celebration-venue{letter-spacing:-.015em}
+.slide-3 .celebration-day .celebration-intro{font-family:Serif,'Cormorant Garamond',Georgia,serif;font-weight:600}
+@media(prefers-reduced-motion:reduce){.closing-message[open] .closing-message-body{animation:none}}
+/* Airy celebrations theme inspired by the cream, greenery and music-stage reference. */
+@media screen{
+ .slide-3{--paper:#ead2b7;--pl:6%;--pr:6%;--blend-current:#ead2b7;color:#6d2f27}
+ .slide-2{--blend-next:#ead2b7}
+ .slide-3 .celebration-backdrop{background-color:#ead2b7;background-image:url('/sai-sravan-yashwitha/invitation/site/celebrations-festive-mobile-v6.webp')}
+ .slide-3 .celebration-backdrop:after{background:none}
+ .slide-3 .card-content{padding-top:clamp(44px,13cqw,66px);padding-bottom:clamp(120px,34cqw,184px)}
+ .slide-3 .ganesha{width:40px;height:46px;margin-bottom:8px}
+ .slide-3 .celebration-heading{font-size:clamp(3rem,13.4cqw,4.5rem);color:#6d2f27}
+ .slide-3 .celebrations-caps{color:#4d5b35;font-size:clamp(.85rem,3.4cqw,1.1rem);letter-spacing:.25em;margin-top:5px}
+ .slide-3 .celebration-intro{font-family:Serif,serif;color:#4d5b35;font-size:clamp(1rem,4cqw,1.3rem);line-height:1.4;margin:12px auto 2px;max-width:90%;text-wrap:balance}
+ .slide-3 .celebration-cards .celebration-group{gap:16px}
+ .slide-3 .celebration-cards .ceremony-card{border-color:#b5a77e;border-radius:16px;background:linear-gradient(135deg,#fff9f1ed,#f7ead5ed);box-shadow:0 4px 15px #67542b1a; padding:19px 15px}
+ .slide-3 .ceremony-card h4{font-size:clamp(1.45rem,5.9cqw,2rem);color:#6d2f27}
+ .slide-3 .ceremony-card .when{color:#4d5b35}
+ .slide-3 .ceremony-card .at{color:#6d2f27}
+ .slide-3 .ceremony-residence{color:#4d5b35}
+ .slide-3 .celebration-cards .celebration-group h3{border-color:#a7a17d;background:#faf3e4ef;color:#4d5b35;letter-spacing:.17em}
+ .slide-3 .celebration-cards>.divider{margin:24px auto}
+}
+@media screen{
+ .slide-2{--blend-next:#f1c292}
+ .slide-3{--blend-current:#f1c292}
+}
+/* Reference-style editorial layout: centered text and lotus separators, without cards. */
+@media screen{
+ .slide-3 .card-content{padding-top:clamp(30px,9cqw,46px);padding-bottom:clamp(100px,30cqw,162px)}
+ .slide-3 .ganesha{width:32px;height:36px;margin-bottom:6px}
+ .slide-3 .celebration-heading{font-size:clamp(2.5rem,11cqw,3.7rem)}
+ .slide-3 .celebrations-caps{font-size:clamp(.75rem,3cqw,.95rem);letter-spacing:.23em;margin-top:2px}
+ .slide-3 .celebration-flow{width:100%;max-width:390px;margin-top:18px}
+ .slide-3 .celebration-day{text-align:center;width:100%}
+ .slide-3 .celebration-date{font-family:Serif,serif;font-size:clamp(1rem,4.7cqw,1.55rem);line-height:1.35;color:#642c22}
+ .slide-3 .celebration-day .celebration-intro{font-family:Serif,serif;font-weight:600;font-size:clamp(.9rem,3.8cqw,1.25rem);line-height:1.4;letter-spacing:.06em;max-width:100%;margin:9px auto 19px;color:#4d5b35}
+ .slide-3 .ceremony-item h4{font-family:Script,serif;font-size:clamp(1.85rem,7.9cqw,2.7rem);font-weight:400;line-height:1.2;color:#6d2f27;text-wrap:balance}
+ .slide-3 .ceremony-time{font-family:Serif,serif;font-size:clamp(1rem,4.4cqw,1.5rem);line-height:1.4;color:#4d5b35;margin-top:4px}
+ .slide-3 .celebration-flow .divider{width:38%;max-width:155px;margin:14px auto}
+ .slide-3 .celebration-venue-label{font-family:Caps,serif;font-size:clamp(.875rem,3.8cqw,1.2rem);letter-spacing:.18em;text-transform:uppercase;color:#4d5b35;line-height:1.4}
+ .slide-3 .celebration-venue{font-family:Serif,serif;font-size:clamp(1.4rem,6cqw,2rem);color:#6d2f27;line-height:1.3;margin-top:5px}
+ .slide-3 .celebration-note{font-family:Flow,Script,serif;font-size:clamp(1.25rem,5.5cqw,1.8rem);line-height:1.25;color:#4d5b35}
+ .slide-3 .celebration-flow>.divider{margin:38px auto}
+}
+@media screen and (max-height:720px){
+ .slide-3 .card-content{padding-top:24px}
+ .slide-3 .ganesha{width:28px;height:32px;margin-bottom:4px}
+ .slide-3 .celebration-flow{margin-top:13px}
+ .slide-3 .celebration-day .celebration-intro{margin:7px auto 15px}
+ .slide-3 .celebration-flow .divider{margin:11px auto}
+ .slide-3 .celebration-flow>.divider{margin:30px auto}
+}
+@media screen{
+ .slide-3 .celebration-note{max-width:62%;margin:0 auto}
+}
+@media screen and (max-height:720px){
+ .slide-3 .celebration-day .divider{width:30%;margin:8px auto}
+}
+/* The artwork and its centered ceremony copy scroll together as one portrait page. */
+@media screen{
+ .slide-3 .card-content{padding:0;width:100%}
+ .slide-3 .celebration-flow{width:100%;max-width:none;margin:0}
+ .slide-3 .celebration-backdrop{position:sticky;top:0;flex:0 0 var(--screen-height,100svh);height:var(--screen-height,100svh);margin-bottom:calc(-1 * var(--screen-height,100svh));background:#f2d5b2 url('/sai-sravan-yashwitha/invitation/site/celebrations-festive-mobile-v6.webp') center/100% 100% no-repeat}
+ .slide-3 .celebration-backdrop:after{background:none}
+ .slide-3 .celebration-day{min-height:max(var(--screen-height,100svh),216.67cqw);padding:12cqw 8cqw 74cqw;background:#f2d5b2 url('/sai-sravan-yashwitha/invitation/site/celebrations-festive-mobile-v6.webp') center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+ .slide-3 .celebration-day .ganesha{width:32px;height:36px;margin:0 0 12px;flex-shrink:0}
+ .slide-3 .celebration-day .celebration-intro{margin:9px 0 18px;font-size:clamp(.9rem,3.8cqw,1.25rem)}
+ .slide-3 .ceremony-item{width:100%}
+ .slide-3 .ceremony-item h4{font-size:clamp(1.75rem,7.5cqw,2.55rem)}
+ .slide-3 .celebration-day .divider{width:34%;margin:11px auto;flex-shrink:0}
+ .slide-3 .celebration-note{max-width:60%;font-size:clamp(1.1rem,4.6cqw,1.55rem);line-height:1.35}
+ .slide-3 .celebration-venue{max-width:76%;font-size:clamp(1.3rem,5.5cqw,1.85rem)}
+ .slide-3 .celebration-date,.slide-3 .ceremony-item h4,.slide-3 .celebration-venue{color:#572017}
+ .slide-3 .celebration-day .celebration-intro,.slide-3 .ceremony-time,.slide-3 .celebration-venue-label,.slide-3 .celebration-note{color:#344124}
+ .slide-3 .celebration-day p,.slide-3 .ceremony-item h4{text-shadow:0 1px 2px #fff1dc80}
+}
+/* Wedding page: the details sit centred in the open sky between the top garlands and the mandap roof,
+   with an even rhythm (heading, date and time, divider, venue, location). */
+@media screen{
+ .slide-4{--pt:13%;--pb:100%;--pl:12%;--pr:12%}
+ .slide-4 .caps.small{font-size:calc(var(--u)*2.8);letter-spacing:.26em}
+ .slide-4 .script-title{font-size:calc(var(--u)*16);margin:calc(var(--u)*.4) 0 calc(var(--u)*2.4)}
+ .slide-4 .date{font-size:calc(var(--u)*3.4);letter-spacing:.12em;margin-top:0}
+ .slide-4 .time{font-size:calc(var(--u)*3.1);letter-spacing:.16em;margin-top:calc(var(--u)*.4)}
+ .slide-4 .divider{width:calc(var(--u)*34);margin:calc(var(--u)*3.6) auto}
+ .slide-4 .venue{font-size:calc(var(--u)*4.8);letter-spacing:.12em}
+ .slide-4 .address{font-size:calc(var(--u)*3.7);margin-top:calc(var(--u)*1)}
+ .slide-4 .location{margin-top:calc(var(--u)*4.4)}
+}
+@media screen and (max-height:700px){
+ .slide-4{--pt:14%;--pb:100%}
+ .slide-4>*{--u:.8cqw}
+ .slide-4 .divider{margin:calc(var(--u)*2.6) auto}
+ .slide-4 .location{margin-top:calc(var(--u)*3.4)}
+}
+
+/* Entrance motion: each page's content arrives one piece at a time the first time the page scrolls into
+   view (opacity and transform only, so the layout never shifts). Page 1 has its own choreography after the
+   envelope opens. Screen only; reduced-motion users and the PDF get the still page. */
+@media screen and (prefers-reduced-motion:no-preference){
+ .invite-stack .invite-card:not(.in-view) .card-content>*,
+ .invite-stack .slide-1:not(.in-view) .date-row>*,
+ .invite-stack .slide-3:not(.in-view) .celebration-day>*{opacity:0}
+ .invite-stack .invite-card.in-view .card-content>*{animation:reveal-up .9s cubic-bezier(.2,.7,.2,1) both!important}
+ .invite-stack .in-view .card-content>:nth-child(1){animation-delay:.1s!important}
+ .invite-stack .in-view .card-content>:nth-child(2){animation-delay:.28s!important}
+ .invite-stack .in-view .card-content>:nth-child(3){animation-delay:.46s!important}
+ .invite-stack .in-view .card-content>:nth-child(4){animation-delay:.64s!important}
+ .invite-stack .in-view .card-content>:nth-child(5){animation-delay:.82s!important}
+ .invite-stack .in-view .card-content>:nth-child(6){animation-delay:1s!important}
+ .invite-stack .in-view .card-content>:nth-child(7){animation-delay:1.18s!important}
+ .invite-stack .in-view .card-content>:nth-child(8){animation-delay:1.36s!important}
+ .invite-stack .in-view .card-content>:nth-child(n+9){animation-delay:1.54s!important}
+ /* Celebrations: the wrapper stays put and its lines arrive in turn. */
+ .invite-stack .slide-3.in-view .card-content>*{animation:none!important}
+ .invite-stack .slide-3.in-view .celebration-day>*{animation:reveal-up .8s cubic-bezier(.2,.7,.2,1) both!important}
+ .invite-stack .slide-3.in-view .celebration-day>:nth-child(1){animation-delay:.1s!important}
+ .invite-stack .slide-3.in-view .celebration-day>:nth-child(2){animation-delay:.25s!important}
+ .invite-stack .slide-3.in-view .celebration-day>:nth-child(3){animation-delay:.4s!important}
+ .invite-stack .slide-3.in-view .celebration-day>:nth-child(4){animation-delay:.6s!important}
+ .invite-stack .slide-3.in-view .celebration-day>:nth-child(5){animation-delay:.75s!important}
+ .invite-stack .slide-3.in-view .celebration-day>:nth-child(6){animation-delay:.9s!important}
+ .invite-stack .slide-3.in-view .celebration-day>:nth-child(7){animation-delay:1.05s!important}
+ .invite-stack .slide-3.in-view .celebration-day>:nth-child(8){animation-delay:1.2s!important}
+ .invite-stack .slide-3.in-view .celebration-day>:nth-child(9){animation-delay:1.35s!important}
+ .invite-stack .slide-3.in-view .celebration-day>:nth-child(n+10){animation-delay:1.5s!important}
+
+ /* Page 1: monogram blooms, title focuses in, divider draws, lines rise, names glide in from each side,
+    the "&" pops, then the date, the countdown boxes one by one, and finally the scroll cue. */
+ .invite-stack .slide-1.in-view .card-content>.logo{animation:bloom 1.2s cubic-bezier(.2,.7,.2,1) .35s both!important}
+ .invite-stack .slide-1.in-view .card-content>.title-caps{animation:focus-in 1s ease-out .85s both!important}
+ .invite-stack .slide-1.in-view .card-content>.divider{animation:draw .9s ease-out 1.2s both!important}
+ .invite-stack .slide-1.in-view .card-content>:nth-child(4){animation-delay:1.45s!important}
+ .invite-stack .slide-1.in-view .card-content>.invite-line{animation-delay:1.7s!important}
+ .invite-stack .slide-1.in-view .card-content>.names{animation:none!important}
+ .invite-stack .slide-1.in-view .names>span:first-child{animation:glide-l 1.1s cubic-bezier(.2,.7,.2,1) 2.05s both}
+ .invite-stack .slide-1.in-view .names>em{animation:pop .7s cubic-bezier(.3,1.5,.5,1) 2.55s both}
+ .invite-stack .slide-1.in-view .names>span:last-child{animation:glide-r 1.1s cubic-bezier(.2,.7,.2,1) 2.75s both}
+ .invite-stack .slide-1.in-view .card-content>.date-row{animation:none!important;opacity:1}
+ .invite-stack .slide-1.in-view .date-row>.date{animation:reveal-up .9s cubic-bezier(.2,.7,.2,1) 3.25s both!important}
+ .invite-stack .slide-1.in-view .date-row>.city{animation:reveal-up .9s cubic-bezier(.2,.7,.2,1) 3.45s both!important}
+ .invite-stack .slide-1.in-view .card-content>.tablet-divider{animation-delay:3.55s!important}
+ .invite-stack .slide-1.in-view .card-content>.countdown-wrap{animation:none!important}
+ .invite-stack .slide-1.in-view .countdown-wrap>p{animation:reveal-up .8s ease-out 3.7s both}
+ .invite-stack .slide-1.in-view .countdown>div{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both}
+ .invite-stack .slide-1.in-view .countdown>div:nth-child(1){animation-delay:3.95s}
+ .invite-stack .slide-1.in-view .countdown>div:nth-child(2){animation-delay:4.1s}
+ .invite-stack .slide-1.in-view .countdown>div:nth-child(3){animation-delay:4.25s}
+ .invite-stack .slide-1.in-view .countdown>div:nth-child(4){animation-delay:4.4s}
+ .invite-stack .slide-1.in-view .card-content>.scroll-cue{animation:reveal-up .8s ease-out 4.8s both!important}
+}
+@keyframes reveal-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bloom{0%{opacity:0;transform:scale(.55) rotate(-8deg);filter:blur(4px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes focus-in{from{opacity:0;transform:scale(1.15);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes draw{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+@keyframes glide-l{from{opacity:0;transform:translateX(-28%)}to{opacity:1;transform:none}}
+@keyframes glide-r{from{opacity:0;transform:translateX(28%)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+/* Celebrations closing note: the bolder Peristiwa script in deep maroon so it reads clearly on the paper. */
+@media screen{
+ .slide-3 .celebration-note{font-family:Script,Serif,serif;max-width:78%;font-size:clamp(1.3rem,5.6cqw,1.85rem);line-height:1.3;color:#6b1a20;text-shadow:0 1px 2px #fff4e2b3;text-wrap:balance}
+}
+/* A consistent, lighter editorial serif for invitation copy and practical details. */
+.invite-line,.parent-names,.address,.invited-by p:not(.caps),
+.slide-3 .celebration-date,.slide-3 .ceremony-time,.slide-3 .celebration-venue,
+.slide-3 .celebration-day .celebration-intro{font-family:InvitationSerif,Georgia,serif;font-weight:400;font-synthesis:none;letter-spacing:0}
+.invite-line{font-size:clamp(1rem,3.8cqw,1.3rem);line-height:1.65}
+.slide-2 .parent-names{font-size:clamp(.875rem,3.6cqw,1.2rem);line-height:1.65}
+.parent-names b{font-weight:400}
+.slide-3 .celebration-date{font-size:clamp(1rem,4.2cqw,1.4rem)}
+.slide-3 .ceremony-time{font-size:clamp(1rem,4.1cqw,1.4rem)}
+.slide-3 .celebration-venue{font-size:clamp(1.3rem,5.1cqw,1.75rem)}
+.slide-3 .celebration-day .celebration-intro{font-size:clamp(.875rem,3.5cqw,1.15rem);line-height:1.6;letter-spacing:.02em}
+.slide-6 .closing-message .closing-line{font-family:InvitationSerif,Georgia,serif;font-style:italic;font-weight:400;font-size:4.1cqw;line-height:1.8;letter-spacing:-.02em}
+.slide-1 .invite-line{font-family:OpeningSerif,Georgia,serif;font-weight:400;font-size:clamp(1rem,4.6cqw,1.5rem);line-height:1.45;letter-spacing:.008em;color:#70242a;margin:8px 0 12px;text-wrap:balance}
+.slide-1 .invitation-eyebrow{font-family:OpeningSerif,Georgia,serif;font-weight:500;font-size:clamp(.875rem,3.6cqw,1.15rem);letter-spacing:.19em;line-height:1.5;color:#765335}
+/* A quiet, centered closing signature, with the palace scene below the text. */
+@media screen{
+ .slide-6 .card-content{padding:clamp(36px,10cqw,54px) 7% 92cqw}
+ .slide-6 .ganesha{width:34px;height:40px;margin-bottom:18px}
+ .slide-6 .closing-message{width:100%;max-width:450px}
+ .slide-6 .with-love{font-family:OpeningSerif,Georgia,serif;font-weight:400;text-transform:none;letter-spacing:.03em;font-size:clamp(1.1rem,4.6cqw,1.55rem);line-height:1.4;color:#efd7a6;margin:30px 0 12px}
+ .slide-6 .closing-names{flex-direction:column;flex-wrap:nowrap;gap:2px;font-size:clamp(2.3rem,10cqw,3.4rem);line-height:1.1;margin:0 0 28px;color:#f2d395}
+ .slide-6 .closing-names em{font-family:OpeningSerif,Georgia,serif;font-style:italic;font-size:.48em;line-height:1.2;color:#cda762}
+ .slide-6 .invited-by{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:23px 5% 0;border:0;border-radius:0;background:none;box-shadow:none;position:relative}
+ .slide-6 .invited-by:before{content:'';position:absolute;top:0;left:34%;right:34%;height:1px;background:#cda76280}
+ .slide-6 .invited-by>.caps.small{font-family:OpeningSerif,Georgia,serif;font-size:.875rem;font-weight:500;letter-spacing:.2em;line-height:1.5;color:#d5b578;margin:0 0 3px}
+ .slide-6 .invited-by p:not(.caps){font-family:OpeningSerif,Georgia,serif;font-weight:400;font-size:clamp(1rem,4.5cqw,1.5rem);line-height:1.5;letter-spacing:.005em;color:#fff0d2;text-wrap:balance;max-width:100%;margin:0}
+}
+/* Page 1 invitation line: EB Garamond a touch heavier and deeper so it reads clearly on the peach paper. */
+@media screen{
+ .slide-1 .invite-line{font-weight:500;color:#5c171d;letter-spacing:.012em;text-shadow:0 1px 1px #fff4e280}
+ .slide-1 .invitation-eyebrow{font-weight:600;color:#6a4529}
+}
+/* One classic serif for all detail copy: the EB Garamond used on page 1 (parents, dates, times, venues,
+   addresses), a touch heavier than regular so it stays crisp on the coloured papers. */
+.invite-line,.parent-names,.address,
+.slide-3 .celebration-date,.slide-3 .ceremony-time,.slide-3 .celebration-venue,
+.slide-3 .celebration-day .celebration-intro{font-family:OpeningSerif,Georgia,serif;font-weight:500;font-synthesis:none;letter-spacing:.01em}
+.parent-names b{font-weight:500}
+.slide-2 .parent-names{font-size:clamp(.95rem,3.95cqw,1.3rem);line-height:1.55}
+.slide-3 .celebration-date{font-size:clamp(1.1rem,4.6cqw,1.5rem)}
+.slide-3 .ceremony-time{font-size:clamp(1.05rem,4.4cqw,1.45rem)}
+.slide-3 .celebration-venue{font-size:clamp(1.4rem,5.8cqw,1.95rem);font-weight:600}
+.slide-3 .celebration-day .celebration-intro{font-size:clamp(.95rem,3.9cqw,1.25rem);letter-spacing:.03em;font-style:normal}
+.address{font-size:clamp(.95rem,3.95cqw,1.3rem)}
+/* Closing page: "With Love" and the couple's names lead under Ganesha, the message card sits centred
+   between the names and "Invited by", and "Tap to unveil" is balanced so the dot does not pull it off-centre. */
+@media screen{
+ .slide-6 .ganesha{margin-bottom:clamp(14px,4cqw,22px)}
+ .slide-6 .with-love{margin:0 0 8px}
+ .slide-6 .closing-names{margin:0}
+ .slide-6 .closing-message{width:91%;max-width:430px;margin:clamp(28px,9cqw,44px) auto clamp(30px,9cqw,44px);align-self:center}
+ .slide-6 .message-open:after{content:'';display:inline-block;width:17px}
+}
+/* Keep both faces mounted so opening and closing can crossfade without a layout jump. */
+.message-toggle{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:10%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;background:none;color:#671a22;cursor:pointer}
+.message-toggle:focus-visible{outline:2px solid #a27c43;outline-offset:-10px;border-radius:18px}
+.message-toggle>*{opacity:1;transform:translateY(0);transition:opacity .32s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.closing-message.is-open .message-toggle>*{opacity:0;transform:translateY(-5px)}
+.closing-message .closing-message-body{opacity:0;visibility:hidden;transform:translateY(8px);filter:blur(2px);animation:none!important;transition:opacity .65s ease,transform .8s cubic-bezier(.22,1,.36,1),filter .65s ease,visibility 0s .65s}
+.closing-message.is-open .closing-message-body{opacity:1;visibility:visible;transform:translateY(0);filter:blur(0);transition-delay:.12s,.12s,.12s,0s}
+.closing-message.is-open .message-toggle:focus-visible{outline-color:#a27c4380}
+.slide-6 .invited-by p.inviter-single-line:not(.caps){white-space:nowrap;text-wrap:nowrap;font-size:clamp(.875rem,4.2cqw,1.25rem);letter-spacing:0;max-width:none}
+.closing-message .letter-heading{font-family:CardCaps,Georgia,serif;font-weight:700;font-size:3.05cqw;letter-spacing:.16em;color:#76522e}
+.slide-6 .closing-message .closing-line{font-family:CardSerif,'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-synthesis:none;font-size:4.65cqw;line-height:1.6;letter-spacing:0;color:#3a2117}
+.creator-credit{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;z-index:4;text-align:center;padding:0 16px}
+.creator-credit a{display:inline-block;padding:8px 0;border:0;border-radius:0;background:none;color:#fff0d2;font-family:OpeningSerif,Georgia,serif;font-size:.875rem;line-height:1.4;letter-spacing:.02em;text-decoration:none;text-shadow:0 1px 3px #260506}
+.creator-credit span{font-weight:600;color:#fff0d2}
+.creator-credit a:hover{text-decoration:underline;text-underline-offset:3px}
+/* One portrait invitation on every screen; wider displays provide a phone-shaped surround. */
+@media screen{
+ #root{display:grid;place-items:center;height:var(--browser-height,100svh)}
+ body{background:#30090e url('/sai-sravan-yashwitha/invitation/site/phone-surround.webp') center/cover no-repeat fixed}
+ .invitation-app{position:relative;width:min(100%,430px);isolation:isolate}
+ .invite-card,.intro-envelope{width:100%;max-width:none}
+ .music-toggle{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top))}
+ .slide-viewport{touch-action:pan-y pinch-zoom;scrollbar-width:none}
+ .slide-viewport::-webkit-scrollbar{display:none}
+ .slide-viewport.is-dragging,.slide-viewport.is-dragging *{cursor:grabbing!important;user-select:none!important}
+}
+@media screen and (min-width:600px),screen and (orientation:landscape){
+ .invitation-app{--screen-height:min(calc(var(--browser-height,100svh) - 48px),931.667px);height:var(--screen-height);width:calc(var(--screen-height) * .461538);border-radius:32px;outline:1px solid #d1ae6b88;box-shadow:0 0 0 7px #22090c,0 0 0 8px #a67a464d,0 25px 70px #0009;overflow:hidden}
+ .slide-viewport{cursor:grab}
+ .music-toggle{width:36px;height:36px;right:10px;top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .message-toggle>*,.closing-message .closing-message-body{transition:none;transform:none;filter:none}
+}
+/* Closing page: less empty sky between "Invited by" and the palace scene, so the names sit just above the skyline. */
+@media screen{
+ .slide-6 .card-content{padding-bottom:66cqw}
+}
+/* Reception: "Kalyanamasthu Hall" in the clearer Peristiwa script, centred with even space between the
+   venue name above and the address below. */
+@media screen{
+ .slide-5 .hall{font-family:Caps,Serif,serif;font-weight:400;font-size:clamp(1rem,4.4cqw,1.45rem);line-height:1.6;letter-spacing:.09em;text-transform:uppercase;color:#fbe2b4;margin:clamp(4px,1.4cqw,8px) auto clamp(8px,2.6cqw,14px);text-align:center;width:100%}
+}
+
+/* Tablet opening stage: keep mobile (<600px / <500px height) and PC (>1024px pointer/hover desktop) untouched.
+   Fixed full-screen edge-to-edge opening on tablets: shifts video down to frame top bells/Shanku cleanly,
+   hides the baked "Click to Open" button below the tassels, and allows clicking anywhere on screen to open. */
+@media screen and (min-width:600px) and (max-width:1024px) and (min-height:500px),
+       screen and (min-width:1025px) and (max-width:1366px) and (min-height:500px) and (hover:none) and (pointer:coarse){
+ .invitation-app.invitation-app--intro{position:fixed;inset:0;width:100%;height:100%;--screen-height:var(--browser-height,100svh);border-radius:0;outline:none;box-shadow:none;background:#48070c}
+ .invitation-app.invitation-app--intro .slide-viewport,
+ .invitation-app.invitation-app--intro .intro-envelope,
+ .invitation-app.invitation-app--intro .envelope-trigger{width:100%;height:100%;padding:0;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden}
+ .invitation-app.invitation-app--intro .slide-viewport{cursor:default}
+ .invitation-app.invitation-app--intro .intro-envelope{background:radial-gradient(ellipse 68% 42% at 50% 74%,#690d14 0%,transparent 76%),linear-gradient(to bottom,#4b070c 0%,#55070d 24%,#40060a 48%,#5b0911 76%,#4a060c 100%)}
+ .invitation-app.invitation-app--intro .envelope-trigger{position:relative;display:block;background:transparent}
+ .invitation-app.invitation-app--intro .envelope-trigger:focus-visible{outline:3px solid #f7d897;outline-offset:-6px}
+ .invitation-app.invitation-app--intro .intro-envelope-art{position:absolute;left:0;top:0;display:block;width:100%;height:calc(100vw * 1216 / 704);object-fit:fill;background:transparent;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72.5%,transparent 76%);mask-image:linear-gradient(to bottom,#000 0%,#000 72.5%,transparent 76%);transition:opacity .55s ease,transform .55s ease}
+ .invitation-app.invitation-app--intro .intro-envelope.is-opening{background:#f2d0aa}
+ .invitation-app.invitation-app--intro .intro-envelope.is-opening .intro-envelope-art{opacity:0;transform:scale(1.03)}
+ .invitation-app.invitation-app--intro .music-toggle{z-index:25;width:40px;height:40px;right:max(14px,calc(env(safe-area-inset-right) + 10px));top:max(14px,calc(env(safe-area-inset-top) + 10px));box-shadow:0 4px 16px #0e020473}
+}
+@media screen and (min-width:600px) and (max-width:1024px) and (min-height:500px) and (min-aspect-ratio:4/5),
+       screen and (min-width:1025px) and (max-width:1366px) and (min-height:500px) and (hover:none) and (pointer:coarse) and (min-aspect-ratio:4/5){
+ .invitation-app.invitation-app--intro .intro-envelope-art{position:static;width:calc(var(--browser-height,100svh) * 1.24 * 704 / 1216);height:calc(var(--browser-height,100svh) * 1.24);margin:0 auto;object-fit:fill;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72.5%,transparent 76%),linear-gradient(to right,transparent 0%,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 0%,#000 72.5%,transparent 76%),linear-gradient(to right,transparent 0%,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+}
+@media screen and (min-width:600px) and (max-width:1024px) and (min-height:500px) and (prefers-reduced-motion:reduce),
+       screen and (min-width:1025px) and (max-width:1366px) and (min-height:500px) and (hover:none) and (pointer:coarse) and (prefers-reduced-motion:reduce){
+ .invitation-app.invitation-app--intro .intro-envelope.is-opening .intro-envelope-art{transform:none!important}
+}
+
+/* Tablet Hero stage (Slide 1): keep mobile (<600px / <500px height) and PC (>1024px pointer/hover desktop) untouched.
+   Single central vertical axis tailored for 3:4 portrait tablet (1024x1366 & 768x1024):
+   0-32% feet artwork, 32-51% monogram/TOGETHER/divider/subtitle, 51-57% 2-line invitation (~70%w),
+   57-66% single-row couple names (~85%w), 66-70% date/location row + full-width divider,
+   70-89% 4-up horizontal countdown (~78%w), 89-100% scroll cue centered between bottom corner florals.
+   Slides 2-6 keep their centered portrait card dimensions until redesigned individually. */
+@media screen and (min-width:600px) and (max-width:1024px) and (min-height:500px),
+       screen and (min-width:1025px) and (max-width:1366px) and (min-height:500px) and (hover:none) and (pointer:coarse){
+ .invitation-app{position:fixed;inset:0;width:100%;height:var(--browser-height,100svh);--screen-height:var(--browser-height,100svh);border-radius:0;outline:none;box-shadow:none;background:#30090e url('/sai-sravan-yashwitha/invitation/site/phone-surround.webp') center/cover no-repeat fixed}
+ .invitation-app .music-toggle{z-index:25;width:44px;height:44px;right:max(20px,calc(env(safe-area-inset-right) + 14px));top:max(18px,calc(env(safe-area-inset-top) + 14px));box-shadow:0 4px 16px #0e020473}
+ /* All 6 slides now have full-screen tablet layouts; no centered portrait card fallback needed. */
+ .invitation-app .invite-stack .slide-1{width:100%;max-width:none;min-height:var(--screen-height,100svh);--svh:calc(var(--screen-height,100svh) / 100);--paper:#fdbe77;background-color:var(--paper);--pt:calc(var(--svh) * 34.6);--pb:calc(var(--svh) * 1.8);--pl:9%;--pr:9%}
+ .invitation-app .invite-stack .slide-1:before{display:none}
+ .invitation-app .invite-stack .slide-1:after{top:calc(var(--svh) * -2.2);right:0;bottom:0;left:0;height:auto;padding-top:0;margin-top:0;background-image:url('/sai-sravan-yashwitha/invitation/site/together-tablet.webp');background-position:50% top;background-size:cover;background-repeat:no-repeat}
+ .invitation-app .invite-stack .slide-1 .section-blend:after{height:clamp(60px,7.5vh,104px)}
+ .invitation-app .invite-stack .slide-1 .card-content{width:100%;max-width:none;min-height:var(--screen-height,100svh);margin:0;padding:var(--pt) 9% var(--pb);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center}
+ .invitation-app .invite-stack .slide-1 .card-content>:first-child{margin-top:0}
+ .invitation-app .invite-stack .slide-1 .card-content>:last-child{margin-bottom:0}
+ .invitation-app .invite-stack .slide-1 .logo{width:clamp(74px,calc(var(--svh) * 8.2),124px);height:clamp(74px,calc(var(--svh) * 8.2),124px);margin:0 0 calc(var(--svh) * .5)}
+ .invitation-app .invite-stack .slide-1 .title-caps{font-size:clamp(20px,calc(var(--svh) * 2.35),34px);letter-spacing:.18em;line-height:1.15;margin:0}
+ .invitation-app .invite-stack .slide-1 .card-content>.divider{width:clamp(108px,13.5vw,148px);margin:calc(var(--svh) * .45) auto calc(var(--svh) * .55)}
+ .invitation-app .invite-stack .slide-1 .invitation-eyebrow{font-size:clamp(13px,calc(var(--svh) * 1.4),20px);letter-spacing:.22em;line-height:1.35;margin:0}
+ .invitation-app .invite-stack .slide-1 .invite-line{width:100%;max-width:70vw;font-size:clamp(15px,calc(var(--svh) * 1.85),26px);line-height:1.38;margin:calc(var(--svh) * .8) auto calc(var(--svh) * .5);text-wrap:initial}
+ .invitation-app .invite-stack .slide-1 .names{flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:center;gap:.24em;white-space:nowrap;font-size:min(9.9vw,calc(var(--svh) * 7.1));line-height:1.05;margin:calc(var(--svh) * .55) auto}
+ .invitation-app .invite-stack .slide-1 .names em{font-size:.68em}
+ .invitation-app .invite-stack .slide-1 .date-row{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:clamp(10px,1.5vw,22px);white-space:nowrap;width:100%;margin:calc(var(--svh) * .35) auto 0}
+ .invitation-app .invite-stack .slide-1 .date-row .date,
+ .invitation-app .invite-stack .slide-1 .date-row .city{display:inline-flex;align-items:center;gap:clamp(10px,1.5vw,22px);font-size:clamp(12.5px,min(1.85vw,calc(var(--svh) * 1.5)),21px);letter-spacing:.16em;line-height:1.35;margin:0;color:var(--maroon)}
+ .invitation-app .invite-stack .slide-1 .date-row .meta-dot{display:inline-block;margin:0;font-size:1.15em;line-height:1;color:var(--gold-deep)}
+ .invitation-app .invite-stack .slide-1 .tablet-divider{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:calc(var(--svh) * .65) auto 0}
+ .invitation-app .invite-stack .slide-1 .tablet-divider:before,
+ .invitation-app .invite-stack .slide-1 .tablet-divider:after{content:'';flex:1;height:1px;background:linear-gradient(to left,#9146418c,#91464114)}
+ .invitation-app .invite-stack .slide-1 .tablet-divider:after{background:linear-gradient(to right,#9146418c,#91464114)}
+ .invitation-app .invite-stack .slide-1 .tablet-divider .divider{width:clamp(88px,10.5vw,126px);margin:0}
+ .invitation-app .invite-stack .slide-1 .countdown-wrap{width:min(100%,78vw);margin:calc(var(--svh) * 1.5) auto 0}
+ .invitation-app .invite-stack .slide-1 .countdown-wrap>.caps.small{font-size:clamp(12px,calc(var(--svh) * 1.32),19px);letter-spacing:.2em;margin:0}
+ .invitation-app .invite-stack .slide-1 .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin:calc(var(--svh) * 1.2) 0 0}
+ .invitation-app .invite-stack .slide-1 .countdown>div{min-width:0;padding:calc(var(--svh) * 1.75) clamp(6px,1vw,12px);border:1px solid #a7793d8a;border-radius:clamp(12px,1.5vw,18px);background:#fff8eab0;box-shadow:0 4px 16px #5e2a1e12}
+ .invitation-app .invite-stack .slide-1 .countdown strong{font-size:clamp(24px,calc(var(--svh) * 4.4),62px);line-height:1.05}
+ .invitation-app .invite-stack .slide-1 .countdown span{font-size:clamp(11px,calc(var(--svh) * 1.2),17px);letter-spacing:.16em;margin-top:calc(var(--svh) * .35)}
+ .invitation-app .invite-stack .slide-1 .scroll-cue{margin:auto auto calc(var(--svh) * .6);padding:4px 16px;gap:calc(var(--svh) * .45);font-size:clamp(11.5px,calc(var(--svh) * 1.2),17px);letter-spacing:.22em}
+ .invitation-app .invite-stack .slide-1 .scroll-cue i{width:clamp(24px,calc(var(--svh) * 2.8),38px);height:clamp(24px,calc(var(--svh) * 2.8),38px)}
+ /* Slide 1 -> 2 seam blend matches Hero bottom (#fdb264) and Parents top (#fcb167). */
+ .invitation-app .invite-stack .slide-1{--blend-next:#fcb167}
+ /* Shared tablet between-section fades (same style as mobile, below all text and above artwork). */
+ .invitation-app .invite-stack .section-blend:before{display:block;top:0;height:clamp(28px,3.6svh,50px);background:linear-gradient(to bottom,var(--blend-current) 0%,transparent 100%)}
+ .invitation-app .invite-stack .section-blend:after{display:block;bottom:0;height:clamp(68px,9.5svh,132px);background:linear-gradient(to bottom,transparent 0%,var(--blend-next) 100%)}
+ .invitation-app .invite-stack .slide-1 .section-blend:before,
+ .invitation-app .invite-stack .slide-6 .section-blend:after,
+ .invitation-app .invite-stack .slide-3 .section-blend:before,
+ .invitation-app .invite-stack .slide-3 .section-blend:after{display:none}
+ /* Slide 2 · Parents (tablet 2-column balanced spread: top 5-20%, names 25-32%, families 34-50%, invite 57-65%). */
+ .invitation-app .invite-stack .slide-2{width:100%;max-width:none;min-height:var(--screen-height,100svh);--svh:calc(var(--screen-height,100svh) / 100);--paper:#fcb167;background-color:var(--paper);--blend-current:#fcb167;--blend-next:#fdb26b;--pt:calc(var(--svh) * 5.2);--pb:calc(var(--svh) * 20);--pl:5%;--pr:5%}
+ .invitation-app .invite-stack .slide-2:before{inset:0;height:auto;padding:0;background-image:url('/sai-sravan-yashwitha/invitation/site/parents-tablet.webp');background-position:center bottom;background-size:cover;background-repeat:no-repeat}
+ .invitation-app .invite-stack .slide-2 .card-content{width:100%;max-width:none;min-height:var(--screen-height,100svh);margin:0;padding:var(--pt) 7% var(--pb);display:grid;grid-template-columns:minmax(0,1fr) clamp(38px,5vw,60px) minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto auto;column-gap:clamp(6px,1vw,14px);justify-items:center;align-items:start;align-content:start;text-align:center}
+ .invitation-app .invite-stack .slide-2 .card-content:before{content:'';grid-column:2;grid-row:4/6;justify-self:center;align-self:stretch;width:1px;z-index:1;margin:calc(var(--svh) * .3) 0;background:linear-gradient(to bottom,transparent 0%,#b8862ecc 8%,#b8862ecc 40%,transparent 42%,transparent 58%,#b8862ecc 60%,#b8862ecc 92%,transparent 100%)}
+ .invitation-app .invite-stack .slide-2 .card-content>:first-child{margin-top:0}
+ .invitation-app .invite-stack .slide-2 .card-content>:last-child{margin-bottom:0}
+ .invitation-app .invite-stack .slide-2 .ganesha{grid-column:1/-1;grid-row:1;justify-self:center;width:clamp(54px,calc(var(--svh) * 7.6),106px);height:clamp(60px,calc(var(--svh) * 8.4),118px);margin:0 0 calc(var(--svh) * .9)}
+ .invitation-app .invite-stack .slide-2 .blessing-head{grid-column:1/-1;grid-row:2;justify-self:center;font-size:clamp(16px,min(2.7vw,calc(var(--svh) * 2.1)),30px);letter-spacing:.17em;line-height:1.45;margin:0}
+ .invitation-app .invite-stack .slide-2 .with-divider{display:contents}
+ .invitation-app .invite-stack .slide-2:not(.in-view) .with-divider>*{opacity:0}
+ .invitation-app .invite-stack .slide-2.in-view .card-content>.with-divider{animation:none!important;opacity:1}
+ .invitation-app .invite-stack .slide-2.in-view .with-divider>*{animation:reveal-up .9s cubic-bezier(.2,.7,.2,1) .95s both!important}
+ .invitation-app .invite-stack .slide-2 .card-content>:nth-child(3){grid-column:1;grid-row:3;justify-self:center;align-self:baseline}
+ .invitation-app .invite-stack .slide-2 .with-divider>.script-line{grid-column:2;grid-row:3;justify-self:center;align-self:baseline;font-size:clamp(22px,min(4vw,calc(var(--svh) * 3.1)),44px);line-height:1;margin:calc(var(--svh) * 4.4) 0 0;white-space:nowrap}
+ .invitation-app .invite-stack .slide-2 .card-content>:nth-child(7){grid-column:3;grid-row:3;justify-self:center;align-self:baseline}
+ .invitation-app .invite-stack .slide-2 .names.single{font-size:clamp(34px,min(7.2vw,calc(var(--svh) * 5.6)),76px);line-height:1.08;margin:calc(var(--svh) * 4.4) 0 0;white-space:nowrap}
+ .invitation-app .invite-stack .slide-2 .card-content>:nth-child(4){grid-column:1;grid-row:4;justify-self:center;align-self:start}
+ .invitation-app .invite-stack .slide-2 .card-content>:nth-child(8){grid-column:3;grid-row:4;justify-self:center;align-self:start}
+ .invitation-app .invite-stack .slide-2 .card-content>:nth-child(4),
+ .invitation-app .invite-stack .slide-2 .card-content>:nth-child(8){font-size:clamp(24px,min(4.25vw,calc(var(--svh) * 3.3)),46px);line-height:1.2;margin:calc(var(--svh) * 2.2) 0 calc(var(--svh) * 1.1);white-space:nowrap}
+ .invitation-app .invite-stack .slide-2 .card-content>:nth-child(5){grid-column:1;grid-row:5;justify-self:center;align-self:start}
+ .invitation-app .invite-stack .slide-2 .card-content>:nth-child(9){grid-column:3;grid-row:5;justify-self:center;align-self:start}
+ .invitation-app .invite-stack .slide-2 .parent-names{font-size:clamp(15.5px,min(2.58vw,calc(var(--svh) * 2.18)),29.5px);line-height:1.52;margin:0;white-space:nowrap}
+ .invitation-app .invite-stack .slide-2 .with-divider>.divider{grid-column:2;grid-row:4/6;justify-self:center;align-self:center;z-index:2;width:30px;height:60px;object-fit:cover;object-position:50% 50%;margin:0;transform:scale(clamp(.82,calc(var(--svh) * .085),1.15))}
+ .invitation-app .invite-stack .slide-2 .parents-bottom-divider{display:flex;justify-content:center;align-items:center;grid-column:1/-1;grid-row:6;justify-self:center;width:100%;margin:calc(var(--svh) * 3.8) auto calc(var(--svh) * 2.5)}
+ .invitation-app .invite-stack .slide-2 .parents-bottom-divider .divider{width:clamp(140px,22vw,240px);margin:0}
+ .invitation-app .invite-stack .slide-2 .invite-line{grid-column:1/-1;grid-row:7;justify-self:center;font-size:clamp(22px,min(4.2vw,calc(var(--svh) * 3.1)),44px);line-height:1.36;max-width:none;margin:0 auto}
+ .invitation-app .invite-stack .slide-2 .tablet-br{display:inline}
+ /* Slide 3 · Celebrations (3:4 portrait tablet, fairy lights 0-9%, open wall 10-76%, jute floor 83-100%). */
+ .invitation-app .invite-stack .slide-3{width:100%;max-width:none;min-height:var(--screen-height,100svh);--svh:calc(var(--screen-height,100svh) / 100);--paper:#fdba7a;background-color:var(--paper);--blend-current:#fdb26b;--blend-next:#f67e64;--pl:12%;--pr:12%;overflow:hidden}
+ .invitation-app .invite-stack .slide-3 .card-content{width:100%;max-width:none;padding:0;margin:0}
+ .invitation-app .invite-stack .slide-3 .celebration-flow{width:100%;max-width:none;margin:0}
+ .invitation-app .invite-stack .slide-3 .celebration-day{position:relative;isolation:isolate;width:100%;min-height:var(--screen-height,100svh);padding:calc(var(--svh) * 7.8) 14% calc(var(--svh) * 18);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fdba7a}
+ .invitation-app .invite-stack .slide-3 .celebration-day:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,#fdb26b 0%,transparent 3.8%,transparent 90.5%,#f67e64 100%),url('/sai-sravan-yashwitha/invitation/site/celebrations-tablet.webp') center top/cover no-repeat}
+ .invitation-app .invite-stack .slide-3 .celebration-day .ganesha{width:clamp(46px,calc(var(--svh) * 4.8),70px);height:clamp(52px,calc(var(--svh) * 5.4),78px);margin:0 0 calc(var(--svh) * 1.1)}
+ .invitation-app .invite-stack .slide-3 .celebration-date{font-size:clamp(19px,calc(var(--svh) * 2.55),36px);line-height:1.3;margin:0}
+ .invitation-app .invite-stack .slide-3 .celebration-day .celebration-intro{font-size:clamp(15px,calc(var(--svh) * 1.9),27px);line-height:1.35;margin:calc(var(--svh) * .55) auto calc(var(--svh) * 2.0);max-width:70vw}
+ .invitation-app .invite-stack .slide-3 .ceremony-item h4{font-size:clamp(28px,calc(var(--svh) * 4.6),66px);line-height:1.12;margin:0}
+ .invitation-app .invite-stack .slide-3 .ceremony-time{font-size:clamp(16px,calc(var(--svh) * 2.05),29px);line-height:1.35;margin-top:calc(var(--svh) * .45)}
+ .invitation-app .invite-stack .slide-3 .celebration-day .divider{width:clamp(120px,18vw,210px);margin:calc(var(--svh) * 1.3) auto}
+ .invitation-app .invite-stack .slide-3 .celebration-venue-label{font-size:clamp(13px,calc(var(--svh) * 1.65),23px);letter-spacing:.22em;line-height:1.3;margin:0}
+ .invitation-app .invite-stack .slide-3 .celebration-venue{font-size:clamp(20px,calc(var(--svh) * 2.8),40px);max-width:74vw;line-height:1.25;margin-top:calc(var(--svh) * .45)}
+ .invitation-app .invite-stack .slide-3 .celebration-note{font-size:clamp(18px,calc(var(--svh) * 2.75),38px);max-width:72vw;line-height:1.28;margin:0 auto}
+ /* Slide 4 · Wedding (3:4 copper mandap sunset: open sky 0-53%, garlands in corners 0-26%, mandap roof starts ~54%). */
+ .invitation-app .invite-stack .slide-4{width:100%;max-width:none;min-height:var(--screen-height,100svh);--svh:calc(var(--screen-height,100svh) / 100);--paper:#fba772;background-color:var(--paper);--blend-current:#f67e64;--blend-next:#2e010b;--pt:calc(var(--svh) * 6.0);--pb:calc(var(--svh) * 51.0);--pl:12%;--pr:12%;overflow:hidden}
+ .invitation-app .invite-stack .slide-4:before{display:none}
+ .invitation-app .invite-stack .slide-4:after{top:0;right:0;bottom:0;left:0;height:auto;padding-top:0;margin-top:0;background-image:url('/sai-sravan-yashwitha/invitation/site/wedding-tablet.webp');background-position:center bottom;background-size:cover;background-repeat:no-repeat}
+ .invitation-app .invite-stack .slide-4 .section-blend:after{height:clamp(50px,6.5svh,90px)}
+ .invitation-app .invite-stack .slide-4 .card-content{width:100%;max-width:none;min-height:var(--screen-height,100svh);margin:0;padding:var(--pt) 12% var(--pb);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+ .invitation-app .invite-stack .slide-4 .card-content>:first-child{margin-top:0}
+ .invitation-app .invite-stack .slide-4 .card-content>:last-child{margin-bottom:0}
+ .invitation-app .invite-stack .slide-4 .caps.small{font-size:clamp(13px,calc(var(--svh) * 1.45),21px);letter-spacing:.24em;line-height:1.35;margin:0}
+ .invitation-app .invite-stack .slide-4 .script-title{font-size:clamp(54px,calc(var(--svh) * 9.0),124px);line-height:1.05;margin:calc(var(--svh) * .35) 0 calc(var(--svh) * 1.35)}
+ .invitation-app .invite-stack .slide-4 .date{font-size:clamp(16px,calc(var(--svh) * 1.95),28px);letter-spacing:.12em;line-height:1.35;margin:0}
+ .invitation-app .invite-stack .slide-4 .time{font-size:clamp(14px,calc(var(--svh) * 1.75),24px);letter-spacing:.16em;line-height:1.35;margin-top:calc(var(--svh) * .4)}
+ .invitation-app .invite-stack .slide-4 .divider{width:clamp(140px,22vw,240px);margin:calc(var(--svh) * 1.9) auto}
+ .invitation-app .invite-stack .slide-4 .venue{font-size:clamp(22px,calc(var(--svh) * 2.65),38px);letter-spacing:.12em;line-height:1.25;margin:0}
+ .invitation-app .invite-stack .slide-4 .address{font-size:clamp(15px,calc(var(--svh) * 1.85),26px);line-height:1.48;margin-top:calc(var(--svh) * .6)}
+ .invitation-app .invite-stack .slide-4 .location{margin-top:calc(var(--svh) * 2.0);padding:clamp(10px,calc(var(--svh) * 1.0),14px) clamp(22px,2.8vw,32px);font-size:clamp(13px,calc(var(--svh) * 1.35),19px);letter-spacing:.16em}
+ /* Slide 5 · Reception (3:4 burgundy pavilion night: open sky 0-50%, left peacock lamp peak ~49%, pavilion roof ~55%). */
+ .invitation-app .invite-stack .slide-5{width:100%;max-width:none;min-height:var(--screen-height,100svh);--svh:calc(var(--screen-height,100svh) / 100);--paper:#2e010b;background-color:var(--paper);--blend-current:#2e010b;--blend-next:#570104;--pt:calc(var(--svh) * 4.8);--pb:calc(var(--svh) * 46.5);--pl:14%;--pr:14%;overflow:hidden}
+ .invitation-app .invite-stack .slide-5:before{inset:0;height:auto;padding:0;background-image:url('/sai-sravan-yashwitha/invitation/site/reception-tablet.webp');background-position:center bottom;background-size:cover;background-repeat:no-repeat}
+ .invitation-app .invite-stack .slide-5 .section-blend:after{height:clamp(50px,6.5svh,90px)}
+ .invitation-app .invite-stack .slide-5 .card-content{width:100%;max-width:none;min-height:var(--screen-height,100svh);margin:0;padding:var(--pt) 14% var(--pb);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+ .invitation-app .invite-stack .slide-5 .card-content>:first-child{margin-top:0}
+ .invitation-app .invite-stack .slide-5 .card-content>:last-child{margin-bottom:0}
+ .invitation-app .invite-stack .slide-5 .reception-symbols{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(14px,2vw,24px);margin:0 0 calc(var(--svh) * .9)}
+ .invitation-app .invite-stack .slide-5 .reception-symbols .ganesha{width:clamp(42px,calc(var(--svh) * 4.6),66px);height:clamp(48px,calc(var(--svh) * 5.2),74px);margin:0}
+ .invitation-app .invite-stack .slide-5 .reception-symbols .toast{width:clamp(40px,calc(var(--svh) * 4.3),62px);height:clamp(34px,calc(var(--svh) * 3.7),54px);margin:0}
+ .invitation-app .invite-stack .slide-5 .caps.small{max-width:74vw;font-size:clamp(12.5px,calc(var(--svh) * 1.35),19px);letter-spacing:.18em;line-height:1.4;margin:0}
+ .invitation-app .invite-stack .slide-5 .script-title{font-size:clamp(50px,calc(var(--svh) * 8.4),116px);line-height:1.05;margin:calc(var(--svh) * .25) 0 calc(var(--svh) * .9)}
+ .invitation-app .invite-stack .slide-5 .date{font-size:clamp(15.5px,calc(var(--svh) * 1.85),26px);letter-spacing:.11em;line-height:1.35;margin:0}
+ .invitation-app .invite-stack .slide-5 .time{font-size:clamp(14px,calc(var(--svh) * 1.65),23px);letter-spacing:.14em;line-height:1.35;margin-top:calc(var(--svh) * .35)}
+ .invitation-app .invite-stack .slide-5 .divider{width:clamp(140px,22vw,240px);margin:calc(var(--svh) * 1.4) auto}
+ .invitation-app .invite-stack .slide-5 .venue{font-size:clamp(20px,calc(var(--svh) * 2.45),34px);letter-spacing:.1em;line-height:1.25;margin:0}
+ .invitation-app .invite-stack .slide-5 .hall{font-size:clamp(15.5px,calc(var(--svh) * 1.9),26px);letter-spacing:.1em;line-height:1.4;margin:calc(var(--svh) * .3) auto calc(var(--svh) * .6)}
+ .invitation-app .invite-stack .slide-5 .address{font-size:clamp(14.5px,calc(var(--svh) * 1.75),24px);line-height:1.45;margin:0}
+ .invitation-app .invite-stack .slide-5 .location{margin-top:calc(var(--svh) * 1.8);padding:clamp(10px,calc(var(--svh) * .95),14px) clamp(22px,2.8vw,32px);font-size:clamp(12.5px,calc(var(--svh) * 1.3),18px);letter-spacing:.15em}
+ /* Slide 6 · Closing (natural height beyond 100svh so the message card sits generously above the Chola temple scene). */
+ .invitation-app .invite-stack .slide-6{width:100%;max-width:none;min-height:var(--screen-height,100svh);--svh:calc(var(--screen-height,100svh) / 100);--paper:#570104;background-color:var(--paper);--blend-current:#570104;--pt:calc(var(--svh) * 4.5);--pb:61vw;--pl:10%;--pr:10%;overflow:hidden}
+ .invitation-app .invite-stack .slide-6:before{inset:0;height:auto;padding:0;background-image:url('/sai-sravan-yashwitha/invitation/site/closing-tablet.webp');background-position:center bottom;background-size:100% auto;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 2%,#000 16%);mask-image:linear-gradient(to bottom,transparent 0%,transparent 2%,#000 16%)}
+ .invitation-app .invite-stack .slide-6 .hang{width:clamp(54px,7.5vw,92px)}
+ .invitation-app .invite-stack .slide-6 .hang-left{left:0}
+ .invitation-app .invite-stack .slide-6 .hang-right{right:0}
+ .invitation-app .invite-stack .slide-6 .card-content{width:100%;max-width:none;min-height:var(--screen-height,100svh);margin:0;padding:var(--pt) 10% var(--pb);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center}
+ .invitation-app .invite-stack .slide-6 .card-content>:first-child{margin-top:0}
+ .invitation-app .invite-stack .slide-6 .card-content>:last-child{margin-bottom:0}
+ .invitation-app .invite-stack .slide-6 .ganesha{width:clamp(48px,calc(var(--svh) * 4.8),72px);height:clamp(54px,calc(var(--svh) * 5.4),80px);margin:0 0 calc(var(--svh) * 1.1)}
+ .invitation-app .invite-stack .slide-6 .with-love{font-size:clamp(18px,calc(var(--svh) * 2.08),30px);margin:0 0 calc(var(--svh) * .25)}
+ .invitation-app .invite-stack .slide-6 .closing-names{flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:center;gap:.24em;white-space:nowrap;font-size:min(8.4vw,calc(var(--svh) * 5.8));line-height:1.05;margin:0}
+ .invitation-app .invite-stack .slide-6 .closing-names em{font-size:.52em}
+ .invitation-app .invite-stack .slide-6 .closing-message{width:clamp(380px,64vw,740px);max-width:740px;margin:calc(var(--svh) * 2.6) auto;align-self:center}
+ .invitation-app .invite-stack .slide-6 .invited-by{width:100%;max-width:780px;gap:calc(var(--svh) * .55);padding:calc(var(--svh) * 1.8) 4% 0}
+ .invitation-app .invite-stack .slide-6 .invited-by>.caps.small{font-size:clamp(13px,calc(var(--svh) * 1.4),21px);letter-spacing:.22em;margin:0 0 calc(var(--svh) * .2)}
+ .invitation-app .invite-stack .slide-6 .invited-by p:not(.caps),
+ .invitation-app .invite-stack .slide-6 .invited-by p.inviter-single-line:not(.caps){font-size:clamp(16px,calc(var(--svh) * 1.82),27px);line-height:1.38;margin:0}
+ .invitation-app .invite-stack .slide-6 .creator-credit{bottom:max(10px,env(safe-area-inset-bottom))}
+ .invitation-app .invite-stack .slide-6 .creator-credit a{font-size:clamp(12.5px,calc(var(--svh) * 1.15),16px);text-shadow:0 1px 4px #240202e6,0 0 12px #240202b3}
+}
+@media screen and (min-width:600px) and (max-width:1024px) and (min-height:500px) and (min-aspect-ratio:4/5),
+       screen and (min-width:1025px) and (max-width:1366px) and (min-height:500px) and (hover:none) and (pointer:coarse) and (min-aspect-ratio:4/5){
+ .invitation-app .invite-stack .slide-1{--pt:calc(var(--svh) * 33.8);--pb:calc(var(--svh) * 1.2);background:radial-gradient(ellipse 72% 72% at 50% 56%,#fdc98c 0%,#fdc17b 62%,#fcb56b 100%)}
+ .invitation-app .invite-stack .slide-1:after{width:min(100%,calc(var(--screen-height,100svh) * .78));margin:0 auto;top:calc(var(--svh) * -3.0);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+ .invitation-app .invite-stack .slide-1 .logo{width:clamp(54px,calc(var(--svh) * 7.6),104px);height:clamp(54px,calc(var(--svh) * 7.6),104px);margin-bottom:calc(var(--svh) * .35)}
+ .invitation-app .invite-stack .slide-1 .title-caps{font-size:clamp(17px,calc(var(--svh) * 2.2),30px)}
+ .invitation-app .invite-stack .slide-1 .card-content>.divider{width:clamp(84px,9.5vw,120px);margin:calc(var(--svh) * .35) auto}
+ .invitation-app .invite-stack .slide-1 .invitation-eyebrow{font-size:clamp(12px,calc(var(--svh) * 1.3),18px)}
+ .invitation-app .invite-stack .slide-1 .invite-line{font-size:clamp(14px,calc(var(--svh) * 1.75),23px);margin:calc(var(--svh) * .5) auto calc(var(--svh) * .35)}
+ .invitation-app .invite-stack .slide-1 .names{font-size:min(8.8vw,calc(var(--svh) * 6.5));margin:calc(var(--svh) * .35) auto}
+ .invitation-app .invite-stack .slide-1 .tablet-divider{margin-top:calc(var(--svh) * .4)}
+ .invitation-app .invite-stack .slide-1 .tablet-divider .divider{width:clamp(74px,8.5vw,110px)}
+ .invitation-app .invite-stack .slide-1 .countdown-wrap{width:min(100%,680px);margin-top:calc(var(--svh) * 1.0)}
+ .invitation-app .invite-stack .slide-1 .countdown{margin-top:calc(var(--svh) * .85)}
+ .invitation-app .invite-stack .slide-1 .countdown>div{padding:calc(var(--svh) * 1.2) 8px}
+ .invitation-app .invite-stack .slide-1 .countdown strong{font-size:clamp(22px,calc(var(--svh) * 3.8),52px)}
+ .invitation-app .invite-stack .slide-1 .scroll-cue{min-height:34px;margin-bottom:0;padding:2px 14px;gap:4px}
+ /* Slide 2 landscape tablet: match peach wall + crimson carpet edge-to-edge. */
+ .invitation-app .invite-stack .slide-2{background:linear-gradient(to bottom,#fcb167 0%,#fcb069 81.1%,#fdba60 81.4%,#8b030a 81.8%,#8b0208 100%)}
+ .invitation-app .invite-stack .slide-2:before{width:min(100%,calc(var(--screen-height,100svh) * .78));margin:0 auto;background-position:center bottom;background-size:100% auto;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+ .invitation-app .invite-stack .slide-2 .card-content{width:min(100%,calc(var(--screen-height,100svh) * .72));margin:0 auto;padding:var(--pt) 20px var(--pb)}
+ .invitation-app .invite-stack .slide-2 .ganesha{width:clamp(46px,calc(var(--svh) * 6.8),86px);height:clamp(52px,calc(var(--svh) * 7.6),96px);margin-bottom:calc(var(--svh) * .7)}
+ .invitation-app .invite-stack .slide-2 .blessing-head{font-size:clamp(14px,calc(var(--svh) * 1.95),26px);margin:0}
+ .invitation-app .invite-stack .slide-2 .names.single{font-size:clamp(32px,calc(var(--svh) * 5.2),68px);margin-top:calc(var(--svh) * 3.0)}
+ .invitation-app .invite-stack .slide-2 .parent-names{font-size:clamp(14px,calc(var(--svh) * 2.0),25px)}
+ .invitation-app .invite-stack .slide-2 .with-divider>.script-line{margin-top:calc(var(--svh) * 3.0)}
+ .invitation-app .invite-stack .slide-2 .card-content>:nth-child(4),
+ .invitation-app .invite-stack .slide-2 .card-content>:nth-child(8){margin:calc(var(--svh) * 1.6) 0 calc(var(--svh) * .8)}
+ .invitation-app .invite-stack .slide-2 .parents-bottom-divider{margin:calc(var(--svh) * 2.2) auto calc(var(--svh) * 1.6)}
+ .invitation-app .invite-stack .slide-2 .invite-line{margin-top:0;font-size:clamp(20px,calc(var(--svh) * 2.8),38px)}
+ /* Slide 3 landscape tablet: match peach wall + jute floor edge-to-edge. */
+ .invitation-app .invite-stack .slide-3 .celebration-day{background:linear-gradient(to bottom,#fdb26b 0%,#fdb874 87.1%,#c6591c 87.4%,#a85014 87.9%,#f09d49 88.4%,#faad58 91%,#f67e64 100%);padding-top:calc(var(--svh) * 7.2);padding-bottom:calc(var(--svh) * 16.5)}
+ .invitation-app .invite-stack .slide-3 .celebration-day:before{width:min(100%,calc(var(--screen-height,100svh) * .78));margin:0 auto;background:linear-gradient(to bottom,#fdb26b 0%,transparent 3.8%,transparent 90.5%,#f67e64 100%),url('/sai-sravan-yashwitha/invitation/site/celebrations-tablet.webp') center top/100% auto no-repeat;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+ .invitation-app .invite-stack .slide-3 .ceremony-item h4{font-size:clamp(24px,calc(var(--svh) * 4.1),56px)}
+ .invitation-app .invite-stack .slide-3 .celebration-day .divider{margin:calc(var(--svh) * .95) auto}
+ /* Slide 4 landscape tablet: extend coral sunset sky and lotus pond edge-to-edge behind the 3:4 mandap. */
+ .invitation-app .invite-stack .slide-4{--pt:calc(var(--svh) * 4.2);--pb:calc(var(--svh) * 49.5);background:linear-gradient(to bottom,#f67e64 0%,#f8916c 16%,#fba170 34%,#fa9f6e 50%,#ef7061 63%,#64402c 71%,#4a321e 84%,#461b18 100%)}
+ .invitation-app .invite-stack .slide-4:after{width:min(100%,calc(var(--screen-height,100svh) * .78));margin:0 auto;background-position:center bottom;background-size:100% auto;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+ .invitation-app .invite-stack .slide-4 .script-title{font-size:clamp(46px,calc(var(--svh) * 8.4),98px);margin:calc(var(--svh) * .25) 0 calc(var(--svh) * 1.0)}
+ .invitation-app .invite-stack .slide-4 .divider{width:clamp(120px,14vw,200px);margin:calc(var(--svh) * 1.25) auto}
+ .invitation-app .invite-stack .slide-4 .location{margin-top:calc(var(--svh) * 1.4)}
+ /* Slide 5 landscape tablet: extend burgundy night sky and warm horizon glow edge-to-edge. */
+ .invitation-app .invite-stack .slide-5{--pt:calc(var(--svh) * 3.2);--pb:calc(var(--svh) * 47.0);background:linear-gradient(to bottom,#2e010b 0%,#34010c 36%,#430110 50%,#5f1411 63%,#772614 71%,#49190a 80%,#360f06 100%)}
+ .invitation-app .invite-stack .slide-5:before{width:min(100%,calc(var(--screen-height,100svh) * .78));margin:0 auto;background-position:center bottom;background-size:100% auto;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+ .invitation-app .invite-stack .slide-5 .reception-symbols{margin-bottom:calc(var(--svh) * .55)}
+ .invitation-app .invite-stack .slide-5 .reception-symbols .ganesha{width:clamp(34px,calc(var(--svh) * 4.0),52px);height:clamp(38px,calc(var(--svh) * 4.5),58px)}
+ .invitation-app .invite-stack .slide-5 .reception-symbols .toast{width:clamp(32px,calc(var(--svh) * 3.7),48px);height:clamp(28px,calc(var(--svh) * 3.2),42px)}
+ .invitation-app .invite-stack .slide-5 .script-title{font-size:clamp(42px,calc(var(--svh) * 7.6),90px);margin:calc(var(--svh) * .15) 0 calc(var(--svh) * .55)}
+ .invitation-app .invite-stack .slide-5 .divider{width:clamp(110px,13vw,180px);margin:calc(var(--svh) * .9) auto}
+ .invitation-app .invite-stack .slide-5 .location{margin-top:calc(var(--svh) * 1.1)}
+ /* Slide 6 landscape tablet: natural height beyond 100svh with horizon glow locked to bottom-aligned temple art. */
+ .invitation-app .invite-stack .slide-6{--pt:calc(var(--svh) * 4.0);--pb:calc(var(--svh) * 48.0);background:#570104 linear-gradient(to bottom,#570104 0%,#5a0104 42%,#6f0103 54%,#c22a06 63%,#7d340d 71%,#b5450b 87%,#b84805 100%) center bottom/100% calc(var(--screen-height,100svh) * 1.04) no-repeat}
+ .invitation-app .invite-stack .slide-6:before{width:min(100%,calc(var(--screen-height,100svh) * .78));margin:0 auto;background-position:center bottom;background-size:100% auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 14%),linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0%,#000 14%),linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}
+ .invitation-app .invite-stack .slide-6 .hang{width:clamp(42px,5.2vw,68px)}
+ .invitation-app .invite-stack .slide-6 .ganesha{width:clamp(38px,calc(var(--svh) * 4.2),54px);height:clamp(42px,calc(var(--svh) * 4.7),60px);margin-bottom:calc(var(--svh) * .7)}
+ .invitation-app .invite-stack .slide-6 .with-love{font-size:clamp(15px,calc(var(--svh) * 1.85),23px);margin-bottom:calc(var(--svh) * .2)}
+ .invitation-app .invite-stack .slide-6 .closing-names{font-size:min(7.2vw,calc(var(--svh) * 5.2))}
+ .invitation-app .invite-stack .slide-6 .closing-message{width:clamp(320px,50vw,560px);max-width:560px;margin:calc(var(--svh) * 2.2) auto}
+ .invitation-app .invite-stack .slide-6 .invited-by{padding-top:calc(var(--svh) * 1.4);gap:calc(var(--svh) * .4)}
+ .invitation-app .invite-stack .slide-6 .invited-by p:not(.caps),
+ .invitation-app .invite-stack .slide-6 .invited-by p.inviter-single-line:not(.caps){font-size:clamp(14px,calc(var(--svh) * 1.75),22px);line-height:1.35}
+}
+/* Portrait tablet alignment (768px-1024px, plus 1025px-1366px touch tablets) for Haldi / Pellikoduku (Slide 3), Wedding (Slide 4), and Reception (Slide 5).
+   Keeps mobile, desktop (hover/fine pointer), small tablets (<768px), and landscape tablets untouched. */
+@media screen and (min-width:768px) and (max-width:1024px) and (min-height:500px) and (max-aspect-ratio:4/5),
+       screen and (min-width:1025px) and (max-width:1366px) and (min-height:500px) and (hover:none) and (pointer:coarse) and (max-aspect-ratio:4/5){
+ /* Slide 3 · Haldi / Pellikoduku (matched to tablet reference): header 6.5-22%, 2-col events 26-35%, venue 42-50%, note 56-66%. */
+ .invitation-app .invite-stack .slide-3 .celebration-day{padding:calc(var(--svh) * 6.4) 4.5% calc(var(--svh) * 33.0);display:grid;grid-template-columns:minmax(0,51fr) clamp(32px,4.0vw,48px) minmax(0,49fr);grid-template-rows:repeat(10,auto);column-gap:clamp(6px,1vw,12px);justify-items:center;align-items:start;align-content:start}
+ .invitation-app .invite-stack .slide-3 .celebration-day:after{content:'';grid-column:2;grid-row:4/6;justify-self:center;align-self:stretch;width:1px;z-index:1;margin:calc(var(--svh) * -.5) 0;background:linear-gradient(to bottom,transparent 0%,#b8862ed9 8%,#b8862ed9 35%,transparent 37%,transparent 63%,#b8862ed9 65%,#b8862ed9 92%,transparent 100%)}
+ .invitation-app .invite-stack .slide-3 .celebration-day .ganesha{grid-column:1/-1;grid-row:1;width:clamp(54px,calc(var(--svh) * 5.8),82px);height:clamp(60px,calc(var(--svh) * 6.4),90px);margin:0 0 calc(var(--svh) * 1.5)}
+ .invitation-app .invite-stack .slide-3 .celebration-date{grid-column:1/-1;grid-row:2;font-size:clamp(24px,min(4.4vw,calc(var(--svh) * 3.35)),52px);line-height:1.18;margin:0 0 calc(var(--svh) * 1.5)}
+ .invitation-app .invite-stack .slide-3 .celebration-day .celebration-intro{grid-column:1/-1;grid-row:3;max-width:84vw;font-size:clamp(20px,min(3.35vw,calc(var(--svh) * 2.6)),40px);line-height:1.25;margin:0 auto calc(var(--svh) * 2.8)}
+ .invitation-app .invite-stack .slide-3 .ceremony-item{display:contents}
+ .invitation-app .invite-stack .slide-3 .celebration-day>:nth-child(4)>h4{grid-column:1;grid-row:4;justify-self:center;align-self:baseline}
+ .invitation-app .invite-stack .slide-3 .celebration-day>:nth-child(4)>.ceremony-time{grid-column:1;grid-row:5;justify-self:center;align-self:baseline}
+ .invitation-app .invite-stack .slide-3 .celebration-day>:nth-child(6)>h4{grid-column:3;grid-row:4;justify-self:center;align-self:baseline}
+ .invitation-app .invite-stack .slide-3 .celebration-day>:nth-child(6)>.ceremony-time{grid-column:3;grid-row:5;justify-self:center;align-self:baseline}
+ .invitation-app .invite-stack .slide-3 .ceremony-item h4{font-size:clamp(23px,min(4.85vw,calc(var(--svh) * 3.85)),56px);line-height:1.15;margin:0;white-space:nowrap}
+ .invitation-app .invite-stack .slide-3 .ceremony-time{font-size:clamp(17.5px,min(3.05vw,calc(var(--svh) * 2.5)),38px);line-height:1.28;margin:calc(var(--svh) * 1.8) 0 0;white-space:nowrap}
+ .invitation-app .invite-stack .slide-3 .celebration-day>:nth-child(5){grid-column:2;grid-row:4/6;justify-self:center;align-self:center;z-index:2;width:36px;height:52px;object-fit:cover;object-position:50% 50%;margin:0;transform:scale(clamp(.86,calc(var(--svh) * .085),1.15))}
+ .invitation-app .invite-stack .slide-3 .celebration-day>:nth-child(7){grid-column:1/-1;grid-row:6;width:clamp(160px,24vw,260px);margin:calc(var(--svh) * 1.8) auto calc(var(--svh) * 1.3)}
+ .invitation-app .invite-stack .slide-3 .celebration-venue-label{grid-column:1/-1;grid-row:7;font-size:clamp(16px,min(2.6vw,calc(var(--svh) * 2.05)),32px);letter-spacing:.24em;line-height:1.28;margin:0 0 calc(var(--svh) * 1.0)}
+ .invitation-app .invite-stack .slide-3 .celebration-venue{grid-column:1/-1;grid-row:8;max-width:84vw;font-size:clamp(26px,min(4.4vw,calc(var(--svh) * 3.55)),54px);line-height:1.18;margin:0}
+ .invitation-app .invite-stack .slide-3 .celebration-day>:nth-child(10){grid-column:1/-1;grid-row:9;width:clamp(160px,24vw,260px);margin:calc(var(--svh) * 1.6) auto calc(var(--svh) * 1.3)}
+ .invitation-app .invite-stack .slide-3 .celebration-note{grid-column:1/-1;grid-row:10;max-width:80vw;font-size:clamp(26px,min(4.9vw,calc(var(--svh) * 4.05)),60px);line-height:1.28;margin:0 auto}
+ /* Slide 4 · Wedding (matched to tablet reference): heading 9-20%, 3-col calendar 24.5-28.5%, timing 30.5-32%, lotus 34-36%, venue 37.5-42%, btn 45-48.5%. */
+ .invitation-app .invite-stack .slide-4{--pt:calc(var(--svh) * 7.2);--pb:calc(var(--svh) * 51.5)}
+ .invitation-app .invite-stack .slide-4 .card-content{padding:var(--pt) 5% var(--pb);justify-content:flex-start}
+ .invitation-app .invite-stack .slide-4 .caps.small{font-size:clamp(13.5px,calc(var(--svh) * 1.45),21px);letter-spacing:.30em;line-height:1.25;margin:0}
+ .invitation-app .invite-stack .slide-4 .script-title{font-size:clamp(58px,calc(var(--svh) * 8.8),124px);line-height:1.05;margin:calc(var(--svh) * 1.3) 0 calc(var(--svh) * 2.4)}
+ .invitation-app .invite-stack .slide-4 .date{width:100%;margin:0}
+ .invitation-app .invite-stack .slide-4 .date-inline{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .invitation-app .invite-stack .slide-4 .date-calendar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(18px,3.0vw,36px);width:min(100%,68vw);margin:0 auto}
+ .invitation-app .invite-stack .slide-4 .cal-side{font-size:clamp(14px,min(2.35vw,calc(var(--svh) * 1.75)),24px);letter-spacing:.18em;line-height:1.2;white-space:nowrap}
+ .invitation-app .invite-stack .slide-4 .cal-left{text-align:right}
+ .invitation-app .invite-stack .slide-4 .cal-right{text-align:left}
+ .invitation-app .invite-stack .slide-4 .cal-day{font-size:clamp(46px,calc(var(--svh) * 4.85),70px);line-height:.95;letter-spacing:.04em;font-variant-numeric:lining-nums tabular-nums}
+ .invitation-app .invite-stack .slide-4 .time{font-size:clamp(14px,calc(var(--svh) * 1.6),22.5px);letter-spacing:.24em;line-height:1.25;margin-top:calc(var(--svh) * 1.8);white-space:nowrap}
+ .invitation-app .invite-stack .slide-4 .divider{width:32px;height:46px;object-fit:cover;object-position:50% 50%;margin:calc(var(--svh) * .35) auto calc(var(--svh) * .25);transform:scale(clamp(.84,calc(var(--svh) * .078),1.08))}
+ .invitation-app .invite-stack .slide-4 .venue{font-size:clamp(23px,calc(var(--svh) * 2.55),37px);letter-spacing:.16em;line-height:1.2;margin:0}
+ .invitation-app .invite-stack .slide-4 .address{font-size:clamp(15px,min(2.45vw,calc(var(--svh) * 1.85)),26px);line-height:1.32;margin-top:calc(var(--svh) * .7);white-space:nowrap}
+ .invitation-app .invite-stack .slide-4 .addr-br{display:none}
+ .invitation-app .invite-stack .slide-4 .addr-space{display:inline}
+ .invitation-app .invite-stack .slide-4 .location{margin-top:calc(var(--svh) * 1.5);min-width:min(100%,34vw);justify-content:center;padding:clamp(10px,calc(var(--svh) * 1.0),14px) clamp(22px,2.8vw,32px);font-size:clamp(13px,calc(var(--svh) * 1.3),19px);letter-spacing:.16em}
+ /* Slide 5 · Reception: header 6-26%, single-row date|floral|time 28-30%, toast 31-35%, venue 37-45%, btn 48-53%. */
+ .invitation-app .invite-stack .slide-5{--pt:calc(var(--svh) * 6.0);--pb:calc(var(--svh) * 45.0)}
+ .invitation-app .invite-stack .slide-5 .card-content{padding:var(--pt) 6% var(--pb);display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);grid-template-rows:repeat(9,auto);column-gap:0;justify-items:center;align-items:center;align-content:start}
+ .invitation-app .invite-stack .slide-5 .reception-symbols{display:contents}
+ .invitation-app .invite-stack .slide-5 .reception-symbols .ganesha{grid-column:1/-1;grid-row:1;justify-self:center;margin:0 0 calc(var(--svh) * 2.2)}
+ .invitation-app .invite-stack .slide-5 .caps.small{grid-column:1/-1;grid-row:2;justify-self:center;max-width:92vw;white-space:nowrap;margin:0 0 calc(var(--svh) * 1.5)}
+ .invitation-app .invite-stack .slide-5 .script-title{grid-column:1/-1;grid-row:3;justify-self:center;margin:0 0 calc(var(--svh) * 1.8)}
+ .invitation-app .invite-stack .slide-5 .date{grid-column:2;grid-row:4;justify-self:end;align-self:center;white-space:nowrap;margin:0}
+ .invitation-app .invite-stack .slide-5 .divider{grid-column:3;grid-row:4;justify-self:center;align-self:center;width:27px;height:30px;object-fit:cover;object-position:47.5% 50%;margin:0 clamp(14px,2.2vw,24px)}
+ .invitation-app .invite-stack .slide-5 .time{grid-column:4;grid-row:4;justify-self:start;align-self:center;white-space:nowrap;margin:0}
+ .invitation-app .invite-stack .slide-5 .reception-symbols .toast{grid-column:1/-1;grid-row:5;justify-self:center;margin:calc(var(--svh) * 1.7) 0 calc(var(--svh) * 1.5)}
+ .invitation-app .invite-stack .slide-5 .venue{grid-column:1/-1;grid-row:6;justify-self:center;margin:0 0 calc(var(--svh) * .35)}
+ .invitation-app .invite-stack .slide-5 .hall{grid-column:1/-1;grid-row:7;justify-self:center;margin:0 0 calc(var(--svh) * 1.1)}
+ .invitation-app .invite-stack .slide-5 .address{grid-column:1/-1;grid-row:8;justify-self:center;white-space:nowrap;margin:0}
+ .invitation-app .invite-stack .slide-5 .addr-br{display:none}
+ .invitation-app .invite-stack .slide-5 .addr-space{display:inline}
+ .invitation-app .invite-stack .slide-5 .location{grid-column:1/-1;grid-row:9;justify-self:center;min-width:min(100%,40vw);justify-content:center;margin:calc(var(--svh) * 2.0) 0 0}
+}
+@media screen and (min-width:768px) and (max-width:1024px) and (min-height:500px) and (max-aspect-ratio:4/5) and (prefers-reduced-motion:no-preference),
+       screen and (min-width:1025px) and (max-width:1366px) and (min-height:500px) and (hover:none) and (pointer:coarse) and (max-aspect-ratio:4/5) and (prefers-reduced-motion:no-preference){
+ .invitation-app .invite-stack .slide-3:not(.in-view) .ceremony-item>*{opacity:0}
+ .invitation-app .invite-stack .slide-3.in-view .celebration-day>.ceremony-item{animation:none!important;opacity:1}
+ .invitation-app .invite-stack .slide-3.in-view .ceremony-item>*{animation:reveal-up .9s cubic-bezier(.2,.7,.2,1) both!important}
+ .invitation-app .invite-stack .slide-3.in-view .celebration-day>:nth-child(4)>*{animation-delay:.55s!important}
+ .invitation-app .invite-stack .slide-3.in-view .celebration-day>:nth-child(6)>*{animation-delay:.75s!important}
+ .invitation-app .invite-stack .slide-5:not(.in-view) .reception-symbols>*{opacity:0}
+ .invitation-app .invite-stack .slide-5.in-view .card-content>.reception-symbols{animation:none!important;opacity:1}
+ .invitation-app .invite-stack .slide-5.in-view .reception-symbols>*{animation:reveal-up .9s cubic-bezier(.2,.7,.2,1) both!important}
+ .invitation-app .invite-stack .slide-5.in-view .reception-symbols>.ganesha{animation-delay:.15s!important}
+ .invitation-app .invite-stack .slide-5.in-view .reception-symbols>.toast{animation-delay:.55s!important}
+}
+
+/* Dummy RSVP: trigger reuses the closing page's gold pill; the sheet sits inside the invitation frame. */
+.slide-6 .rsvp-open{align-self:center;border:1px solid #d9b36e;cursor:pointer;font:inherit;font-family:Caps,serif;font-size:calc(var(--u)*2.8);letter-spacing:.16em}
+.rsvp-overlay{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:#1a0507b8;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.rsvp-sheet{position:relative;width:100%;max-width:400px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:28px 22px 24px;border:1px solid #d9b36e8c;border-radius:18px;background:linear-gradient(#540a09,#3a0607);box-shadow:0 18px 50px #000a,inset 0 0 0 5px #d9b36e26;color:var(--gold);text-align:center;font-family:Serif,Georgia,serif}
+.rsvp-sheet .caps.small{font-family:Caps,serif;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#f0d6a6;margin:0}
+.rsvp-title{font-family:Script,cursive;font-weight:400;font-size:2.6rem;line-height:1.2;color:var(--gold);margin:4px 0 2px}
+.rsvp-lede{font-size:1rem;line-height:1.45;color:#f7e3bd;margin:0 0 18px}
+.rsvp-form{display:flex;flex-direction:column;gap:14px;text-align:left}
+.rsvp-form .caps.small,.rsvp-form .rsvp-title,.rsvp-form .rsvp-lede{text-align:center}
+.rsvp-field{display:flex;flex-direction:column;gap:6px}
+.rsvp-field>span,.rsvp-choice legend{font-family:Caps,serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#f0d6a6}
+.rsvp-field input,.rsvp-field select,.rsvp-field textarea{-webkit-appearance:none;appearance:none;width:100%;box-sizing:border-box;margin:0;padding:11px 14px;border:1px solid #d9b36e8c;border-radius:12px;background:#fff7e8;color:#4b2d19;font:16px/1.4 Georgia,'Times New Roman',serif}
+.rsvp-field select{background:#fff7e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a1c22' stroke-width='1.6'/%3E%3C/svg%3E") right 14px center no-repeat;padding-right:36px}
+.rsvp-field textarea{resize:none}
+.rsvp-field input:focus,.rsvp-field select:focus,.rsvp-field textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.rsvp-choice{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rsvp-choice legend{grid-column:1/-1;padding:0;margin-bottom:6px}
+.rsvp-choice label{position:relative;display:block;cursor:pointer}
+.rsvp-choice input{position:absolute;opacity:0;width:1px;height:1px}
+.rsvp-choice span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;box-sizing:border-box;border:1px solid #d9b36e8c;border-radius:12px;color:#f7e3bd;font-size:.95rem;text-align:center;line-height:1.2}
+.rsvp-choice input:checked+span{background:var(--gold);border-color:var(--gold);color:#4a1016}
+.rsvp-choice input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.rsvp-error{margin:0;color:#ffd0c4;font-size:.95rem;text-align:center}
+.rsvp-submit{align-self:center;min-height:44px;margin-top:4px;padding:11px 30px;border:0;border-radius:999px;background:var(--gold);color:#4a1016;font-family:Caps,serif;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px #0006}
+.rsvp-close{position:absolute;top:8px;right:10px;width:36px;height:36px;padding:0;border:0;background:none;color:#f0d6a6;font-size:28px;line-height:1;cursor:pointer}
+.rsvp-done{display:flex;flex-direction:column;align-items:center;padding:12px 0 4px}
+@media print{.rsvp-open,.rsvp-overlay{display:none!important}}

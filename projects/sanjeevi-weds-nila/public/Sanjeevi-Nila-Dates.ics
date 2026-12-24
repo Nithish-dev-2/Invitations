@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sanjeevi & Nila Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sanjeevi & Nila Wedding & Reception
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:wedding-sanjeevi-nila-20261120@sanjeeviwedsnila.com
+DTSTAMP:20261026T000000Z
+DTSTART:20261120T034500Z
+DTEND:20261120T070000Z
+SUMMARY:💍 Sanjeevi & Nila — Wedding Ceremony (திருமணம்)
+DESCRIPTION:With divine grace and families' blessings\, you are cordially invited to the sacred Wedding Ceremony of Sanjeevi & Nila.\n\nDate: Friday\, 20 November 2026\nAuspicious Muhurtham: 9:15 AM IST\nVenue: Arulmigu Sri Varadharaja Perumal Temple\, Sengal Malai\, Karur.
+LOCATION:Arulmigu Sri Varadharaja Perumal Temple\, Sengal Malai\, Karur\, Tamil Nadu 639113
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:reception-sanjeevi-nila-20261122@sanjeeviwedsnila.com
+DTSTAMP:20261026T000000Z
+DTSTART:20261122T060000Z
+DTEND:20261122T093000Z
+SUMMARY:🎉 Sanjeevi & Nila — Wedding Reception (திருமண வரவேற்பு)
+DESCRIPTION:With joy and celebration\, you are cordially invited to the Wedding Reception of Sanjeevi & Nila.\n\nDate: Sunday\, 22 November 2026\nTime: 11:30 AM to 3:00 PM IST\nVenue: Malaiamman Marriage Hall\, Thalavapalayam\, Karur.
+LOCATION:Malaiamman Marriage Hall\, Pugalur Main Road\, Punjai Thottakurichi\, Thalavapalayam\, Karur\, Tamil Nadu 639113
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
