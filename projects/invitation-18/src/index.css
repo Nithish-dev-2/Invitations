@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Aurora';
+  src: url('/invitation-18/Font/Aurora.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Theme: wine red, burgundy, antique gold and champagne ivory */
+@theme {
+  --color-wine: #6b1426;
+  --color-burgundy: #4a0b18;
+  --color-burgundy-deep: #2a0710;
+  --color-gold: #b8935a;
+  --color-gold-light: #e3c78f;
+  --color-gold-deep: #8a6a35;
+  --color-ivory: #f8f1e3;
+  --color-ivory-deep: #efe2c9;
+  --color-ink: #3a0c14;
+
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-display: 'Cinzel', serif;
+  --font-script: 'Pinyon Script', 'Great Vibes', cursive;
+  --font-label: 'Marcellus', serif;
+  --font-aurora: 'Aurora', 'Cormorant Garamond', serif;
+  --font-heading: 'Playfair Display', 'Times New Roman', serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-burgundy-deep);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea,
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-deep);
+  border-radius: 4px;
+}
+@media (max-width: 639px) {
+  html,
+  body {
+    scrollbar-width: none;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Small uppercase label used above every heading */
+.kicker {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  letter-spacing: 0.38em;
+  margin-right: -0.38em;
+  text-transform: uppercase;
+}
+
+/* Antique-gold foil text */
+.text-foil {
+  background: linear-gradient(180deg, #f6e3b4 0%, #d9b46e 42%, #f0d69e 58%, #a77c3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* The CC monogram drawn through a mask, so it can take any fill */
+.monogram {
+  -webkit-mask: url('/invitation-18/Assests/cc/cc-monogram.png') center / contain no-repeat;
+  mask: url('/invitation-18/Assests/cc/cc-monogram.png') center / contain no-repeat;
+  aspect-ratio: 640 / 584;
+}
+
+/* Fine champagne paper grain for the ivory sections */
+.paper {
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Deep wine velvet for the dark sections */
+.velvet {
+  background-color: var(--color-burgundy);
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(122, 26, 44, 0.75), transparent 70%),
+    radial-gradient(ellipse at 50% 110%, rgba(20, 3, 8, 0.8), transparent 60%);
+}
+
+/* Gentle light sweep across gold buttons */
+@keyframes sheen {
+  0%,
+  55% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+.animate-sheen {
+  animation: sheen 4.5s ease-in-out infinite;
+}
+
+/* Slow band of light across "tap" prompts */
+.tap-shimmer {
+  background-image: linear-gradient(105deg, #8a6a35 0%, #b8935a 35%, #f3dfae 50%, #b8935a 65%, #8a6a35 100%);
+  background-size: 300% 100%;
+  background-position: 100% center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tapShimmer 4s ease-in-out 1s infinite;
+}
+@keyframes tapShimmer {
+  0% {
+    background-position: 100% center;
+  }
+  50%,
+  100% {
+    background-position: 0% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* A very short, soft crossfade: the section tucks 4svh under the one above and fades in */
+.blend-soft {
+  margin-top: -4svh;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.18) 1.2svh, rgba(0, 0, 0, 0.55) 2.4svh, rgba(0, 0, 0, 0.88) 3.4svh, #000 4svh);
+  mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.18) 1.2svh, rgba(0, 0, 0, 0.55) 2.4svh, rgba(0, 0, 0, 0.88) 3.4svh, #000 4svh);
+}
+
+
+/* Thin gold scrollbar for the wedding wishes list */
+.wishes-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 147, 90, 0.6) transparent;
+}
+.wishes-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.wishes-scroll::-webkit-scrollbar-thumb {
+  background: rgba(184, 147, 90, 0.6);
+  border-radius: 4px;
+}
