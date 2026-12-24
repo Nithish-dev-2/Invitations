@@ -1,0 +1,117 @@
+/* Scoped styles for WeddingTimelineSection — leaves global styles untouched. */
+
+.wedding-timeline-section {
+  --wt-crimson: #6e0f28;
+  --wt-espresso: #47241a;
+  --wt-bronze: #9a6c2e;
+  --wt-gold-bright: #dfc078;
+}
+
+/* Soft contoured drop shadow hugging each scalloped watercolor badge cutout */
+.wt-badge-shadow {
+  filter: drop-shadow(0 8px 14px rgba(102, 68, 42, 0.16))
+    drop-shadow(0 2px 5px rgba(118, 82, 54, 0.1));
+}
+
+/* Gentle continuous floating breath on timeline petals */
+@keyframes wtPetalDriftA {
+  0% {
+    transform: translate3d(0, -6%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.68;
+  }
+  84% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(24px, 112%, 0) rotate(138deg);
+    opacity: 0;
+  }
+}
+
+@keyframes wtPetalDriftB {
+  0% {
+    transform: translate3d(0, -6%, 0) rotate(14deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.58;
+  }
+  82% {
+    opacity: 0.54;
+  }
+  100% {
+    transform: translate3d(-22px, 112%, 0) rotate(-130deg);
+    opacity: 0;
+  }
+}
+
+.wt-petal-a {
+  animation: wtPetalDriftA 14.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.wt-petal-b {
+  animation: wtPetalDriftB 16.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Gentle continuous floating breath on scrolled-in watercolor crests */
+@keyframes wtBadgeFloatEven {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes wtBadgeFloatOdd {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+
+.wt-badge-float-even {
+  animation: wtBadgeFloatEven 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wt-badge-float-odd {
+  animation: wtBadgeFloatOdd 3.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wt-spine-spark {
+  background: radial-gradient(
+    circle,
+    #fffdf4 0%,
+    #ffe396 36%,
+    rgba(214, 166, 76, 0.58) 62%,
+    rgba(214, 166, 76, 0) 100%
+  );
+  box-shadow: 0 0 12px 2px rgba(235, 185, 86, 0.65);
+}
+
+.wedding-timeline-section.is-paused .wt-petal-a,
+.wedding-timeline-section.is-paused .wt-petal-b,
+.wedding-timeline-section.is-paused .wt-badge-float-even,
+.wedding-timeline-section.is-paused .wt-badge-float-odd {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wt-petal-a,
+  .wt-petal-b,
+  .wt-badge-float-even,
+  .wt-badge-float-odd {
+    animation: none !important;
+  }
+}

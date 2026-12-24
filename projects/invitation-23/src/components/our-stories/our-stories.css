@@ -1,0 +1,86 @@
+/* Scoped styles for the Our Stories taped Polaroid scrapbook collage section. */
+
+.our-stories-section {
+  --os-burgundy: #6e0f28;
+  --os-plum: #4e222a;
+  --os-ivory: #fbf4e9;
+  --os-gold: #c79248;
+}
+
+/* Subtle painted pink petals drifting down across the blush garden backdrop */
+@keyframes osPetalFall {
+  0% {
+    transform: translate3d(0, -6%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.68;
+  }
+  82% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(26px, 112%, 0) rotate(145deg);
+    opacity: 0;
+  }
+}
+
+@keyframes osPetalFallAlt {
+  0% {
+    transform: translate3d(0, -6%, 0) rotate(12deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.56;
+  }
+  100% {
+    transform: translate3d(-24px, 112%, 0) rotate(-135deg);
+    opacity: 0;
+  }
+}
+
+.our-stories-petal-a {
+  animation: osPetalFall 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.our-stories-petal-b {
+  animation: osPetalFallAlt 15.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Pause petal motion cleanly when offscreen or while story lightbox is open */
+.our-stories-section.is-paused .our-stories-petal-a,
+.our-stories-section.is-paused .our-stories-petal-b {
+  animation-play-state: paused;
+}
+
+/* Realistic contoured shadow around Vintage Polaroid Frame + top washi tape strip */
+.our-stories-taped-polaroid {
+  filter: drop-shadow(0 12px 20px rgba(82, 30, 42, 0.22))
+    drop-shadow(0 3px 7px rgba(96, 40, 50, 0.14));
+  transition: filter 0.28s ease-out;
+}
+
+.our-stories-taped-polaroid:hover,
+.our-stories-taped-polaroid:focus-visible {
+  filter: drop-shadow(0 16px 26px rgba(82, 30, 42, 0.28))
+    drop-shadow(0 5px 12px rgba(110, 15, 40, 0.18));
+}
+
+/* Hide floating music toggle while the fullscreen story gallery overlay is open */
+body.our-stories-lightbox-open [data-audio-toggle] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Honor user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .our-stories-petal-a,
+  .our-stories-petal-b {
+    animation: none !important;
+  }
+}

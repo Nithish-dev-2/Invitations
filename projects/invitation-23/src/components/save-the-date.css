@@ -1,0 +1,207 @@
+/* Scoped styles for the interactive SaveTheDate section only — does not touch global styles. */
+
+.save-date-section {
+  --sd-ivory: #fbf2e4;
+  --sd-ivory-muted: rgba(251, 242, 228, 0.86);
+  --sd-wine: #781b2e;
+  --sd-secondary: #763747;
+  --sd-gold: #bd8542;
+  --sd-flower-mask-rx: 12%;
+  --sd-flower-mask-ry: 14%;
+}
+
+.save-date-bg-image {
+  object-fit: cover;
+  object-position: 50% 48%;
+}
+
+@media (max-height: 700px) {
+  .save-date-bg-image {
+    object-position: 50% 56%;
+  }
+}
+
+.save-date-serif {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+.save-date-display-serif {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Uniform baseline & cap-height lining numerals (disables oldstyle bouncing figures in Playfair/Cormorant) */
+.save-date-lining-nums {
+  font-family: 'PlayfairDisplayLocal', 'Playfair Display', 'Cinzel', Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+/* Soft circular progressive reveal mask on the open lotus during bloom */
+.save-date-lotus-open-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse var(--sd-flower-mask-rx) var(--sd-flower-mask-ry) at 50% 66%,
+    #000 54%,
+    rgba(0, 0, 0, 0.65) 76%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse var(--sd-flower-mask-rx) var(--sd-flower-mask-ry) at 50% 66%,
+    #000 54%,
+    rgba(0, 0, 0, 0.65) 76%,
+    transparent 100%
+  );
+}
+
+/* Idle gentle lotus water float (strictly small displacement and <1 deg rotation) */
+@keyframes sdLotusFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-0.42deg);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0) rotate(0.45deg);
+  }
+}
+
+.save-date-lotus-idle-float {
+  animation: sdLotusFloat 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Ambient subtle water ripple ellipses beneath the lotus waterline */
+@keyframes sdWaterRipple {
+  0% {
+    transform: translate(-50%, -50%) scaleX(0.68) scaleY(0.68);
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate(-50%, -50%) scaleX(1.36) scaleY(1.24);
+    opacity: 0;
+  }
+}
+
+.save-date-water-ripple {
+  animation: sdWaterRipple 4.8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.save-date-water-ripple--delayed {
+  animation-delay: 2.4s;
+}
+
+/* Gentle drifting pink lotus petals across air & lower water */
+@keyframes sdPetalDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-14deg) scale(0.92);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.78;
+  }
+  78% {
+    opacity: 0.74;
+  }
+  100% {
+    transform: translate3d(26px, 44px, 0) rotate(24deg) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes sdPetalDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(18deg) scale(0.88);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(-24px, 38px, 0) rotate(-18deg) scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes sdPetalWaterFloat {
+  0%,
+  100% {
+    transform: translate3d(-4px, 0px, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(5px, -2px, 0) rotate(5deg);
+  }
+}
+
+.save-date-petal-a {
+  animation: sdPetalDriftA 11.5s ease-in-out infinite;
+}
+
+.save-date-petal-b {
+  animation: sdPetalDriftB 13.2s ease-in-out infinite;
+}
+
+.save-date-petal-water {
+  animation: sdPetalWaterFloat 6.8s ease-in-out infinite;
+}
+
+/* Luminous butterfly 3D perspective wing beats during lotus bloom flight */
+@keyframes sdButterflyWingL {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.24) scaleY(0.92) skewY(10deg);
+  }
+}
+
+@keyframes sdButterflyWingR {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.24) scaleY(0.92) skewY(-10deg);
+  }
+}
+
+.save-date-butterfly-wing-left {
+  transform-origin: 32px 24px;
+  animation: sdButterflyWingL 0.25s ease-in-out infinite;
+  will-change: transform;
+}
+
+.save-date-butterfly-wing-right {
+  transform-origin: 32px 24px;
+  animation: sdButterflyWingR 0.25s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Pause unnecessary idle animations cleanly when section is outside viewport */
+.save-date-section.is-offscreen .save-date-lotus-idle-float,
+.save-date-section.is-offscreen .save-date-water-ripple,
+.save-date-section.is-offscreen .save-date-petal-a,
+.save-date-section.is-offscreen .save-date-petal-b,
+.save-date-section.is-offscreen .save-date-petal-water,
+.save-date-section.is-offscreen .save-date-butterfly-wing-left,
+.save-date-section.is-offscreen .save-date-butterfly-wing-right {
+  animation-play-state: paused;
+}
+
+/* Honor reduced motion globally inside this section */
+@media (prefers-reduced-motion: reduce) {
+  .save-date-lotus-idle-float,
+  .save-date-water-ripple,
+  .save-date-petal-a,
+  .save-date-petal-b,
+  .save-date-petal-water,
+  .save-date-butterfly-wing-left,
+  .save-date-butterfly-wing-right {
+    animation: none !important;
+  }
+}
