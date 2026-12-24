@@ -1,0 +1,62 @@
+{
+  "assets": [
+    {
+      "filename": "chapel-garden.webp",
+      "bytes": 509824,
+      "width": 1536,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "filename": "cloud-left.webp",
+      "bytes": 244624,
+      "width": 1536,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "filename": "cloud-right.webp",
+      "bytes": 230744,
+      "width": 1536,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "filename": "couple.webp",
+      "bytes": 308438,
+      "width": 1024,
+      "height": 1536,
+      "alpha": true
+    },
+    {
+      "filename": "dawn-sky.webp",
+      "bytes": 46958,
+      "width": 1024,
+      "height": 1536,
+      "alpha": false
+    },
+    {
+      "filename": "gold-cross.svg",
+      "bytes": 240
+    },
+    {
+      "filename": "ivory-florals.webp",
+      "bytes": 419366,
+      "width": 1536,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "filename": "olive-branch.webp",
+      "bytes": 272122,
+      "width": 1536,
+      "height": 1024,
+      "alpha": true
+    },
+    {
+      "filename": "scroll-arrow.svg",
+      "bytes": 173
+    }
+  ],
+  "raster_total_bytes": 2032076
+}
