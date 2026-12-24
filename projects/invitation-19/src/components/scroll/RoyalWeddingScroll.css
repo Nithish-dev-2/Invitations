@@ -1,0 +1,129 @@
+/* ================================================================
+ * RoyalWeddingScroll.css  —  Idle keyframes & scroll-layer styles
+ * GSAP drives all opening animation; CSS drives idle loops only.
+ * ================================================================ */
+
+/* ── Idle: medallion breathing pulse ─────────────────────────── */
+@keyframes medallion-breathe {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.032); }
+}
+
+/* ── Idle: left tassel gentle sway ───────────────────────────── */
+@keyframes tassel-sway-l {
+  0%,100% { transform: rotate(-3.5deg); }
+  50%     { transform: rotate( 4.2deg); }
+}
+
+/* ── Idle: right tassel gentle sway (offset phase) ───────────── */
+@keyframes tassel-sway-r {
+  0%,100% { transform: rotate( 3.5deg); }
+  50%     { transform: rotate(-4.2deg); }
+}
+
+/* ── Idle: roller shimmer sweep ──────────────────────────────── */
+@keyframes shimmer-sweep {
+  0%   { left: -40%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: 130%; opacity: 0; }
+}
+
+/* ── Idle: "TAP TO OPEN" subtle float ───────────────────────── */
+@keyframes tap-float {
+  0%,100% { transform: translateY(0px);  }
+  50%     { transform: translateY(-3px); }
+}
+
+/* ── Idle: gold line blink ───────────────────────────────────── */
+@keyframes gold-line-blink {
+  0%,100% { opacity: 0.55; }
+  50%     { opacity: 0.90; }
+}
+
+/* ── Applied idle classes ────────────────────────────────────── */
+.scroll-idle .medallion-idle {
+  animation: medallion-breathe 3.4s ease-in-out infinite;
+}
+.scroll-idle .tassel-left-idle {
+  transform-origin: 50% 0%;
+  animation: tassel-sway-l 2.9s ease-in-out infinite;
+}
+.scroll-idle .tassel-right-idle {
+  transform-origin: 50% 0%;
+  animation: tassel-sway-r 3.1s ease-in-out 0.38s infinite;
+}
+.scroll-idle .tap-idle {
+  animation: tap-float 2.6s ease-in-out 1.0s infinite;
+}
+.scroll-idle .tap-line-idle {
+  animation: gold-line-blink 2.6s ease-in-out 1.0s infinite;
+}
+
+/* ── Roller shimmer sweep overlay ───────────────────────────── */
+.roller-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.roller-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 32%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,250,215,0.30) 50%,
+    transparent 100%
+  );
+  transform: skewX(-8deg);
+  pointer-events: none;
+  border-radius: inherit;
+  animation: shimmer-sweep 5s ease-in-out 2.5s infinite;
+}
+
+/* ── Parchment texture overlay ───────────────────────────────── */
+.parchment-texture-layer {
+  background-image:
+    radial-gradient(ellipse at 20% 15%, rgba(255,243,186,0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 78% 82%, rgba(220,185,105,0.14) 0%, transparent 48%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
+  background-size: auto, auto, 240px 240px;
+}
+
+/* ── Parchment inner shadow vignette ─────────────────────────── */
+.parchment-vignette {
+  box-shadow:
+    inset  12px 0 28px -10px rgba(120,70,20,0.18),
+    inset -12px 0 28px -10px rgba(120,70,20,0.18),
+    inset 0  10px 22px -8px  rgba(120,70,20,0.12),
+    inset 0 -10px 22px -8px  rgba(120,70,20,0.12);
+}
+
+/* ── Parchment clip (height driven by GSAP) ──────────────────── */
+.parchment-clip {
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Roller: GPU compositing hint ───────────────────────────── */
+.scroll-roller-animated {
+  will-change: transform;
+}
+
+/* ── Tassel root: transform-origin at top center ────────────── */
+.tassel-root {
+  transform-origin: 50% 0%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Scroll trigger focus ring ───────────────────────────────── */
+.scroll-trigger:focus-visible {
+  outline: 2.5px solid #D4A044;
+  outline-offset: 6px;
+  border-radius: 6px;
+}

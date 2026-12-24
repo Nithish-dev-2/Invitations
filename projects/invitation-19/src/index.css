@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Tempting';
+  src: url('/invitation-19/Font/Tempting.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sinami';
+  src: url('/invitation-19/Font/Sinami.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gabrielle';
+  src: url('/invitation-19/Font/Gabrielle.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Peristiwa';
+  src: url('/invitation-19/Font/Peristiwa.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('/invitation-19/Font/GreatVibes-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Courgette';
+  src: url('/invitation-19/Font/Courgette-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/invitation-19/Font/BodoniModa-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('/invitation-19/Font/Cinzel-700.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/invitation-19/Font/CormorantGaramond-600Italic.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'RoyaleDreams';
+  src: url('/invitation-19/Font/RoyaleDreams.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   THEME — Authentic Chettinad Tamil Wedding Heritage (from PDF Pages 1-5)
+   Sandalwood Ivory · Temple Maroon · Temple Emerald · Brass Gold · Teak
+   Designed with Invitation 18's velvet/parchment dual-tone luxury rhythm.
+   ═══════════════════════════════════════════════════════════════════════ */
+@theme {
+  --color-teak-deep:    #1e0f0a;
+  --color-teak:         #2f1810;
+  --color-burgundy-deep:#2a0710;
+  --color-wine:         #6b1426;
+  --color-maroon:       #7a1624;
+  --color-maroon-deep:  #4f0b15;
+  --color-emerald:      #145137;
+  --color-emerald-deep: #0b3322;
+  --color-sage:         #506849;
+  --color-sage-mist:    #e3e8d7;
+  --color-gold:         #c89238;
+  --color-gold-light:   #ebd196;
+  --color-gold-deep:    #8f631b;
+  --color-marigold:     #d9821e;
+  --color-ivory:        #faf4e6;
+  --color-ivory-deep:   #efe2c8;
+  --color-blush:        #ecd0d5;
+  --color-ink:          #2c1810;
+
+  --font-serif:   'Cormorant Garamond', 'Times New Roman', serif;
+  --font-display: 'Cinzel', serif;
+  --font-script:  'Pinyon Script', cursive;
+  --font-label:   'Marcellus', serif;
+  --font-tempting:'Tempting', 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-sinami:  'Sinami', 'Tempting', 'Great Vibes', cursive;
+  --font-gabrielle:'Gabrielle', 'Pinyon Script', cursive;
+  --font-royale:   'RoyaleDreams', 'Gabrielle', 'Pinyon Script', cursive;
+  --font-alex-brush:'Alex Brush', 'Pinyon Script', cursive;
+  --font-peristiwa: 'Peristiwa', 'Great Vibes', cursive;
+  --font-great-vibes:'Great Vibes', 'Alex Brush', cursive;
+  --font-heading: 'Playfair Display', 'Times New Roman', serif;
+  --font-tamil:   'Noto Serif Tamil', 'Lohit Tamil', serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-teak-deep);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+input, textarea, select, button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-gold-deep); border-radius: 4px; }
+@media (max-width: 639px) {
+  html, body { scrollbar-width: none; }
+  ::-webkit-scrollbar { display: none; }
+}
+
+.tamil {
+  font-family: var(--font-tamil);
+}
+
+.font-tempting {
+  font-family: 'Tempting', 'Pinyon Script', 'Cormorant Garamond', cursive;
+}
+
+.font-sinami {
+  font-family: 'Sinami', 'Tempting', 'Pinyon Script', cursive;
+}
+
+.font-gabrielle {
+  font-family: 'Gabrielle', 'Pinyon Script', cursive;
+}
+
+.font-royale {
+  font-family: 'RoyaleDreams', 'Gabrielle', 'Pinyon Script', cursive;
+}
+
+.font-alex-brush {
+  font-family: 'Alex Brush', 'Pinyon Script', cursive;
+}
+
+.font-aurora {
+  font-family: 'Aurora', 'Cormorant Garamond', serif;
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  letter-spacing: 0.34em;
+  margin-right: -0.34em;
+  text-transform: uppercase;
+}
+
+/* Foil gold gradient text */
+.text-foil {
+  background: linear-gradient(180deg, #fae8b8 0%, #d4a149 44%, #f4dd9e 58%, #9a6b20 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Sandalwood ivory parchment grain */
+.paper {
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.72), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .52 0 0 0 0 .38 0 0 0 0 .20 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Rich dark temple emerald + teak velvet */
+.velvet-emerald {
+  background-color: var(--color-emerald-deep);
+  background-image:
+    radial-gradient(ellipse at 50% 25%, rgba(20, 81, 55, 0.78), transparent 70%),
+    radial-gradient(ellipse at 50% 110%, rgba(12, 22, 16, 0.85), transparent 60%);
+}
+
+/* Rich dark maroon + teak velvet */
+.velvet-maroon {
+  background-color: var(--color-maroon-deep);
+  background-image:
+    radial-gradient(ellipse at 50% 28%, rgba(122, 22, 36, 0.76), transparent 72%),
+    radial-gradient(ellipse at 50% 110%, rgba(24, 6, 9, 0.85), transparent 60%);
+}
+
+/* Soft vertical crossfade between stacked sections */
+.blend-soft {
+  margin-top: -5svh;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.14) 1.5svh,
+    rgba(0, 0, 0, 0.5) 2.9svh,
+    rgba(0, 0, 0, 0.86) 4.1svh,
+    #000 5svh
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(0, 0, 0, 0.14) 1.5svh,
+    rgba(0, 0, 0, 0.5) 2.9svh,
+    rgba(0, 0, 0, 0.86) 4.1svh,
+    #000 5svh
+  );
+}
+
+/* Sheen sweep across gold & maroon buttons */
+@keyframes sheen {
+  0%, 55% { transform: translateX(-120%) skewX(-20deg); }
+  100%    { transform: translateX(260%) skewX(-20deg); }
+}
+.animate-sheen {
+  animation: sheen 4.4s ease-in-out infinite;
+}
+
+/* Shimmer for tap prompts */
+.tap-shimmer {
+  background-image: linear-gradient(105deg, #9a6b20 0%, #c89238 35%, #f8e5b2 50%, #c89238 65%, #9a6b20 100%);
+  background-size: 300% 100%;
+  background-position: 100% center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tapShimmer 4s ease-in-out 0.8s infinite;
+}
+@keyframes tapShimmer {
+  0%       { background-position: 100% center; }
+  50%,100% { background-position: 0% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

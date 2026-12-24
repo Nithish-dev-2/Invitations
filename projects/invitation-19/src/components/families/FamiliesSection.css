@@ -1,0 +1,46 @@
+/* ================================================================
+ * FamiliesSection.css — Border light shimmer & clean parchment utilities
+ * One-shot subtle entrance glint; no continuous distraction or blur glassmorphism.
+ * ================================================================ */
+
+@keyframes gold-border-glint {
+  0%   { transform: translateX(-125%) skewX(-18deg); opacity: 0; }
+  20%  { opacity: 0.55; }
+  80%  { opacity: 0.45; }
+  100% { transform: translateX(225%) skewX(-18deg); opacity: 0; }
+}
+
+.family-card-glint {
+  pointer-events: none;
+  position: absolute;
+  inset: 14% 6% 8% 6%;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.family-card-glint::after {
+  content: '';
+  position: absolute;
+  inset-y: 0;
+  left: 0;
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 244, 200, 0.34) 50%,
+    transparent 100%
+  );
+  transform: translateX(-125%) skewX(-18deg);
+}
+
+.family-card-glint.is-active::after {
+  animation: gold-border-glint 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.35s 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-card-glint.is-active::after {
+    animation: none;
+    opacity: 0;
+  }
+}

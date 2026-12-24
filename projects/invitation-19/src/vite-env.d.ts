@@ -1,0 +1,7 @@
+/// <reference types="vite/client" />
+declare module '*.css' { const content: string; export default content; }
+declare module '*.svg' { const ReactComponent: React.FunctionComponent<React.SVGProps<SVGSVGElement>>; export { ReactComponent }; const src: string; export default src; }
+declare module '*.webp' { const src: string; export default src; }
+declare module '*.png' { const src: string; export default src; }
+declare module '*.mp3' { const src: string; export default src; }
+declare module '*.mp4' { const src: string; export default src; }
