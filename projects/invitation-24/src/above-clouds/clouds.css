@@ -1,0 +1,245 @@
+@font-face {
+  font-family: CloudScript;
+  src: url('./fonts/great-vibes.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: CloudSerif;
+  src: url('./fonts/cormorant.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 500;
+}
+.ac-story {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  position: relative;
+  color: #fffaf0;
+  text-align: center;
+}
+.ac-window {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.ac-story.ac-active {
+  height: calc(100svh + var(--ac-run) + var(--ac-pan-run, 0dvh));
+}
+.ac-flight-trigger,
+.ac-pan-trigger {
+  display: none;
+  pointer-events: none;
+}
+.ac-active .ac-flight-trigger {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100svh + var(--ac-run));
+}
+.ac-active .ac-pan-trigger {
+  display: block;
+  position: absolute;
+  top: var(--ac-run);
+  left: 0;
+  right: 0;
+  height: calc(100dvh + var(--ac-pan-run, 0dvh));
+}
+.ac-in-pan canvas,
+.ac-in-pan .ac-ending,
+.ac-in-pan .ac-title,
+.ac-in-pan .ac-hint {
+  visibility: hidden !important;
+}
+.ac-active .ac-window {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.ac-window canvas {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.ac-active canvas {
+  display: block;
+}
+.ac-story * {
+  box-sizing: border-box;
+}
+.ac-title,
+.ac-ending {
+  height: 100svh;
+  width: 100%;
+  position: relative;
+}
+.ac-title {
+  padding-top: 12svh;
+  background: url('./art/01-sky.webp') center/cover;
+}
+.ac-ending {
+  background: url('./art/08-courtyard.webp') center/cover;
+}
+.ac-active .ac-title,
+.ac-active .ac-ending {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: none;
+  pointer-events: none;
+}
+.ac-story .ac-caption {
+  font:
+    500 4.3cqw/1.1 CloudSerif,
+    Georgia,
+    serif;
+  margin: 0 0 4.5svh;
+  letter-spacing: 0.26em;
+  padding-left: 0.26em;
+  text-transform: uppercase;
+}
+.ac-story h1,
+.ac-story h2 {
+  margin: 0;
+  font:
+    400 min(22.3cqw, 10.3svh) / 1.1 CloudScript,
+    cursive;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ac-story h1 {
+  font-family: var(--font-angely, 'Peristiwa'), CloudScript, cursive;
+  font-size: min(19.5cqw, 9.2svh);
+  line-height: 1.08;
+  color: inherit;
+  text-shadow: 0 2px 12px #163f8020;
+}
+.ac-story h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.ac-story h1 em {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4cqw;
+  font:
+    italic 500 min(12cqw, 5.5svh) / 1 CloudSerif,
+    serif;
+  color: #ffce64;
+  margin: -0.6svh auto 1.2svh;
+}
+.ac-story h1 em:before,
+.ac-story h1 em:after {
+  content: '';
+  height: 1.5px;
+  width: 17cqw;
+  background: linear-gradient(90deg, transparent, #ffce64);
+}
+.ac-story h1 em:after {
+  transform: rotate(180deg);
+}
+.ac-greeting {
+  padding-top: 10.5svh;
+  color: #063b28;
+}
+.ac-active .ac-greeting {
+  opacity: 0;
+}
+.ac-story h2 {
+  color: inherit;
+  font-size: min(17cqw, 8.2svh);
+  line-height: 0.96;
+}
+.ac-greeting img {
+  width: min(7.2cqw, 3.6svh);
+  display: block;
+  margin: 0.85svh auto 1.4svh;
+}
+.ac-welcome-body {
+  padding: 0 6cqw;
+  color: #082d1c;
+  text-align: center;
+}
+.ac-active .ac-welcome-body {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+.ac-lead,
+.ac-message {
+  margin: 0 auto;
+  font:
+    500 min(4.8cqw, 2.28svh) / 1.24 CloudSerif,
+    Georgia,
+    serif;
+  color: #082d1c;
+  -webkit-text-stroke: 0.009em;
+}
+.ac-lead {
+  margin-bottom: 1.45svh;
+}
+.ac-message {
+  font-size: min(4.5cqw, 2.15svh);
+  line-height: 1.28;
+  margin-bottom: 1.85svh;
+}
+.ac-signoff {
+  margin: 0 0 0.55svh;
+  font:
+    500 min(3.05cqw, 1.46svh) / 1.1 CloudSerif,
+    Georgia,
+    serif;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  color: #082d1c;
+  -webkit-text-stroke: 0.02em;
+}
+.ac-names {
+  margin: 0;
+  font:
+    400 min(10.6cqw, 5.1svh) / 1.05 var(--font-angely, 'Peristiwa'),
+    CloudScript,
+    cursive;
+  color: #082f20;
+  white-space: nowrap;
+}
+.ac-names span {
+  font:
+    500 0.74em / 0.8 CloudSerif,
+    Georgia,
+    serif;
+  color: #b5700c;
+  -webkit-text-stroke: 0.018em;
+}
+.ac-hint {
+  display: none;
+}
+.ac-active .ac-hint {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+  position: absolute;
+  bottom: max(4.25svh, env(safe-area-inset-bottom));
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  font:
+    600 3.1cqw/1 CloudSerif,
+    serif;
+  color: #493523;
+  text-shadow: 0px 0px 4px #fff8e7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ac-title,
+  .ac-ending {
+    height: min(100svh, 222cqw);
+  }
+}

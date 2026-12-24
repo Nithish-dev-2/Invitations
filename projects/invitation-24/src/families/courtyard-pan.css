@@ -1,0 +1,568 @@
+/* 2D Cinematic Courtyard Pan Transition — Welcome -> Our Families
+ * Pure 2D layered parallax (no 3D, WebGL, or video).
+ * Preserves approved Welcome and Our Families designs pixel-for-pixel at 0% and 40–100%.
+ */
+
+.cp-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 6;
+  isolation: isolate;
+  container-type: size;
+  background: linear-gradient(180deg, #6bb6ff 0%, #c8e7ff 28%, #f8ece3 52%, #ffe8d2 68%, #d29c68 100%);
+}
+
+.cp-stage.cp-visible {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: var(--cp-handoff-opacity, 1);
+  filter: blur(var(--cp-dof-blur, 0px));
+  transform: scale(var(--cp-dof-scale, 1));
+  will-change: opacity, filter, transform;
+}
+
+/* Camera push-in (0-12%) and settle (40-48%) — isolated wrapper to avoid transform conflicts */
+.cp-camera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 62%;
+  will-change: transform;
+}
+
+/* Shared parallax band wrappers (GSAP controls translateX only) */
+.cp-plane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.cp-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  max-width: none;
+}
+
+.cp-img-fam {
+  object-fit: fill;
+}
+
+/* === 20% SPEED: Distant Sky Band (0% .. 55% — pure open sky, zero tree ghosting) === */
+.cp-sky-clip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 56%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 56%);
+}
+.cp-sky-w {
+  mask-image: linear-gradient(90deg, #000 0%, #000 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 70%, transparent 100%);
+}
+.cp-sky-f {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 100%);
+}
+
+/* === 40% SPEED: Distant Background Trees (64% .. 76% — strictly below hanging canopy) === */
+.cp-trees-clip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent 64%, #000 68%, #000 73%, transparent 76%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 64%, #000 68%, #000 73%, transparent 76%);
+}
+.cp-trees-w {
+  mask-image: linear-gradient(90deg, #000 0%, #000 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 68%, transparent 100%);
+}
+.cp-trees-f {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 32%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%, #000 100%);
+}
+
+/* === 75% SPEED: Temple Architecture & Colonnade (66% .. 85% — strictly colonnade, zero canopy ghost) === */
+.cp-arch-clip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent 66%, #000 70%, #000 81%, transparent 86%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 66%, #000 70%, #000 81%, transparent 86%);
+}
+.cp-arch-w {
+  mask-image: linear-gradient(90deg, #000 0%, #000 74%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 74%, transparent 100%);
+}
+.cp-arch-f {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 26%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26%, #000 100%);
+}
+
+/* === 100% SPEED: Main Courtyard Floor, Tree & Garlanded Swing === */
+.cp-court-w {
+  mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+}
+.cp-court-f-mask {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cp-court-f-mask.cp-feathered {
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000 14%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000 14%, #000 100%);
+}
+/* Full exact Families artwork (unmasked at t >= 40%) matching OurFamilies.tsx */
+.cp-f-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+/* Families empty garlanded swing + soft shadow — anchored identically to families.css */
+.cp-f-shadow {
+  position: absolute;
+  left: 32.2%;
+  top: 88.1%;
+  width: 54.8%;
+  height: 4.4%;
+  transform: rotate(3deg);
+  background: radial-gradient(
+    ellipse,
+    rgba(73, 29, 4, 0.39),
+    rgba(82, 34, 7, 0.23) 48%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+.cp-f-assembly {
+  position: absolute;
+  left: 30.26%;
+  top: 62.32%;
+  width: 57.39%;
+  height: 27.34%;
+  transform-origin: 51.8% 6.66%;
+  transform: rotate(-0.72deg);
+  pointer-events: none;
+}
+.cp-f-assembly img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  transform-origin: 51.8% 6.66%;
+  display: block;
+}
+
+/* Match Welcome.tsx (src/welcome/welcome.css) framing pixel-for-pixel at 0% */
+.cp-w-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+.cp-w-leaf {
+  position: absolute;
+  left: -3.45%;
+  top: 0.55%;
+  width: 22.3%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+.cp-w-vessel {
+  position: absolute;
+  left: 35.5%;
+  top: 89%;
+  width: 29%;
+  height: 6.22%;
+  isolation: isolate;
+  pointer-events: none;
+}
+.cp-w-vessel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cp-w-vessel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -18%;
+  bottom: -12%;
+  width: 123%;
+  height: 43%;
+  background: radial-gradient(
+    ellipse,
+    rgba(51, 21, 5, 0.89) 2%,
+    rgba(78, 35, 8, 0.52) 35%,
+    transparent 70%
+  );
+  transform: rotate(-2deg);
+}
+
+/* Families approved top-right sprig (GSAP moves outer wrapper; inner img sways gently) */
+.cp-f-sprig-outer {
+  position: absolute;
+  width: 19.55%;
+  right: -0.48%;
+  top: 0.24%;
+  z-index: 8;
+  will-change: transform;
+  pointer-events: none;
+}
+.cp-f-sprig-outer img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: 100% 50%;
+}
+
+/* Occasional subtle drifting pink petals (independent ambient wrappers) */
+.cp-petal-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9;
+}
+.cp-petal {
+  position: absolute;
+  width: 4.4cqw;
+  height: auto;
+  opacity: 0;
+  display: block;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.cp-petal-1 {
+  top: -6%;
+  left: 72%;
+  animation: cp-petal-drift-a 16s linear 1.5s infinite;
+}
+.cp-petal-2 {
+  top: -8%;
+  left: 24%;
+  width: 3.4cqw;
+  animation: cp-petal-drift-b 21s linear 8.5s infinite;
+}
+
+/* Continuous approved Families swing, shadow, and top-right sprig motion */
+@media (prefers-reduced-motion: no-preference) {
+  .cp-f-assembly img {
+    animation: cp-sway 5.8s ease-in-out infinite;
+  }
+  .cp-f-shadow {
+    animation: cp-ground 5.8s ease-in-out infinite;
+  }
+  .cp-f-sprig-outer img {
+    animation: cp-air 7.8s ease-in-out infinite;
+  }
+}
+
+@keyframes cp-sway {
+  0%,
+  100% {
+    transform: skewX(-1.55deg);
+  }
+  50% {
+    transform: skewX(1.55deg);
+  }
+}
+@keyframes cp-ground {
+  0%,
+  100% {
+    transform: translateX(-1.9%) rotate(3deg);
+  }
+  50% {
+    transform: translateX(1.9%) rotate(3deg);
+  }
+}
+@keyframes cp-air {
+  0%,
+  100% {
+    transform: rotate(-0.9deg);
+  }
+  50% {
+    transform: rotate(0.9deg);
+  }
+}
+@keyframes cp-petal-drift-a {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-18deg);
+  }
+  8% {
+    opacity: 0.72;
+  }
+  45% {
+    opacity: 0.65;
+    transform: translate3d(-24cqw, 46cqh, 0) rotate(68deg);
+  }
+  82% {
+    opacity: 0;
+    transform: translate3d(-38cqw, 88cqh, 0) rotate(148deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-40cqw, 92cqh, 0) rotate(160deg);
+  }
+}
+@keyframes cp-petal-drift-b {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(12deg);
+  }
+  7% {
+    opacity: 0.62;
+  }
+  42% {
+    opacity: 0.56;
+    transform: translate3d(18cqw, 42cqh, 0) rotate(-52deg);
+  }
+  78% {
+    opacity: 0;
+    transform: translate3d(32cqw, 84cqh, 0) rotate(-118deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(35cqw, 90cqh, 0) rotate(-130deg);
+  }
+}
+
+/* === Welcome Copy (exact match to src/welcome/welcome.css; fades up 20px during 0–12%) === */
+.cp-welcome-copy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+  text-align: center;
+  will-change: transform, opacity;
+  container-type: size;
+}
+.cp-welcome-copy :is(.cp-w-heading, .cp-w-lead, .cp-w-msg, .cp-w-names, .cp-w-signoff) {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  letter-spacing: normal;
+  text-transform: none;
+  font:
+    500 min(5.15cqw, 2.74cqh) / 1.14 CourtyardSerif,
+    Georgia,
+    serif;
+  color: #082d1c;
+  text-align: center;
+  transform: translateY(-50%);
+  -webkit-text-stroke: 0.009em;
+}
+.cp-welcome-copy .cp-w-heading,
+.cp-welcome-copy .cp-w-names {
+  font:
+    400 min(12.8cqw, 7.1cqh) / 1.05 var(--font-angely, 'Peristiwa'),
+    CourtyardScript,
+    cursive;
+  white-space: nowrap;
+  -webkit-text-stroke: 0;
+}
+.cp-welcome-copy .cp-w-heading {
+  top: 15.76%;
+}
+.cp-welcome-copy .cp-w-emblem {
+  position: absolute;
+  top: 20.68%;
+  left: 50%;
+  width: min(6.8cqw, 3.45cqh);
+  height: auto;
+  display: block;
+  transform: translate(-50%, -50%);
+}
+.cp-welcome-copy .cp-w-lead {
+  top: 26.38%;
+}
+.cp-welcome-copy .cp-w-msg {
+  top: 37.7%;
+}
+.cp-welcome-copy .cp-w-signoff {
+  -webkit-text-stroke: 0.022em;
+  top: 47.29%;
+  font-size: min(3.25cqw, 1.65cqh);
+  letter-spacing: 0.29em;
+  text-indent: 0.29em;
+  text-transform: uppercase;
+}
+.cp-welcome-copy .cp-w-names {
+  top: 52.98%;
+  font-size: min(10.2cqw, 5.3cqh);
+}
+.cp-welcome-copy .cp-w-names span {
+  font:
+    500 0.74em / 0.8 CourtyardSerif,
+    Georgia,
+    serif;
+  color: #b5700c;
+  -webkit-text-stroke: 0.018em;
+}
+
+/* === Families Typography Layer (exact match to families.css) === */
+.cp-fam-copy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 14;
+  text-align: center;
+  color: #062909;
+  font-synthesis: none;
+  container-type: inline-size;
+  pointer-events: none;
+  opacity: var(--cp-fam-exit-opacity, 1);
+  transform: translate3d(0, var(--cp-fam-exit-y, 0px), 0);
+}
+.cp-fam-copy.cp-fam-live {
+  pointer-events: auto;
+}
+.cp-fam-copy .cp-f-heading,
+.cp-fam-copy .cp-f-name,
+.cp-fam-copy .cp-f-role,
+.cp-fam-copy .cp-f-parents,
+.cp-fam-copy .cp-f-intro,
+.cp-fam-copy .cp-f-lotus,
+.cp-fam-copy .cp-f-rule {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  color: inherit;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.cp-fam-copy .cp-f-heading,
+.cp-fam-copy .cp-f-name {
+  font-family: var(--font-angely, 'Peristiwa'), FamilyScript, cursive;
+  font-weight: 400;
+  line-height: 1.06;
+  -webkit-text-stroke: 0;
+}
+.cp-fam-copy .cp-f-heading {
+  font-size: min(12.6cqw, 6.2svh);
+  top: 9.0%;
+}
+.cp-fam-copy .cp-f-ink {
+  display: inline-block;
+  will-change: transform, opacity, clip-path, filter;
+}
+.cp-fam-copy .cp-f-lotus {
+  top: 14.3%;
+  width: min(7.4cqw, 3.6svh);
+  height: auto;
+  display: block;
+  will-change: transform, opacity, filter;
+}
+.cp-fam-copy .cp-f-rule {
+  top: 37.1%;
+  width: 23.75%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.cp-fam-copy .cp-f-intro {
+  top: 18.8%;
+  font:
+    600 min(4.65cqw, 2.32svh) / 1.18 FamilySerif,
+    Georgia,
+    serif;
+}
+.cp-fam-copy .cp-f-intro-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+.cp-fam-copy .cp-f-intro-line {
+  display: block;
+  will-change: transform, opacity;
+}
+.cp-fam-copy .cp-f-name {
+  font-size: min(11.6cqw, 5.7svh);
+}
+.cp-fam-copy .cp-f-role {
+  font:
+    700 min(3.3cqw, 1.62svh) / 1 FamilySerif,
+    Georgia,
+    serif;
+  color: #593414;
+  text-transform: uppercase;
+  letter-spacing: 0.92cqw;
+  padding-left: 0.92cqw;
+  will-change: opacity, letter-spacing;
+}
+.cp-fam-copy .cp-f-parents {
+  font:
+    700 min(5.85cqw, 2.88svh) / 1 FamilySerif,
+    Georgia,
+    serif;
+}
+.cp-fam-copy .cp-f-parent-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.cp-fam-copy .cp-f-amp {
+  display: inline-block;
+  vertical-align: -0.07em;
+  line-height: 0.8;
+  font-weight: 600;
+  font-size: 1.18em;
+  color: #ce7900;
+  margin-inline: 0.14em;
+  will-change: transform, opacity;
+}
+.cp-fam-first .cp-f-name {
+  top: 26.0%;
+}
+.cp-fam-first .cp-f-role {
+  top: 30.2%;
+}
+.cp-fam-first .cp-f-parents {
+  top: 33.2%;
+}
+.cp-fam-second .cp-f-name {
+  top: 41.8%;
+}
+.cp-fam-second .cp-f-role {
+  top: 46.2%;
+}
+.cp-fam-second .cp-f-parents {
+  top: 49.2%;
+}

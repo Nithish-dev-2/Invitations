@@ -1,0 +1,61 @@
+{
+  "timeZone": "Asia/Kolkata",
+  "sampleSchedule": true,
+  "events": [
+    {
+      "id": "haldi",
+      "name": "Haldi",
+      "localDate": "2027-02-18",
+      "displayDate": "18 February 2027",
+      "localTime": "10:00",
+      "displayTime": "10:00 AM",
+      "caption": "A little turmeric, a lot of love.",
+      "image": "haldi.webp",
+      "imageAlt": "Brass bowl of turmeric and golden marigolds"
+    },
+    {
+      "id": "mehndi",
+      "name": "Mehndi",
+      "localDate": "2027-02-18",
+      "displayDate": "18 February 2027",
+      "localTime": "16:00",
+      "displayTime": "4:00 PM",
+      "caption": "An afternoon of henna and stories.",
+      "image": "mehndi.webp",
+      "imageAlt": "Green henna cones and a paisley in henna"
+    },
+    {
+      "id": "sangeet",
+      "name": "Sangeet",
+      "localDate": "2027-02-19",
+      "displayDate": "19 February 2027",
+      "localTime": "19:00",
+      "displayTime": "7:00 PM",
+      "caption": "An evening of music and dance.",
+      "image": "sangeet.webp",
+      "imageAlt": "A dhol beneath glowing string lights"
+    },
+    {
+      "id": "baraat",
+      "name": "Baraat",
+      "localDate": "2027-02-20",
+      "displayDate": "20 February 2027",
+      "localTime": "08:30",
+      "displayTime": "8:30 AM",
+      "caption": "Welcome the groom’s procession.",
+      "image": "baraat.webp",
+      "imageAlt": "Two brass ceremonial horns and pink petals"
+    },
+    {
+      "id": "wedding",
+      "name": "The Wedding",
+      "localDate": "2027-02-20",
+      "displayDate": "20 February 2027",
+      "localTime": "10:00",
+      "displayTime": "10:00 AM",
+      "caption": "Join us as we take our vows.",
+      "image": "wedding.webp",
+      "imageAlt": "A brass temple bell beside red and white jasmine garlands"
+    }
+  ]
+}

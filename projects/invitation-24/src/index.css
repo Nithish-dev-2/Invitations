@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@custom-variant portrait-tall (@media (max-aspect-ratio: 9 / 16));
+
+@theme {
+  --font-serif-editorial: 'Cormorant Garamond', 'CormorantGaramondLocal', Georgia, serif;
+  --font-cinzel: 'Cinzel', Georgia, serif;
+  --font-times: 'Times New Roman', Times, 'Tinos', Georgia, serif;
+  --font-angely: 'Peristiwa', 'Cormorant Garamond', Georgia, serif;
+  --font-courtyard: 'Courtyard Serif', 'Times New Roman', serif;
+}
+
+@font-face {
+  font-family: 'Courtyard Serif';
+  src: url('/invitation-24/venue/assets/courtyard-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Courtyard Serif';
+  src: url('/invitation-24/venue/assets/courtyard-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Peristiwa';
+  src: url('/invitation-24/fonts/Peristiwa.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CormorantGaramondLocal';
+  src: url('/invitation-24/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CormorantGaramondLocal';
+  src: url('/invitation-24/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+@keyframes butterflyWingLeft {
+  0%,
+  100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  48% {
+    transform: scaleX(0.24) skewY(12deg);
+  }
+}
+
+@keyframes butterflyWingRight {
+  0%,
+  100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  48% {
+    transform: scaleX(0.24) skewY(-12deg);
+  }
+}
+
+@keyframes vtEmber {
+  0%,
+  62%,
+  100% {
+    opacity: 0.14;
+  }
+  45%,
+  80% {
+    opacity: 0.38;
+  }
+  51% {
+    opacity: 0.24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-wing-flap-left,
+  .butterfly-wing-flap-right,
+  .animate-vt-ember {
+    animation: none !important;
+  }
+}

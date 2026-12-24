@@ -1,0 +1,233 @@
+@font-face {
+  font-family: FamilyScript;
+  src: url('./fonts/pinyon.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: FamilySerif;
+  src: url('./fonts/cormorant-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: FamilySerif;
+  src: url('./fonts/cormorant-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+.of-wrap {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #ffebde;
+}
+.of-page {
+  position: relative;
+  isolation: isolate;
+  height: 200cqw;
+  height: clamp(177.77cqw, 100svh, 225cqw);
+  text-align: center;
+  color: #062909;
+  font-synthesis: none;
+}
+.of-page img {
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.of-picture,
+.of-picture img,
+.of-assembly,
+.of-shadow {
+  position: absolute;
+}
+.of-picture {
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.of-picture .of-back,
+.of-assembly img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.of-sprig {
+  width: 19.55%;
+  height: auto;
+  right: -0.48%;
+  top: 0.24%;
+  transform-origin: 100% 50%;
+}
+.of-assembly {
+  left: 30.26%;
+  top: 62.32%;
+  width: 57.39%;
+  height: 27.34%;
+  transform-origin: 51.8% 6.66%;
+  transform: rotate(-0.72deg);
+}
+.of-assembly img {
+  transform-origin: 51.8% 6.66%;
+}
+.of-shadow {
+  left: 32.2%;
+  top: 88.1%;
+  width: 54.8%;
+  height: 4.4%;
+  transform: rotate(3deg);
+  background: radial-gradient(
+    ellipse,
+    rgba(73, 29, 4, 0.39),
+    rgba(82, 34, 7, 0.23) 48%,
+    transparent 72%
+  );
+}
+.of-page .of-heading,
+.of-page .of-name,
+.of-page .of-role,
+.of-page .of-parents,
+.of-page .of-intro,
+.of-lotus,
+.of-rule {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  color: inherit;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.of-page .of-heading,
+.of-page .of-name {
+  font-family: var(--font-angely, 'Peristiwa'), FamilyScript, cursive;
+  font-weight: 400;
+  line-height: 1.06;
+  -webkit-text-stroke: 0;
+}
+.of-page .of-heading {
+  font-size: min(12.6cqw, 6.2svh);
+  top: 9.0%;
+}
+.of-page .of-lotus {
+  top: 14.3%;
+  width: min(7.4cqw, 3.6svh);
+  height: auto;
+}
+.of-page .of-rule {
+  top: 37.1%;
+  width: 23.75%;
+  height: auto;
+}
+.of-page .of-intro {
+  top: 18.8%;
+  font:
+    600 min(4.65cqw, 2.32svh) / 1.18 FamilySerif,
+    Georgia,
+    serif;
+}
+.of-page .of-name {
+  font-size: min(11.6cqw, 5.7svh);
+}
+.of-page .of-role {
+  font:
+    700 min(3.3cqw, 1.62svh) / 1 FamilySerif,
+    Georgia,
+    serif;
+  color: #593414;
+  text-transform: uppercase;
+  letter-spacing: 0.92cqw;
+  padding-left: 0.92cqw;
+}
+.of-page .of-parents {
+  font:
+    700 min(5.85cqw, 2.88svh) / 1 FamilySerif,
+    Georgia,
+    serif;
+}
+.of-parents span {
+  display: inline-block;
+  vertical-align: -0.07em;
+  line-height: 0.8;
+  font-weight: 600;
+  font-size: 1.18em;
+  color: #ce7900;
+}
+.of-first .of-name {
+  top: 26.0%;
+}
+.of-first .of-role {
+  top: 30.2%;
+}
+.of-first .of-parents {
+  top: 33.2%;
+}
+.of-second .of-name {
+  top: 41.8%;
+}
+.of-second .of-role {
+  top: 46.2%;
+}
+.of-second .of-parents {
+  top: 49.2%;
+}
+/* A shallow shear about the chain mounts keeps the seat level. */
+@media (prefers-reduced-motion: no-preference) {
+  .of-live .of-assembly img {
+    animation: of-sway 5.8s ease-in-out infinite;
+  }
+  .of-live .of-shadow {
+    animation: of-ground 5.8s ease-in-out infinite;
+  }
+  .of-live .of-sprig {
+    animation: of-air 7.8s ease-in-out infinite;
+  }
+}
+@keyframes of-sway {
+  0%,
+  100% {
+    transform: skewX(-1.55deg);
+  }
+  50% {
+    transform: skewX(1.55deg);
+  }
+}
+@keyframes of-ground {
+  0%,
+  100% {
+    transform: translateX(-1.9%) rotate(3deg);
+  }
+  50% {
+    transform: translateX(1.9%) rotate(3deg);
+  }
+}
+@keyframes of-air {
+  0%,
+  100% {
+    transform: rotate(-0.9deg);
+  }
+  50% {
+    transform: rotate(0.9deg);
+  }
+}
+@media (max-aspect-ratio: 12/25) {
+  .of-second .of-name {
+    transform: translate(-50%, -50%);
+  }
+}
+@media (min-aspect-ratio: 10/19) {
+  .of-first .of-name {
+    transform: translate(-50%, -50%);
+  }
+  .of-second .of-name {
+    transform: translate(-50%, -50%);
+  }
+}

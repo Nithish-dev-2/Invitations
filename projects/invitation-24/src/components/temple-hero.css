@@ -1,0 +1,51 @@
+/* Scoped styles for TempleHeroSection — keeps transforms/opacity GPU-friendly and accessible. */
+
+.temple-hero-title-shadow {
+  text-shadow:
+    0 1px 10px rgba(255, 255, 255, 0.56),
+    0 2px 18px rgba(188, 232, 255, 0.44);
+}
+
+.temple-hero-names-shadow {
+  text-shadow:
+    0 1px 14px rgba(255, 255, 255, 0.52),
+    0 2px 24px rgba(176, 224, 255, 0.36);
+}
+
+@keyframes templeBirdFlap {
+  0%,
+  100% {
+    transform: scaleY(0.65);
+  }
+  50% {
+    transform: scaleY(1.18);
+  }
+}
+
+.temple-bird-flap {
+  transform-origin: 50% 60%;
+  animation: templeBirdFlap 1.35s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes templeNamesSkyFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+.temple-names-sky-float {
+  animation: templeNamesSkyFloat 6.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .temple-bird-flap,
+  .temple-names-sky-float {
+    animation: none !important;
+  }
+}
