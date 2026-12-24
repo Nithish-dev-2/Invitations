@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-sage-bg: #F4F7F4;
+    --color-sage-light: #EBF2EC;
+    --color-sage-accent: #5F7A69;
+    --color-gold-pale: #C5A059;
+    --color-dark-emerald: #1B2921;
+    --color-text-main: #223026;
+    --color-text-muted: #5C6E62;
+  }
+
+  body {
+    background-color: #121915;
+    color: var(--color-text-main);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-italiana {
+  font-family: 'Italiana', serif;
+}
+
+.font-alex {
+  font-family: 'Alex Brush', cursive;
+}
+
+.font-great-vibes {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-pinyon {
+  font-family: 'Pinyon Script', cursive;
+}
+
+.font-montecarlo {
+  font-family: 'MonteCarlo', cursive;
+}
+
+.font-allura {
+  font-family: 'Allura', cursive;
+}
+
+.font-italianno {
+  font-family: 'Italianno', cursive;
+}
+
+.font-ladoulaise {
+  font-family: 'Monsieur La Doulaise', cursive;
+}
+
+.font-parisienne {
+  font-family: 'Parisienne', cursive;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Shimmer effect */
+@keyframes shimmerGold {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer-gold {
+  background: linear-gradient(90deg, rgba(197,160,89,0) 0%, rgba(197,160,89,0.3) 50%, rgba(197,160,89,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmerGold 3s infinite;
+}
+
+/* Flap 3D Perspective */
+.envelope-3d {
+  perspective: 1200px;
+}
+
+/* Scratch Card Canvas */
+canvas.scratch-canvas {
+  touch-action: none;
+  cursor: crosshair;
+}

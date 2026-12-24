@@ -1,0 +1,15 @@
+{
+  "name": "invitations-hub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mobile-first hub hosting all 24 unique invitation websites under a single Vercel deployment.",
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "build:clean": "node scripts/build-all.mjs --clean-modules",
+    "build:hub": "node scripts/build-all.mjs --hub-only",
+    "fix-subpaths": "node scripts/fix-subpaths.mjs",
+    "verify": "node scripts/verify-dist.mjs",
+    "preview": "npx --yes serve dist -l 4173"
+  }
+}

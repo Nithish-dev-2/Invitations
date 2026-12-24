@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  /* Midnight Navy Palette (Deep Background from Reference) */
+  --navy-darkest: #040B13;
+  --navy-deep: #081423;
+  --navy-primary: #0C1B2E;
+  --navy-surface: #10243C;
+  --navy-card: #142B47;
+  --navy-light: #1D3A5D;
+
+  /* Vintage Paper & Ticket Card Palette (Ivory & Cream from Reference) */
+  --ivory-pure: #FAF8F5;
+  --ivory-paper: #F7F3EB;
+  --ivory-swatch: #EFEBE4;
+  --cream-card: #EFE8DC;
+  --cream-swatch: #E2D9C8;
+  --taupe-swatch: #9A8E85;
+  --navy-swatch: #0B192C;
+  --black-swatch: #111111;
+
+  /* Taupe & Gold Accents */
+  --taupe-primary: #968779;
+  --taupe-light: #BDB0A3;
+  --taupe-dark: #6E5F52;
+  --gold-primary: #C5A059;
+  --gold-light: #EAD8AE;
+  --gold-pale: #F8EDD1;
+  --gold-deep: #967433;
+
+  /* Text Inks */
+  --ink-primary: #0C1B2E;
+  --ink-secondary: #485A6E;
+  --ink-muted: #7A8B9C;
+  --ink-light: #F7F3EB;
+  --border-gold: rgba(197, 160, 89, 0.45);
+  --border-ticket: rgba(12, 27, 46, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory-paper);
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory-paper);
+  color: var(--ink-primary);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Typography Utility Classes */
+.font-pinyon {
+  font-family: 'Pinyon Script', cursive;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-didot {
+  font-family: 'GFS Didot', 'Bodoni MT', Didot, serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-italiana {
+  font-family: 'Italiana', serif;
+}
+
+.font-great-vibes {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-italianno {
+  font-family: 'Italianno', cursive;
+}
+
+.font-alex {
+  font-family: 'Alex Brush', cursive;
+}
+
+.font-manrope {
+  font-family: 'Manrope', sans-serif;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Shimmer and Glow Animations */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FBF4DC 0%, #D4AF37 45%, #AA822A 80%, #F5E8C4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-shimmer-bg {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0) 0%, rgba(212, 175, 55, 0.35) 50%, rgba(212, 175, 55, 0) 100%);
+  background-size: 200% 100%;
+  animation: goldShimmer 3s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #081524;
+}
+::-webkit-scrollbar-thumb {
+  background: #1D3A5D;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}

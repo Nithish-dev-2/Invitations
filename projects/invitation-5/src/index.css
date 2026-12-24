@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  /* Midnight Navy Silk & Sapphire Palette (Opening Page Theme) */
+  --navy-darkest: #040914;
+  --navy-deep: #071322;
+  --navy-primary: #0A1322;
+  --navy-surface: #0B1524;
+  --navy-card: #0E1F35;
+  --navy-light: #162B48;
+
+  /* Champagne Gold & Sacred Zari Accents */
+  --gold-primary: #C5A059;
+  --gold-bright: #E5C378;
+  --gold-light: #F7E7C4;
+  --gold-pale: #FFF7EC;
+  --gold-deep: #9A7734;
+
+  /* Sacred Chandan & Warm Ivory Silk */
+  --ivory-pure: #FFFDF9;
+  --ivory-warm: #FFF7EC;
+  --ivory-muted: #EADDCF;
+  --ivory-dark: #CBB998;
+
+  /* Borders & Overlays */
+  --border-gold: rgba(197, 160, 89, 0.45);
+  --border-gold-subtle: rgba(197, 160, 89, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--navy-deep);
+}
+
+body {
+  margin: 0;
+  background-color: var(--navy-deep);
+  color: var(--ivory-warm);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Typography Utility Classes */
+.font-number,
+.font-numbers,
+.font-didot {
+  font-family: 'GFS Didot', 'Italiana', 'Prata', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "lnum" 1, "pnum" 1;
+}
+
+.font-italiana {
+  font-family: 'Italiana', serif;
+}
+
+.font-prata {
+  font-family: 'Prata', serif;
+}
+
+.font-bodoni {
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-telugu {
+  font-family: 'Noto Serif Telugu', serif;
+}
+
+.font-manrope {
+  font-family: 'Manrope', sans-serif;
+}
+
+.font-jakarta {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-greatvibes {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-pinyon {
+  font-family: 'Pinyon Script', cursive;
+}
+
+/* Gold Gradient Text */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF6DD 0%, #E6C875 35%, #D4AF37 60%, #AA822A 85%, #F7E7C4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-text-subtle {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5DEB3 50%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Shimmer Animation */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gold-shimmer-bg {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0) 0%, rgba(212, 175, 55, 0.4) 50%, rgba(212, 175, 55, 0) 100%);
+  background-size: 200% 100%;
+  animation: goldShimmer 3.5s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040914;
+}
+::-webkit-scrollbar-thumb {
+  background: #0E1F35;
+  border-radius: 4px;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}
