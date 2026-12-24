@@ -1,0 +1,21 @@
+Event,Layer,Copy,Font code,Left,Top,Width,Height,Fill
+reception,label,"AN EVENING OF JOY",U+E000,68,170,498,60,#fbc758
+reception,title,"Reception",U+E001,68,272,560,143,#fbe8c2
+reception,script,"& Dinner",U+E002,65,397,445,118,#fcc556
+reception,day,"10",U+E003,68,562,157,140,#fcbf51
+reception,weekday,"WEDNESDAY",U+E004,265,567,299,57,#fbf0cf
+reception,month,"FEBRUARY 2027",U+E005,267,628,368,52,#fcefce
+reception,time,"7:00 PM onwards",U+E006,70,719,484,80,#fcf1ce
+reception,venue,"Rahul Convention Hall",U+E007,71,878,564,62,#fdefcb
+reception,place,"Thiruchanur, Tirupati",U+E008,68,943,441,66,#fcf0cf
+reception,link,"GET DIRECTIONS",U+E009,74,1031,342,56,#fcca59
+wedding,label,"THE SACRED VOWS",U+E010,507,164,403,59,#fbcb57
+wedding,title,"Wedding",U+E011,463,232,443,133,#fcebc9
+wedding,script,"Subha Muhurtham",U+E012,296,346,611,105,#fac656
+wedding,day,"11",U+E013,767,466,140,132,#fdc251
+wedding,weekday,"THURSDAY",U+E014,451,472,272,57,#fbeece
+wedding,month,"FEBRUARY 2027",U+E015,365,530,362,49,#fcf0d0
+wedding,time,"4:00 AM – 5:00 AM",U+E016,449,609,462,70,#fcf0cb
+wedding,venue,"Rahul Convention Hall",U+E017,366,741,538,63,#fcf1cc
+wedding,place,"Thiruchanur, Tirupati",U+E018,437,809,470,59,#fbefcd
+wedding,link,"GET DIRECTIONS",U+E019,512,901,336,40,#fccb58

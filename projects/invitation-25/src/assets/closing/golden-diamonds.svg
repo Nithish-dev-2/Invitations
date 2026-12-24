@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="18" viewBox="0 0 72 18">
+ <defs>
+  <linearGradient id="facet" x1="0" x2=".7" y1="0" y2="1">
+   <stop stop-color="#fff1a1"/><stop offset=".43" stop-color="#efb638"/><stop offset=".83" stop-color="#bc7018"/><stop offset="1" stop-color="#eaa338"/>
+  </linearGradient>
+  <g id="diamond">
+   <path fill="url(#facet)" d="M0 -7.5L7.5 0 0 7.5 -7.5 0Z"/>
+   <path fill="#ffe39a" d="M0 -7.5L7.5 0 0 -1Z" opacity=".65"/>
+   <path fill="#a96510" d="M0 7.5L-7.5 0 0 -1Z" opacity=".25"/>
+  </g>
+ </defs>
+ <g data-stone=""><use href="#diamond" transform="translate(8 9) scale(.78)"/></g>
+ <g data-stone=""><use href="#diamond" transform="translate(36 9)"/></g>
+ <g data-stone=""><use href="#diamond" transform="translate(64 9) scale(.78)"/></g>
+</svg>

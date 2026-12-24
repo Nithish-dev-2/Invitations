@@ -1,0 +1,33 @@
+{
+  "name": "sc-wedding-entrance",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "portable": "npm run build && node scripts/portable.mjs",
+    "test": "node --experimental-strip-types --test tests/clock.test.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.0",
+    "gsap": "^3.14.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "3.4.19",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

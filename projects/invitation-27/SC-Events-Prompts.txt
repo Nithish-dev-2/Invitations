@@ -1,0 +1,132 @@
+SAI KRISHNA RAVURI & CHARU NETHRA GIRI
+Upright SC logo · A Warm Welcome · Reception & Dinner · Wedding
+
+Use prompt 1 with your invitation project and the supplied public and references folders. Prompts 2–5 are for recreating individual images if you want variations. The finished assets are already included.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1   REACT IMPLEMENTATION AND MOTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Extend my mobile wedding invitation using React, Vite, TypeScript, Tailwind CSS, Framer Motion and GSAP. Follow references/03-welcome.webp, references/04-reception.png and references/05-wedding.png at 9:16 and adapt to taller phones. Use references/04-journey.webp only for the courtyard and floral frame. The new schedule has one full screen per event. Preserve the existing opening doors and temple countdown. Use Tailwind utility classes in TSX and register local fonts in tailwind.config.ts. Keep the Tailwind directives in index.html. Do not add a separate CSS file.
+
+Use the supplied artwork from public/art. The reference screenshots are visual guides only. Render every name, paragraph, date, time and control as selectable live HTML. Keep a single narrow mobile canvas on larger screens. Use container width units for type and percentage anchors for vertical placement. Keep the drawings of people, lamps and flowers in proportion on tall phones by extending only quiet areas of the backgrounds. Preserve all four edges of the ivory card.
+
+OPENING LOGO
+Replace the original mark with art/sc-gold.webp. It already has a transparent background. Center it on the door seam at 31.6% of the opening height, with the image box about 37.5% of the mobile width. Preserve the intrinsic aspect ratio. Both letters must stay at the same height throughout. Use only opacity, vertical travel and uniform scaling. Never rotate, skew or italicize the logo.
+
+PAGE FLOW
+Open the existing doors, then show the temple scene and live countdown to 11 February 2027 at 4:00 AM India time. Scroll Down should take the guest directly to A Warm Welcome. As the guest scrolls down, reveal Our Wedding Journey, then the full-screen reception card, then the full-screen wedding card. Preserve natural touch scrolling and allow guests to scroll back. Keep the same audio element across all screens, start it from the opening tap and use a single persistent top-right play/pause button with a minimum 44 × 44 px target. Animate three narrow gold bars inside an ivory circle with Framer Motion while music is playing. Do not add an extra parents section.
+
+03   A WARM WELCOME
+
+Use warm-welcome.webp full bleed. Keep the bride on the extreme left and the groom on the extreme right. Leave the kolam at the bottom visible. Keep all text centered in warm ivory #FFF0CF with small gold accents #F4C270. Read the following percentages as vertical centres within the welcome scene.
+
+16%    WITH LOVE AND GRATITUDE
+Use Cinzel Medium with 0.185em letter spacing.
+
+22.35%    A Warm Welcome
+Use Cormorant Garamond Semibold, about 10.3% of the phone width.
+At 28% place lotus.svg between two thin gold rules.
+
+36.8%    Three centered lines in Cormorant Garamond Italic
+When we picture our wedding day,
+our favourite part is looking up
+and seeing you there.
+
+Place a fine gold diamond between two short rules at 45.25%.
+
+54.25%    Set the first line in semibold and the other two in medium
+Please join us in Tirupati
+as we take our seven steps
+and begin our life together.
+
+67%    With love,
+Use Great Vibes in gold.
+
+72.1%    Sai Krishna & Charu Nethra
+Use Italiana with a gold ampersand. Keep both names within the negative space between the two figures.
+
+Welcome motion
+When the first tenth of the section enters the viewport, start a one-time GSAP timeline. Use power3.out. Bring each text group up 13 px while fading it in over 0.72 s. Begin the eyebrow at 0 s, title at 0.12 s, lotus at 0.24 s, thought at 0.37 s, diamond at 0.50 s, invitation at 0.65 s, closing at 0.84 s and names at 1.00 s. At 0.40 s, grow the two rules outwards from the lotus over 0.65 s. Keep the people and the background steady. Do not animate individual letters in the paragraphs.
+
+04 AND 05   OUR WEDDING JOURNEY
+
+Create two separate event pages with one reusable EventPage component. Display a single date and a single event per card. Preserve the same size, flower positions, typography and controls on both screens. Use the following text and times, always formatted for Asia/Kolkata.
+
+04   RECEPTION & DINNER
+Wednesday
+10
+February
+2027
+7:00 PM onwards
+Reception & Dinner
+Use reception.svg, the gold vessel medallion. Place a Scroll Down button at the foot of the screen. It takes guests to the wedding.
+
+05   WEDDING
+Thursday
+11
+February
+2027
+4:00 AM – 5:00 AM
+Wedding
+Subha Muhurtham
+Use mandap.svg, the gold pavilion medallion. Set Subha Muhurtham in italics just below Wedding. A Scroll Up button returns guests to the reception.
+
+Shared heading and backdrop
+Place journey-courtyard.webp behind both pages. Keep the courtyard sticky at the top for the duration of this section. Preserve the jasmine at the upper left, sunlit wall at the right, brass lamp at the left and lotus bowl at the bottom. Keep the music button fixed in the top-right corner.
+
+Let this heading scroll up and out of view once, before the reception card settles. Center it in ivory with a fine warm brown shadow. Use tracked Cinzel capitals for the first line, Italiana for the title and italic Cormorant Garamond for the last two lines.
+
+SAVE THE DATES
+Our Wedding Journey
+An evening of celebration,
+a wedding before dawn.
+
+Shared card layout
+Give each page 100dvh of its own. Inset blank-card.webp 6% from each side and 3.1% from the top, allowing for safe areas. Leave 9% below the card for the scroll control. Use a soft shadow. Keep the flowers and gold edges intact by stretching only a quiet strip of paper in the middle. Reserve the following percentages of the card height for live content.
+
+7.9% to 34.6%    Center the weekday, large gold day, month, short gold rule and year in a vertical stack. Use Cinzel for the tracked weekday and month. Set the day in Bodoni Moda Regular at about 11.15dvh, bounded between 19% and 24% of the mobile width. Use Bodoni Moda Semibold for the year.
+
+46%    Position a round 13.4cqw medallion on the left. To the right, set the time in Bodoni Moda Semibold above the uppercase event title in Cormorant Garamond Medium. Keep the title and time left aligned.
+
+55.3%    Center the short diamond.svg gold divider.
+63%    Place pin.svg and the italic words Tirupati, Andhra Pradesh in a thin gold outlined pill.
+76%    Left align the following venue text. Use small Cinzel for the label and Cormorant Garamond for the hall name and address.
+
+VENUE
+Rahul Convention Hall
+Thiruchanur, Tirupati
+
+89.35%    Use a deep auburn GET DIRECTIONS pill at least 44 px high with an ivory Cinzel label and arrow.svg at right. Give each page its own link. Use this Google Maps venue search with target="_blank" and rel="noopener noreferrer" until a confirmed pin is supplied.
+https://www.google.com/maps/search/?api=1&query=Rahul%20Convention%20Hall%2C%20Thiruchanur%2C%20Tirupati%2C%20Andhra%20Pradesh%2C%20India
+
+Scroll and motion
+Use native vertical touch scrolling and proximity snap points for the heading and each event. Keep the reception card sticky at the top while the wedding card rises from the bottom. Use Framer Motion useScroll with the wedding page as the target. Start the transition as its top edge enters at the bottom of the viewport. End it when the top edges align. Scale the reception from 1 to 0.94 around its top edge. Fade its opacity from 1 to 0.7 by 42% progress and to 0 by 85%. Reverse naturally when the guest scrolls up. Disable covered links. On scrollend, settle a partial swipe between the events on the closer page. Each resting page should show a single full card with its directions button.
+
+Use a separate one-time GSAP reveal for the heading and each event. Translate each group up 13 px from its starting position while fading it in over 0.72 seconds with power3.out. Start the heading groups at 0, 0.10 and 0.19 seconds. Within each card start the weekday, day, month and year at 0.02, 0.09, 0.15 and 0.20 seconds. Start the time and event at 0.30 seconds, location at 0.43, venue at 0.54 and button at 0.68. Use a subtle 0.975 press scale on the directions link.
+
+Clean up observers, scroll listeners and GSAP contexts on unmount. Respect reduced motion with visible text, ordinary scrolling, instant navigation and static ornaments. Use semantic headings, time elements, accessible links and focusable scroll controls. Test both directions on phone widths from 320 to 430 px. Verify the date, time, venue and directions link remain readable on each card.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2   GOLD SC MONOGRAM  ·  TRANSPARENT PNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Use references/selected-before.webp as the source. Make one standalone polished champagne-gold SC monogram on a genuinely transparent canvas. Place the two upright Roman serif capitals side by side at exactly the same height and on a shared horizontal baseline. Interlock the right bowl of S with the left arc of C using a clean over-and-under crossing. Keep both letters distinct and vertical. Zero slant, rotation, italic styling or diagonal staggering. Retain the original delicate asymmetrical U-shaped gold floral vine, left curl, small bead buds, engraved leaves and single five-petal jasmine flower at the lower right. Keep the top open. Model brushed gold and softly bevelled edges with narrow highlights. Leave space around every edge. No words, numbers, colored backdrop or border. Output a square transparent PNG.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3   WELCOME BACKGROUND  ·  9:16
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Use references/03-welcome.webp. Cleanly remove all typography, separators, decorative line icons and the audio button. Restore the continuous chocolate-to-copper wall behind them. Preserve the exact side positions and rear views of the South Indian bride in red Kanchipuram silk, gold jewellery and jasmine braid on the far left and the groom in ivory veshti and gold-bordered angavastram on the far right. Leave the middle 70% empty. Keep the upper jasmine strands, pink buds, small warm oil lamps, bottom petals and fine kolam on stone. Preserve the original light and framing. Deliver one full-bleed portrait background with no type or interface elements.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4   JOURNEY COURTYARD  ·  9:16
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Use references/04-journey.webp. Remove the entire cream card, all event information, the header and the music button. Reconstruct the unbroken warm terracotta temple courtyard wall with soft diagonal sunlight and leaf shadows on the right. Keep the jasmine and pink lotus buds at upper left, the cropped brass lamp at lower left and the small brass bowl with one pink lotus on the bottom right step. Keep the center clear and the upper quarter dark enough for cream lettering. Photographic, warm, quiet and softly sunlit. Full bleed portrait image without a card, letters, people or icons.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5   BLANK EVENT CARD  ·  2:3 TRANSPARENT PNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Use references/04-journey.webp. Isolate the tall ivory panel with its gently rounded shoulders, slim double gold rim and rounded bottom corners. Keep the tiny ivory jasmine blooms, dark green leaves, pink lotus bud, gold paper curl at upper left, slim gold leafy sprig at upper right and the delicate lower corner decoration. Render a warm, opaque, unmarked ivory paper center. Remove every letter, number, logo, divider, icon, button, scene and shadow outside the card. Keep the corners outside the gold rim truly transparent. Show the complete panel face-on with no perspective, minimal even padding and room across the center for live HTML text.

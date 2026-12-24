@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@custom-variant portrait-tall (@media (max-aspect-ratio: 9 / 16));
+
+@theme {
+  --font-script: 'Great Vibes', 'Candlescript', Georgia, serif;
+  --font-candlescript: 'Candlescript', 'Great Vibes', Georgia, serif;
+  --font-cinzel: 'CinzelLocal', 'Cinzel', Georgia, serif;
+  --font-serif-body: 'EB Garamond', 'Cormorant Garamond', 'CormorantGaramondLocal', Georgia, serif;
+}
+
+/* --------------------------------------------------------------------------
+ * Local Font Faces (bundled under public/fonts/ and src/assets/fonts/)
+ * -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Candlescript';
+  src: url('/invitation-25/fonts/Candlescript.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+0041-005A, U+0061-007A, U+0020, U+0026;
+}
+
+@font-face {
+  font-family: 'CinzelLocal';
+  src: url('/invitation-25/fonts/Cinzel-700.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'CormorantGaramondLocal';
+  src: url('/invitation-25/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CormorantGaramondLocal';
+  src: url('/invitation-25/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('./assets/fonts/eb-garamond-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('./assets/fonts/eb-garamond-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('./assets/fonts/eb-garamond-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('./assets/fonts/eb-garamond-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('./assets/fonts/eb-garamond-latin-600-italic.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('./assets/fonts/great-vibes-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Scoped aliases preserving section-level document.fonts.load checks */
+@font-face {
+  font-family: 'FC Garamond';
+  src: url('./assets/fonts/eb-garamond-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FC Garamond';
+  src: url('./assets/fonts/eb-garamond-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FC Garamond';
+  src: url('./assets/fonts/eb-garamond-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FC Script';
+  src: url('./assets/fonts/great-vibes-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'KK Calligraphy';
+  src: url('./assets/fonts/great-vibes-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'KK Serif';
+  src: url('./assets/fonts/eb-garamond-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KK Serif';
+  src: url('./assets/fonts/eb-garamond-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KK Serif';
+  src: url('./assets/fonts/eb-garamond-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'I25 Display';
+  src: url('./assets/closing/fonts/invitation-25-display.woff2') format('woff2');
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'I25 Script';
+  src: url('./assets/fonts/great-vibes-latin-400-normal.woff2') format('woff2');
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'I25 Serif';
+  src: url('./assets/closing/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'I25 Serif';
+  src: url('./assets/closing/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    background: #f4e6cf;
+    color: #5a0f1e;
+    font-family: 'Cormorant Garamond', 'CormorantGaramondLocal', Georgia, serif;
+    overflow-x: clip;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  button,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Opening Hero Animations
+ * -------------------------------------------------------------------------- */
+
+@keyframes tapPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.84;
+  }
+  50% {
+    transform: scale(1.018);
+    opacity: 0.94;
+  }
+}
+
+.animate-tap-pulse {
+  animation: tapPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes floatChevron {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+.animate-float-chevron {
+  animation: floatChevron 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tap-pulse,
+  .animate-float-chevron {
+    animation: none !important;
+  }
+}

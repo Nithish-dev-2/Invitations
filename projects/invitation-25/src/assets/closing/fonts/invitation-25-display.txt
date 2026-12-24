@@ -1,0 +1,9 @@
+Invitation 25 Display · Regular
+
+This original, limited-character heading font was drawn specifically for
+the supplied Invitation 25 design. It may be used, copied, embedded and
+redistributed with the invitation and this component. It contains T, h,
+a, n, k, Y, o, u and space. It uses a separate glyph for each character.
+
+Great Vibes and Cormorant Garamond are separate fonts. Their respective
+OFL notices are included alongside their WOFF2 files.

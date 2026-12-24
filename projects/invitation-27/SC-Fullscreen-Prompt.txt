@@ -1,0 +1,90 @@
+SAI KRISHNA RAVURI & CHARU NETHRA GIRI
+Mobile reception and wedding sections
+
+01   IMPLEMENTATION PROMPT
+
+Update the mobile invitation using React, Vite, TypeScript, Tailwind CSS, Framer Motion and GSAP. Preserve the opening doors, temple countdown, A Warm Welcome, and shared audio player. Immediately after the welcome, add two consecutive full-screen scenes. Show Reception & Dinner first. The next upward swipe brings in Wedding and Subha Muhurtham. Match the supplied reference PNGs at 9:16. Remove the former journey heading, ivory card, medallions, borders, centered schedule and pill buttons. The words sit directly on each scene.
+
+Keep styling in Tailwind utilities in TSX, with Tailwind directives inline in index.html and local font registration in tailwind.config.ts. Use no separate CSS file. Preserve the mobile canvas on wider displays. Size the host to 100dvh by 100% with a 60dvh width cap and container-type inline-size. Use a single full-height overflow-y-auto container with data-pages and a React ref named pages. Use touch-pan-y, snap-y snap-proximity and overscroll-contain. Keep the music toggle outside the scroll layer.
+
+The supplied project implements this in src/WeddingJourney.tsx. Use the component with <WeddingJourney pages={pages} /> after <WarmWelcome />. For a separate two-page review, run the project with ?events in the URL. Both pages share the same event data in src/celebration.ts and src/invitation.ts.
+
+ASSETS AND FONT
+
+Use public/art/reception.webp and public/art/wedding.webp as the text-free backgrounds. The full-resolution clean PNGs are in originals/. References in references/ are visual guides. Every line of lettering is a separate layer. Recreate neither the text nor the interface by displaying an entire reference screenshot.
+
+The approved mockups are flattened artwork. The supplied SC Invitation display font recreates their specific lettering as 20 traced whole-line glyphs. Use public/fonts/sc-invitation.woff2 with the Tailwind utility font-lettering at weight 400. Each glyph includes the letter spacing of its complete line. Leave tracking at zero and apply no synthetic bold, italic or letter case changes. Use the mapping in src/lettering.ts. For design tools, the equivalent individual outlines and two aligned SVG overlays are in lettering/. The overlays include decorations and omit the music control.
+
+Use the supplied positions.csv for each line's padded box, glyph code and fill. The 941 × 1672 reference canvas has its origin at the top left. For each horizontal row, set its center at 100 × (y + h / 2) / 1672 percent of the section height, then translate it up by half its own height. Use an SVG viewBox of 0 0 941 h at full container width. Set the glyph's x to its measured x and baseline to 160 units relative to the top of its own box, with SVG font-size 160. For a grouped row subtract the row's y from the glyph y and add 160. Preserve the aspect ratio of the lettering. Keep the date number, vertical line, weekday and month in one row. Do not stretch type on taller phones.
+
+Render the readable words in the DOM with h2, time, address and a real link. Hide decorative glyphs from screen readers. If the copy changes or the display font fails, use the included local Italiana for titles, Great Vibes for script, Bodoni Moda for the large day, Cinzel for small capitals, and Cormorant Garamond for the time and venue. The component switches only the changed lines. The original lettering font contains the approved lines only.
+
+Keep both backgrounds edge to edge. Preserve the top quarter and lower three eighths at their original width-based aspect ratios. Expand the middle strip to fit the screen. The upper strip is 44.42cqw high and the bottom strip is 66.63cqw. Overlap the middle by a pixel to avoid seams. Preserve the warm brown, ivory and gold of the Welcome scene.
+
+RECEPTION   LEFT ALIGNED
+
+Use the courtyard and lantern on the right with the lotus and jasmine at the bottom right. Keep the left text edge around 9% of the canvas. Use this wording, once each, in the given order.
+
+AN EVENING OF JOY
+Reception
+& Dinner
+10   WEDNESDAY
+     FEBRUARY 2027
+7:00 PM onwards
+Rahul Convention Hall
+Thiruchanur, Tirupati
+GET DIRECTIONS →
+
+The gold 10 sits to the left of the date. The vertical rule is at x 244 from y 573 to 690. The diamond ends the short line at x 181, y 846. Position the underlined directions artwork at x 85, y 1053 with width 377 and height 38. Keep the date block, venue, and link clear of the flowers.
+
+WEDDING   RIGHT ALIGNED
+
+Keep the bell, carved pillar and mandap along the left. Align the right edge of the type around 94% of the canvas. Use this wording.
+
+THE SACRED VOWS
+Wedding
+Subha Muhurtham
+THURSDAY        11
+FEBRUARY 2027
+4:00 AM – 5:00 AM
+Rahul Convention Hall
+Thiruchanur, Tirupati
+GET DIRECTIONS →
+
+The gold 11 sits to the right of both date lines. The vertical rule is at x 744 from y 481 to 584. The diamond ends the rule at x 876, y 713. The directions artwork begins at x 528, y 911 with width 357 and height 35. Keep the mandap below and to the left of the type.
+
+SCROLL AND ANIMATION PROMPT
+
+Follow the mobile scroll behavior of https://mohendren-and-vaigarasi.netlify.app/?v=2 with the approved two full-page compositions. Keep scrolling native. Preserve the fixed visual anchor while the lettering travels up and the next scene enters from below. Use the following timings and distances for this implementation.
+
+1. One viewport per event. Put a normal-flow reception snap anchor immediately before the sticky reception section. Keep its background pinned at top 0 within the two-page wrapper. Put the wedding section in normal flow at the next viewport. Use snap-start and snap-always on both page targets. Keep ordinary swipe, smooth trackpad and keyboard behavior. No custom wheel or touch interception.
+
+2. In Framer Motion, useScroll with the pages ref as the container and the wedding ref as the target. Use offsets ['start end','start start']. At progress 0 the wedding is just below the viewport. At 1 it occupies the screen. Interpolate the reception text from y 0% to −100%, scale the reception scene from 1 to 1.035, and translate the wedding background from −11% to 0% inside its clipped section. Use the scroll position directly so an upward return reverses the same movement. Prevent the covered reception link from receiving focus when progress exceeds 0.98.
+
+3. Each page has its own scoped GSAP timeline. Start on first entry using IntersectionObserver rooted at data-pages, with bottom root margin −10%. Reveal each group from 13 px lower and opacity 0 to its resting position and opacity 1 in 0.72 seconds with power3.out. Start at the following times in seconds.
+
+0.00   Small gold heading
+0.09   Main event title
+0.19   Gold script
+0.31   Date block
+0.42   Event time
+0.50   Line and diamond
+0.56   Venue
+0.63   Address
+0.73   Directions and arrow
+
+4. Preserve one music control at the upper right with a minimum 44 × 44 px target. Keep audio playing between pages. Animate the three bars in Framer Motion while playing. The button must toggle audio without scrolling. Give both directions links at least 44 px of tap height and a 0.974 press scale. Use the venue search URL below until a confirmed listing is supplied.
+
+https://www.google.com/maps/search/?api=1&query=Rahul%20Convention%20Hall%2C%20Thiruchanur%2C%20Tirupati%2C%20Andhra%20Pradesh%2C%20India
+
+5. Use Asia/Kolkata time. The reception starts on 10 February 2027 at 19:00 IST. The wedding runs on 11 February 2027 from 04:00 until 05:00 IST. Keep the countdown tied to the wedding start. Respect prefers-reduced-motion by showing fully visible text, disabling parallax and using ordinary sequential scrolling. Revert scoped GSAP contexts and disconnect observers on unmount.
+
+02   OPTIONAL ART PROMPTS
+
+The finished backdrops are included. Use these only to regenerate clean plates from the approved PNGs.
+
+RECEPTION BACKDROP
+Use references/reception.png as the source. Output a clean 9:16 photographic background with identical crop and light. Erase every letter, date, numeral, rule, diamond, arrow, underline, music icon and interface element. Restore continuous warm brown wall behind all lettering. Preserve the upper-right jasmine and pink lotus buds, green leaves, pierced brass hanging lantern on the right edge, blurred golden veranda, small candle holders, pink lotus and abundant ivory jasmine in the hammered brass flower vessel at the lower right. Preserve all reflections and loose petals. Keep the left two thirds open and the terracotta palette unchanged. No people, tableware, plates, card, border or new objects.
+
+WEDDING BACKDROP
+Use references/wedding.png as the source. Output a clean 9:16 photographic background with identical crop and light. Remove all words, numerals, dividers, arrow, underline and music control. Fill the upper-right and middle-right area with the original softly mottled brown wall. Keep the carved eave, small suspended brass bell, white jasmine, blush lotus buds and left pillar exactly where they are. Preserve the cropped three-quarter floral mandap, sacred fire, lamp-lit steps, foreground pink lotus and falling petals toward the lower left. Keep the composition off center, warm and photographic. No new objects, lettering, borders, guests, or changes of color.

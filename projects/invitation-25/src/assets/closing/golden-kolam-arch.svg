@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 48 692 920" width="692" height="920" preserveAspectRatio="none" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+   <radialGradient id="pearl" cx="38%" cy="24%" r="76%">
+     <stop stop-color="#fff"/><stop offset=".25" stop-color="#fffdf8"/><stop offset=".6" stop-color="#ffe7dc"/><stop offset=".85" stop-color="#e6ab8b"/><stop offset="1" stop-color="#fff6cf"/>
+   </radialGradient>
+   <radialGradient id="shade"><stop stop-color="#8b3923" stop-opacity=".5"/><stop offset="1" stop-color="#b65428" stop-opacity="0"/></radialGradient>
+   <linearGradient id="filament" x1="0" y1="0" x2=".82" y2="1" spreadMethod="reflect" gradientUnits="userSpaceOnUse" gradientTransform="scale(20)">
+    <stop stop-color="#ffefbf"/><stop offset=".45" stop-color="#ffe0a2"/><stop offset=".78" stop-color="#edbc78"/><stop offset="1" stop-color="#ffdaa1"/>
+   </linearGradient>
+   <g id="bead">
+    <ellipse cy="2.5" rx="8" ry="7.5" fill="url(#shade)"/><circle cy=".7" r="4.65" fill="#ae653e" opacity=".48"/>
+    <circle r="4.3" fill="url(#pearl)"/><ellipse cx="-1.3" cy="-1.5" rx="1.55" ry="1" fill="#fff"/>
+   </g>
+   <path id="finial" pathLength="1000" d="M346 65 C340 73 334 76 334 84 C334 101 367 116 388 133 L402 142"/>
+   <path id="knot" pathLength="1000" d="M346 132 L318 110 C303 100 295 117 306 126 L370 175 C383 185 398 168 385 159 L346 132"/>
+   <path id="pendant" pathLength="1000" d="M346 214 C339 206 334 202 334 196 C334 183 354 177 370 161 L399 139"/>
+   <path id="cross" pathLength="1000" d="M346 105 L314 131 C292 148 290 137 279 135"/>
+   <path id="rail1" pathLength="1000" d="M346 155 L319 136 C298 121 293 159 269 154 C255 151 242 128 232 137 C215 154 259 155 251 175 C247 186 232 176 240 168 C247 162 238 164 226 161 C206 155 190 152 181 173 C169 197 160 211 143 202 C129 194 141 178 158 185 C183 195 141 210 123 216 C98 225 116 258 96 275 C80 289 54 291 58 310 C62 329 79 343 82 351 C86 361 68 363 70 350 C72 340 88 334 69 356 L54 373"/>
+   <path id="rail2" pathLength="1000" d="M346 130 L315 153 C291 171 286 120 263 139 C248 152 229 188 250 179 C263 170 238 158 228 163 C207 170 212 190 183 185 C153 180 171 212 183 204 C195 192 163 180 155 198 C148 215 149 241 130 245 C113 248 78 251 82 267 C85 278 118 285 116 270 C112 258 97 268 88 280 C74 299 100 313 78 329 C65 339 31 342 41 355 C48 366 60 336 45 344 C35 349 47 365 54 373"/>
+   <path id="braid1" pathLength="1000" d="M54 373 C63 383 76 395 64 414 C57 424 50 430 45 445 C39 464 26 454 31 446 C35 440 47 446 49 456 Q51 466 54 473 C45 483 32 495 44 514 C51 524 58 530 63 545 C69 564 82 554 77 546 C73 540 61 546 59 556 Q57 566 54 573 C63 583 76 595 64 614 C57 624 50 630 45 645 C39 664 26 654 31 646 C35 640 47 646 49 656 Q51 666 54 673 C45 683 32 695 44 714 C51 724 58 730 63 745 C69 764 82 754 77 746 C73 740 61 746 59 756 Q57 766 54 773 C63 783 76 795 64 814 C57 824 50 830 45 845 C39 864 26 854 31 846 C35 840 47 846 49 856 Q51 866 54 873 C42 890 33 896 45 915 Q60 939 51 957"/>
+   <path id="braid2" pathLength="1000" d="M54 373 C45 383 32 395 44 414 C51 424 58 430 63 445 C69 464 82 454 77 446 C73 440 61 446 59 456 Q57 466 54 473 C63 483 76 495 64 514 C57 524 50 530 45 545 C39 564 26 554 31 546 C35 540 47 546 49 556 Q51 566 54 573 C45 583 32 595 44 614 C51 624 58 630 63 645 C69 664 82 654 77 646 C73 640 61 646 59 656 Q57 666 54 673 C63 683 76 695 64 714 C57 724 50 730 45 745 C39 764 26 754 31 746 C35 740 47 746 49 756 Q51 766 54 773 C45 783 32 795 44 814 C51 824 58 830 63 845 C69 864 82 854 77 846 C73 840 61 846 59 856 Q57 866 54 873 C66 890 75 896 63 915 Q43 938 51 957"/>
+ </defs>
+  <g data-thread="crown">
+    <g>
+      <use href="#finial" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#finial" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#finial" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#finial" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#finial" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#finial" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#finial" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+    <g transform="translate(692 0) scale(-1 1)">
+      <use href="#finial" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#finial" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#finial" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#finial" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#finial" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#finial" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#finial" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+  </g>
+  <g data-thread="crown">
+    <g>
+      <use href="#knot" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#knot" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#knot" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#knot" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#knot" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#knot" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#knot" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+    <g transform="translate(692 0) scale(-1 1)">
+      <use href="#knot" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#knot" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#knot" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#knot" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#knot" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#knot" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#knot" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+  </g>
+  <g data-thread="crown">
+    <g>
+      <use href="#pendant" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#pendant" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#pendant" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#pendant" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#pendant" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#pendant" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#pendant" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+    <g transform="translate(692 0) scale(-1 1)">
+      <use href="#pendant" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#pendant" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#pendant" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#pendant" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#pendant" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#pendant" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#pendant" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+  </g>
+  <g data-thread="crown">
+    <g>
+      <use href="#cross" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#cross" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#cross" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#cross" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#cross" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#cross" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#cross" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+    <g transform="translate(692 0) scale(-1 1)">
+      <use href="#cross" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#cross" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#cross" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#cross" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#cross" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#cross" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#cross" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+  </g>
+  <g data-thread="shoulder">
+    <g>
+      <use href="#rail1" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#rail1" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#rail1" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#rail1" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#rail1" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#rail1" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#rail1" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+    <g transform="translate(692 0) scale(-1 1)">
+      <use href="#rail1" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#rail1" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#rail1" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#rail1" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#rail1" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#rail1" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#rail1" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+  </g>
+  <g data-thread="shoulder">
+    <g>
+      <use href="#rail2" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#rail2" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#rail2" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#rail2" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#rail2" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#rail2" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#rail2" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+    <g transform="translate(692 0) scale(-1 1)">
+      <use href="#rail2" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#rail2" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#rail2" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#rail2" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#rail2" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#rail2" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#rail2" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+  </g>
+  <g data-thread="side">
+    <g>
+      <use href="#braid1" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#braid1" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#braid1" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#braid1" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#braid1" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#braid1" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#braid1" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+    <g transform="translate(692 0) scale(-1 1)">
+      <use href="#braid1" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#braid1" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#braid1" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#braid1" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#braid1" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#braid1" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#braid1" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+  </g>
+  <g data-thread="side">
+    <g>
+      <use href="#braid2" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#braid2" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#braid2" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#braid2" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#braid2" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#braid2" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#braid2" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+    <g transform="translate(692 0) scale(-1 1)">
+      <use href="#braid2" stroke-width="8.1" stroke="#b6693a" opacity="0.1" transform="translate(0.4 2.5)"/>
+      <use href="#braid2" stroke-width="5.3" stroke="#a45328" opacity="0.23" transform="translate(0.3 2.15)"/>
+      <use href="#braid2" stroke-width="3.8" stroke="#ab6438" opacity="0.62" transform="translate(0 1.4)"/>
+      <use href="#braid2" stroke-width="3.7" stroke="#ffe5a7" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#braid2" stroke-width="2.75" stroke="url(#filament)" opacity="1" transform="translate(0 0.15)"/>
+      <use href="#braid2" stroke-width="1.42" stroke="#fff7d3" opacity="0.98" transform="translate(-0.52 -0.67)"/>
+      <use href="#braid2" stroke-width="0.55" stroke="#fffdf0" opacity="0.94" transform="translate(-0.77 -0.94)"/>
+    </g>
+  </g>
+ <g data-pearls="">
+   <g data-pearl="0" transform="translate(346 84) scale(1)"><use href="#bead"/></g>
+   <g data-pearl="1" transform="translate(346 117) scale(0.94)"><use href="#bead"/></g>
+   <g data-pearl="2" transform="translate(313 117) scale(1)"><use href="#bead"/><use href="#bead" x="66"/></g>
+   <g data-pearl="3" transform="translate(346 142) scale(1)"><use href="#bead"/></g>
+   <g data-pearl="4" transform="translate(314 143) scale(0.7)"><use href="#bead"/><use href="#bead" x="91.42857142857143"/></g>
+   <g data-pearl="5" transform="translate(328 130) scale(0.64)"><use href="#bead"/><use href="#bead" x="56.25"/></g>
+   <g data-pearl="6" transform="translate(328 155) scale(0.64)"><use href="#bead"/><use href="#bead" x="56.25"/></g>
+   <g data-pearl="7" transform="translate(346 167) scale(0.72)"><use href="#bead"/></g>
+   <g data-pearl="8" transform="translate(313 167) scale(0.95)"><use href="#bead"/><use href="#bead" x="69.47368421052632"/></g>
+   <g data-pearl="9" transform="translate(346 196) scale(1)"><use href="#bead"/></g>
+   <g data-pearl="10" transform="translate(278 143) scale(0.95)"><use href="#bead"/><use href="#bead" x="143.1578947368421"/></g>
+   <g data-pearl="11" transform="translate(239 144) scale(0.88)"><use href="#bead"/><use href="#bead" x="243.1818181818182"/></g>
+   <g data-pearl="12" transform="translate(245 174) scale(0.71)"><use href="#bead"/><use href="#bead" x="284.50704225352115"/></g>
+   <g data-pearl="13" transform="translate(199 170) scale(1)"><use href="#bead"/><use href="#bead" x="294"/></g>
+   <g data-pearl="14" transform="translate(176 197) scale(0.9)"><use href="#bead"/><use href="#bead" x="377.77777777777777"/></g>
+   <g data-pearl="15" transform="translate(148 194) scale(0.96)"><use href="#bead"/><use href="#bead" x="412.5"/></g>
+   <g data-pearl="16" transform="translate(125 230) scale(1)"><use href="#bead"/><use href="#bead" x="442"/></g>
+   <g data-pearl="17" transform="translate(91 264) scale(0.92)"><use href="#bead"/><use href="#bead" x="554.3478260869565"/></g>
+   <g data-pearl="18" transform="translate(109 272) scale(0.68)"><use href="#bead"/><use href="#bead" x="697.0588235294117"/></g>
+   <g data-pearl="19" transform="translate(74 306) scale(1)"><use href="#bead"/><use href="#bead" x="544"/></g>
+   <g data-pearl="20" transform="translate(46 350) scale(0.7)"><use href="#bead"/><use href="#bead" x="857.1428571428572"/></g>
+   <g data-pearl="21" transform="translate(76 354) scale(0.66)"><use href="#bead"/><use href="#bead" x="818.1818181818181"/></g>
+   <g data-pearl="22" transform="translate(54 397) scale(1)"><use href="#bead"/><use href="#bead" x="584"/></g>
+   <g data-pearl="23" transform="translate(38 450) scale(0.7)"><use href="#bead"/><use href="#bead" x="880"/></g>
+   <g data-pearl="24" transform="translate(70 450) scale(0.7)"><use href="#bead"/><use href="#bead" x="788.5714285714287"/></g>
+   <g data-pearl="25" transform="translate(54 497) scale(1)"><use href="#bead"/><use href="#bead" x="584"/></g>
+   <g data-pearl="26" transform="translate(38 550) scale(0.7)"><use href="#bead"/><use href="#bead" x="880"/></g>
+   <g data-pearl="27" transform="translate(70 550) scale(0.7)"><use href="#bead"/><use href="#bead" x="788.5714285714287"/></g>
+   <g data-pearl="28" transform="translate(54 597) scale(1)"><use href="#bead"/><use href="#bead" x="584"/></g>
+   <g data-pearl="29" transform="translate(38 650) scale(0.7)"><use href="#bead"/><use href="#bead" x="880"/></g>
+   <g data-pearl="30" transform="translate(70 650) scale(0.7)"><use href="#bead"/><use href="#bead" x="788.5714285714287"/></g>
+   <g data-pearl="31" transform="translate(54 697) scale(1)"><use href="#bead"/><use href="#bead" x="584"/></g>
+   <g data-pearl="32" transform="translate(38 750) scale(0.7)"><use href="#bead"/><use href="#bead" x="880"/></g>
+   <g data-pearl="33" transform="translate(70 750) scale(0.7)"><use href="#bead"/><use href="#bead" x="788.5714285714287"/></g>
+   <g data-pearl="34" transform="translate(54 797) scale(1)"><use href="#bead"/><use href="#bead" x="584"/></g>
+   <g data-pearl="35" transform="translate(38 850) scale(0.7)"><use href="#bead"/><use href="#bead" x="880"/></g>
+   <g data-pearl="36" transform="translate(70 850) scale(0.7)"><use href="#bead"/><use href="#bead" x="788.5714285714287"/></g>
+   <g data-pearl="37" transform="translate(54 897) scale(1)"><use href="#bead"/><use href="#bead" x="584"/></g>
+ </g>
+ <g data-sheen="" opacity="0" stroke="#fffdf0" stroke-width="2.6" stroke-dasharray="56 1100">
+   <use data-glint="crown" href="#finial"/>
+   <use data-glint="crown" href="#finial" transform="translate(692 0) scale(-1 1)"/>
+   <use data-glint="crown" href="#knot"/>
+   <use data-glint="crown" href="#knot" transform="translate(692 0) scale(-1 1)"/>
+   <use data-glint="crown" href="#pendant"/>
+   <use data-glint="crown" href="#pendant" transform="translate(692 0) scale(-1 1)"/>
+   <use data-glint="crown" href="#cross"/>
+   <use data-glint="crown" href="#cross" transform="translate(692 0) scale(-1 1)"/>
+   <use data-glint="shoulder" href="#rail1"/>
+   <use data-glint="shoulder" href="#rail1" transform="translate(692 0) scale(-1 1)"/>
+   <use data-glint="shoulder" href="#rail2"/>
+   <use data-glint="shoulder" href="#rail2" transform="translate(692 0) scale(-1 1)"/>
+   <use data-glint="side" href="#braid1"/>
+   <use data-glint="side" href="#braid1" transform="translate(692 0) scale(-1 1)"/>
+   <use data-glint="side" href="#braid2"/>
+   <use data-glint="side" href="#braid2" transform="translate(692 0) scale(-1 1)"/>
+ </g>
+</svg>

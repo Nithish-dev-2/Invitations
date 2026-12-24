@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="44" viewBox="0 0 250 44" fill="none">
+ <defs>
+  <linearGradient id="line" x2="0" y2="1">
+   <stop stop-color="#f9df78"/><stop offset=".56" stop-color="#a66516"/><stop offset="1" stop-color="#ffecac"/>
+  </linearGradient>
+  <linearGradient id="fadeX" x1="0" y1="0" x2="250" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="black"/>
+   <stop offset=".18" stop-color="white"/>
+   <stop offset=".82" stop-color="white"/>
+   <stop offset="1" stop-color="black"/>
+  </linearGradient>
+  <mask id="rayFade" maskUnits="userSpaceOnUse" x="0" y="0" width="250" height="44">
+   <rect x="0" y="0" width="250" height="44" fill="url(#fadeX)"/>
+  </mask>
+  <linearGradient id="leaf">
+   <stop stop-color="#b76613"/><stop offset=".2" stop-color="#e89d2d"/><stop offset=".42" stop-color="#fff9b5"/><stop offset=".57" stop-color="#f1c052"/><stop offset=".79" stop-color="#af5705"/><stop offset="1" stop-color="#f9ce4b"/>
+  </linearGradient>
+  <g id="petal">
+   <path fill="url(#leaf)" d="M125 1.6Q136 12 125 20.8Q114 12 125 1.6Z" stroke="#e29b35" stroke-width=".4"/>
+   <path fill="#b8680a" opacity=".55" d="M125 7L126 17 125 20.8 123.5 18Z"/>
+   <path fill="#fffad1" d="M125 3L123 10 125 8 127 10Z"/>
+   <path fill="#fff9c3" d="M121 10L122 14 124 18 121 15Z"/>
+  </g>
+ </defs>
+ <path data-ray="" fill="url(#line)" mask="url(#rayFade)" d="M1 21.25H94V23.25H1Z M156 21.25H249V23.25H156Z"/>
+ <g data-floret="">
+  <use href="#petal"/><use href="#petal" transform="rotate(90 125 22)"/>
+  <use href="#petal" transform="rotate(180 125 22)"/><use href="#petal" transform="rotate(270 125 22)"/>
+  <circle cx="125" cy="22" r="2.2" fill="url(#leaf)"/>
+ </g>
+</svg>
