@@ -1,0 +1,429 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Gabrielle';
+  src: url('/invitation-7/fonts/Gabrielle.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-gabrielle: 'Gabrielle', cursive, Georgia, serif;
+  --font-script: 'Great Vibes', 'Gabrielle', cursive;
+  --font-serif: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-sub: 'Montserrat', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-ivory: #fdfbf7;
+  --color-ivory-warm: #f7f4ea;
+  --color-gold: #d4af37;
+  --color-gold-light: #f5df9e;
+  --color-sky-light: #5ba2e6;
+  --color-sky-blue: #2374c4;
+  --color-invitation-navy: #163863;
+}
+
+:root {
+  color-scheme: only light;
+  -webkit-text-size-adjust: 100%; /* iOS: no font zoom on rotate */
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-sub);
+  color: var(--color-ivory);
+  background-color: #0b1320;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+  background-color: #070c16;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================================================
+   LITE MODE (html.lite — set in index.html for built-in/vendor mobile browsers & weak phones)
+   Story animations (opening, hero, church, car, timeline) stay; costly ambient effects go.
+   ========================================================================= */
+html.lite *,
+html.lite *::before,
+html.lite *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  mix-blend-mode: normal !important;
+}
+/* Endless ambient loops (wind sway, breathing bg, drifting clouds, car idle, flower sway) */
+html.lite [class*="animate-wind"],
+html.lite [class*="animate-opening"],
+html.lite [class*="animate-floral"],
+html.lite [class*="animate-cross"],
+html.lite [class*="std-car-idle"] {
+  animation: none !important;
+}
+/* Shadow/ripple filters on images are repainted constantly on old engines */
+html.lite img {
+  filter: none !important;
+}
+
+/* Safari < 16 has no overflow: clip — hide sideways scroll on the viewport instead (keeps sticky working) */
+@supports not (overflow-x: clip) {
+  html {
+    overflow-x: hidden;
+  }
+}
+
+/* =========================================================================
+   Mobile-only layout: on tablet/desktop the invitation sits in a phone frame
+   ========================================================================= */
+:root {
+  --app-w: 100vw;
+}
+
+/* Inside the phone frame: hidden scrollbar so it scrolls like a touch screen */
+html.is-framed {
+  scrollbar-width: none;
+}
+html.is-framed::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  /* Sky + clouds + trees scene around the phone frame (reuses hero artwork) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      url('/invitation-7/assets/hero/tree-left.webp') left bottom / auto 100% no-repeat,
+      url('/invitation-7/assets/hero/tree-right.webp') right bottom / auto 100% no-repeat,
+      /* one full-bleed cloud layer: no cut edges / seams behind the phone */
+      url('/invitation-7/assets/hero/clouds.webp') center / cover no-repeat,
+      radial-gradient(ellipse at center, rgba(255, 255, 255, 0.35) 0%, transparent 60%),
+      url('/invitation-7/assets/hero/sky.webp') center / cover no-repeat;
+  }
+  html {
+    background-color: #2d8ee6;
+  }
+  body {
+    background-color: transparent;
+  }
+}
+
+/* =========================================================================
+   Organic Tree Wind Movement Design
+   ========================================================================= */
+
+@keyframes wind-sway-left {
+  0%, 100% {
+    transform: rotate(0deg) translate(0px, 0px);
+  }
+  30% {
+    transform: rotate(1.4deg) translate(3px, -2px);
+  }
+  65% {
+    transform: rotate(-0.9deg) translate(-2px, 2px);
+  }
+  85% {
+    transform: rotate(0.4deg) translate(1px, -1px);
+  }
+}
+
+@keyframes wind-sway-right {
+  0%, 100% {
+    transform: rotate(0deg) translate(0px, 0px);
+  }
+  35% {
+    transform: rotate(-1.5deg) translate(-4px, -2px);
+  }
+  70% {
+    transform: rotate(1.1deg) translate(3px, 2px);
+  }
+}
+
+@keyframes wind-sway-fg {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.018) translateY(-3px);
+  }
+}
+
+.animate-wind-left {
+  transform-origin: top left;
+  animation: wind-sway-left 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wind-right {
+  transform-origin: bottom right;
+  animation: wind-sway-right 8.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wind-fg {
+  transform-origin: bottom center;
+  animation: wind-sway-fg 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.layer-hardware {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* =========================================================================
+   Invitation Card Floral Micro-Animations
+   ========================================================================= */
+
+@keyframes floral-sway-tl {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(1.1deg) translate3d(2px, -1.5px, 0);
+  }
+}
+
+@keyframes floral-sway-tr {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-1.2deg) translate3d(-2px, -1px, 0);
+  }
+}
+
+@keyframes floral-sway-bl {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(0.85deg) translate3d(2px, 1.5px, 0);
+  }
+}
+
+@keyframes floral-sway-br {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-0.95deg) translate3d(-1.5px, 1.5px, 0);
+  }
+}
+
+@keyframes gold-cross-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(245, 223, 158, 0.85));
+    transform: scale(1.025);
+  }
+}
+
+@keyframes card-petal-fall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(40px, 100vh, 0) rotate(320deg) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-floral-tl {
+  transform-origin: 12% 10%;
+  animation: floral-sway-tl 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-floral-tr {
+  transform-origin: 88% 10%;
+  animation: floral-sway-tr 7.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-floral-bl {
+  transform-origin: 10% 88%;
+  animation: floral-sway-bl 8.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-floral-br {
+  transform-origin: 90% 85%;
+  animation: floral-sway-br 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cross-glow {
+  animation: gold-cross-pulse 4.5s ease-in-out infinite;
+}
+
+/* =========================================================================
+   Opening Screen Wind Flow & Ambient Animations
+   ========================================================================= */
+
+@keyframes opening-bg-breathe {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.025) translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes opening-clouds-drift {
+  0%, 100% {
+    transform: scale(1.04) translate3d(-8px, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08) translate3d(10px, -4px, 0);
+    opacity: 0.72;
+  }
+}
+
+@keyframes opening-leaf-tl {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  30% {
+    transform: rotate(2.2deg) translate3d(2.5px, 1.5px, 0);
+  }
+  70% {
+    transform: rotate(-1.4deg) translate3d(-1.5px, -1px, 0);
+  }
+}
+
+@keyframes opening-leaf-br {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  35% {
+    transform: rotate(-2.4deg) translate3d(-2.5px, -1.5px, 0);
+  }
+  75% {
+    transform: rotate(1.4deg) translate3d(1.5px, 1px, 0);
+  }
+}
+
+@keyframes opening-flower-l {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: rotate(-2deg) translate3d(-2px, -1px, 0) scale(1.018);
+  }
+  75% {
+    transform: rotate(1.2deg) translate3d(1px, 0.5px, 0) scale(0.992);
+  }
+}
+
+@keyframes opening-flower-r {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: rotate(2deg) translate3d(2px, -1px, 0) scale(1.018);
+  }
+  75% {
+    transform: rotate(-1.2deg) translate3d(-1px, 0.5px, 0) scale(0.992);
+  }
+}
+
+@keyframes opening-ribbon-l {
+  0%, 100% {
+    transform: rotate(0deg) skewY(0deg);
+  }
+  50% {
+    transform: rotate(-1.2deg) skewY(-0.8deg);
+  }
+}
+
+@keyframes opening-ribbon-r {
+  0%, 100% {
+    transform: rotate(0deg) skewY(0deg);
+  }
+  50% {
+    transform: rotate(1.2deg) skewY(0.8deg);
+  }
+}
+
+.animate-opening-bg {
+  animation: opening-bg-breathe 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-opening-clouds {
+  animation: opening-clouds-drift 24s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-opening-leaf-tl {
+  transform-origin: top left;
+  animation: opening-leaf-tl 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-opening-leaf-br {
+  transform-origin: bottom right;
+  animation: opening-leaf-br 7.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-opening-flower-l {
+  transform-origin: 90% 50%;
+  animation: opening-flower-l 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-opening-flower-r {
+  transform-origin: 10% 50%;
+  animation: opening-flower-r 5.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-opening-ribbon-l {
+  transform-origin: right center;
+  animation: opening-ribbon-l 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-opening-ribbon-r {
+  transform-origin: left center;
+  animation: opening-ribbon-r 7.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-opening-bg,
+  .animate-opening-clouds,
+  .animate-opening-leaf-tl,
+  .animate-opening-leaf-br,
+  .animate-opening-flower-l,
+  .animate-opening-flower-r,
+  .animate-opening-ribbon-l,
+  .animate-opening-ribbon-r {
+    animation: none !important;
+  }
+}
+
+

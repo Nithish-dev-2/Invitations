@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Brother Signature';
+  src: url('/invitation-8/fonts/BrotherSignature.otf') format('opentype'),
+       url('/invitation-8/fonts/Brother%20Signature.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BrotherSignature';
+  src: url('/invitation-8/fonts/BrotherSignature.otf') format('opentype'),
+       url('/invitation-8/fonts/Brother%20Signature.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Retro Signature';
+  src: url('/invitation-8/fonts/RetroSignature.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'RetroSignature';
+  src: url('/invitation-8/fonts/RetroSignature.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Walker';
+  src: url('/invitation-8/fonts/Walker.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bright Royale';
+  src: url('/invitation-8/fonts/BrightRoyale.ttf') format('truetype'),
+       url('/invitation-8/fonts/Bright%20Royale.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BrightRoyale';
+  src: url('/invitation-8/fonts/BrightRoyale.ttf') format('truetype'),
+       url('/invitation-8/fonts/Bright%20Royale.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aurellis';
+  src: url('/invitation-8/fonts/Aurellis.otf') format('opentype'),
+       url('/invitation-8/fonts/Aurellis.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DelRose';
+  src: url('/invitation-8/fonts/DelRose-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer theme {
+  :root {
+    --color-burgundy: #6F2335;
+    --color-dusty-rose: #B86670;
+    --color-blush: #D7B5AF;
+    --color-warm-ivory: #F4E7DF;
+    --color-champagne-gold: #D8B17C;
+    --color-deep-wine: #321D20;
+    --color-muted-brown: #80665C;
+    
+    --font-brother-signature: 'Brother Signature', 'BrotherSignature', cursive, sans-serif;
+    --font-retro-signature: 'Retro Signature', 'RetroSignature', cursive, sans-serif;
+    --font-walker: 'Walker', Georgia, serif;
+    --font-bright-royale: 'Bright Royale', 'BrightRoyale', 'Aurellis', Georgia, serif;
+    --font-aurellis: 'Bright Royale', 'BrightRoyale', 'Aurellis', 'DelRose', Georgia, serif;
+    --font-delrose: 'DelRose', Georgia, serif;
+    --font-editorial: 'Playfair Display', Georgia, serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-script: 'Brother Signature', 'BrotherSignature', 'Retro Signature', 'Great Vibes', cursive;
+  }
+}
+
+@theme {
+  --color-burgundy: #6F2335;
+  --color-dusty-rose: #B86670;
+  --color-blush: #D7B5AF;
+  --color-warm-ivory: #F4E7DF;
+  --color-champagne-gold: #D8B17C;
+  --color-deep-wine: #321D20;
+  --color-muted-brown: #80665C;
+
+  --font-brother-signature: 'Brother Signature', 'BrotherSignature', cursive, sans-serif;
+  --font-retro-signature: 'Retro Signature', 'RetroSignature', cursive, sans-serif;
+  --font-walker: 'Walker', Georgia, serif;
+  --font-bright-royale: 'Bright Royale', 'BrightRoyale', 'Aurellis', Georgia, serif;
+  --font-aurellis: 'Bright Royale', 'BrightRoyale', 'Aurellis', 'DelRose', Georgia, serif;
+  --font-delrose: 'DelRose', Georgia, serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Brother Signature', 'BrotherSignature', 'Retro Signature', 'Great Vibes', cursive;
+}
+
+.font-brother-signature {
+  font-family: 'Brother Signature', 'BrotherSignature', cursive, sans-serif;
+}
+
+.font-retro-signature {
+  font-family: 'Retro Signature', 'RetroSignature', cursive, sans-serif;
+}
+
+.font-walker {
+  font-family: 'Walker', Georgia, serif;
+}
+
+.font-bright-royale {
+  font-family: 'Bright Royale', 'BrightRoyale', 'Aurellis', Georgia, serif;
+}
+
+.font-aurellis {
+  font-family: 'Bright Royale', 'BrightRoyale', 'Aurellis', Georgia, serif;
+}
+
+.font-delrose {
+  font-family: 'DelRose', Georgia, serif;
+}
+
+.font-cormorant,
+.font-serif {
+  font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-numbers {
+  font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+  font-variant-numeric: lining-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root {
+  color-scheme: only light;
+  font-family: var(--font-sans);
+  color: var(--color-deep-wine);
+  background-color: var(--color-deep-wine);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: #321D20;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Custom organic paper deckle edge dividers */
+.torn-paper-edge-top {
+  mask-image: linear-gradient(to bottom, transparent, black 12px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 12px);
+}
+
+.torn-paper-edge-bottom {
+  mask-image: linear-gradient(to top, transparent, black 12px);
+  -webkit-mask-image: linear-gradient(to top, transparent, black 12px);
+}
+
+/* Subtle micro-animations for floral elements */
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.animate-float {
+  animation: float-subtle 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-subtle 7.5s ease-in-out 1.5s infinite;
+}
+
+/* Focus styling */
+:focus-visible {
+  outline: 2px solid var(--color-champagne-gold);
+  outline-offset: 2px;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile browser basics */
+:root {
+  -webkit-text-size-adjust: 100%; /* iOS: no font zoom on rotate */
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Inside the desktop phone frame: hidden scrollbar so it scrolls like a touch screen */
+html.is-framed {
+  scrollbar-width: none;
+}
+html.is-framed::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================================
+   LITE MODE (html.lite — set in index.html for built-in/vendor mobile browsers & weak phones)
+   All section animations stay; only costly ambient effects are dropped.
+   ========================================================================= */
+html.lite *,
+html.lite *::before,
+html.lite *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.lite .animate-ping {
+  animation: none !important;
+}
+html.lite img {
+  filter: none !important; /* drop-shadow filters are repainted constantly on old engines */
+}
