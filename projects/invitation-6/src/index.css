@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   1. Typography & Custom Fonts
+   ========================================================================== */
+
+/* Dedicated Luxury Numeral Font (0-9, :, ., ,, -, /) - Architectural Roman Serif */
+@font-face {
+  font-family: 'Wedding Numbers';
+  src: url('./fonts/Cinzel-Numbers.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+003A, U+002E, U+002C, U+002D, U+002F;
+}
+
+/* Intercept numbers in Ivory Cormorant so all numbers automatically use luxury lining figures */
+@font-face {
+  font-family: 'Ivory Cormorant';
+  src: url('./fonts/Cinzel-Numbers.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+003A, U+002E, U+002C, U+002D, U+002F;
+}
+
+/* Intercept numbers in Ivory Manrope */
+@font-face {
+  font-family: 'Ivory Manrope';
+  src: url('./fonts/Cinzel-Numbers.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+003A, U+002E, U+002C, U+002D, U+002F;
+}
+
+/* Intercept numbers in Ananda */
+@font-face {
+  font-family: 'Ananda';
+  src: url('./fonts/Cinzel-Numbers.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+003A, U+002E, U+002C, U+002D, U+002F;
+}
+
+@font-face {
+  font-family: 'Ivory Cormorant';
+  src: url('./fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ivory Cormorant';
+  src: url('./fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JPSerif';
+  src: url('./fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JPSerif';
+  src: url('./fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ivory Manrope';
+  src: url('./fonts/manrope-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ananda';
+  src: url('./fonts/ananda/Ananda Personal Use.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ananda';
+  src: url('./fonts/ananda/Ananda Black Personal Use.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Great Vibes';
+  src: url('./fonts/GreatVibes-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   2. Theme Color Tokens & Typography
+   ========================================================================== */
+
+@theme {
+  --font-numbers: 'Wedding Numbers', 'Cinzel', serif;
+  --font-cormorant: 'Ivory Cormorant', 'Cormorant Garamond', Georgia, serif;
+  --font-manrope: 'Ivory Manrope', 'Manrope', Arial, sans-serif;
+  --font-ananda: 'Ananda', cursive;
+  --font-vibes: 'Great Vibes', cursive;
+  --font-serif: 'Ivory Cormorant', 'Cormorant Garamond', Georgia, serif;
+
+  --color-navy-dark: #061220;
+  --color-navy-deep: #081d33;
+  --color-navy-card: #0a1c33;
+  --color-navy-altar: #031326;
+  --color-ivory: #eae7dd;
+  --color-ivory-light: #f7f3eb;
+  --color-gold-light: #efcf92;
+  --color-gold: #d4af37;
+  --color-gold-deep: #9d7532;
+}
+
+/* ==========================================================================
+   3. Base Global Settings
+   ========================================================================== */
+
+:root {
+  font-family: 'Wedding Numbers', 'Ivory Manrope', Arial, sans-serif;
+  color: #394337;
+  background-color: #eae7dd;
+  font-synthesis: none;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+body {
+  margin: 0;
+  background-color: #eae7dd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}

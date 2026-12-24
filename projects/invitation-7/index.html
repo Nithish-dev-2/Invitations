@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2572b4" />
+    <!-- Stop Samsung Internet / Chrome auto-dark from inverting the invitation colours -->
+    <meta name="color-scheme" content="only light" />
+    <title>Daniel &amp; Grace | Wedding Invitation</title>
+    <meta name="description" content="With God's blessing, Daniel and Grace are getting married on 24th April 2027 at St. Mary's Cathedral." />
+
+    <!-- "Lite" mode for built-in / vendor mobile browsers (vivo, Xiaomi, OPPO, UC, QQ, in-app WebViews…),
+         old Chromium engines and low-memory phones: keeps the story animations, drops costly ambient effects. -->
+    <script>
+      (function () {
+        var ua = navigator.userAgent;
+        var lite = /vivoBrowser|VivoBrowser|MiuiBrowser|XiaoMi\/|HeyTapBrowser|OppoBrowser|RealmeBrowser|HuaweiBrowser|HONORBrowser|HiBrowser|UCBrowser|UCWEB|QQBrowser|MQQBrowser|Quark|baiduboxapp|baidubrowser|SogouMobileBrowser|2345Browser|LieBaoFast|Mb2345Browser|PHX\/|Opera Mini|; wv\)|FBAN|FBAV|Instagram|Line\//i.test(ua);
+        var chrome = ua.match(/Chrome\/(\d+)/);
+        if (chrome && +chrome[1] < 100) lite = true; // old Chromium core
+        if (navigator.deviceMemory && navigator.deviceMemory <= 2) lite = true; // ≤2 GB RAM
+        if (/Android/i.test(ua) && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) lite = true;
+        if (/[?&]lite=1/.test(location.search)) lite = true; // manual test switch
+        if (lite) document.documentElement.classList.add('lite');
+      })();
+    </script>
+
+    <!-- Lock the app height to the real browser height once (avoids URL-bar resize glitches) -->
+    <script>
+      (function () {
+        var w = 0;
+        function setH() {
+          if (window.innerWidth === w) return; // only re-measure on width/orientation change
+          w = window.innerWidth;
+          document.documentElement.style.setProperty('--app-h', window.innerHeight + 'px');
+        }
+        setH();
+        window.addEventListener('resize', setH);
+      })();
+    </script>
+
+    <style>
+      #initial-loader {
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #2572b4;
+        color: #fffdf7;
+        font: 500 13px/1.2 Georgia, serif;
+        letter-spacing: 0.18em;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+      #initial-loader.is-ready {
+        opacity: 0;
+        visibility: hidden;
+      }
+    </style>
+
+    <!-- Critical opening artwork -->
+    <link rel="preload" as="image" href="/invitation-7/assets/opening/opening-background.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/invitation-7/assets/opening/opening-seal.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/invitation-7/assets/opening/opening-flowers-left.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/invitation-7/assets/opening/opening-flowers-right.webp" type="image/webp" />
+    <link rel="preload" href="/invitation-7/fonts/Gabrielle.ttf" as="font" type="font/ttf" crossorigin />
+
+    <!-- Open Graph / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://daniel-and-grace.digitalizlabs.com/" />
+    <meta property="og:site_name" content="Daniel &amp; Grace Wedding" />
+    <meta property="og:title" content="Daniel &amp; Grace — Finally, forever." />
+    <meta property="og:description" content="Join Daniel and Grace as they celebrate their wedding on 24th April 2027 at St. Mary's Cathedral." />
+    <link rel="canonical" href="https://daniel-and-grace.digitalizlabs.com/" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://daniel-and-grace.digitalizlabs.com/share-thumbnail.jpg" />
+    <meta property="og:image:secure_url" content="https://daniel-and-grace.digitalizlabs.com/share-thumbnail.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="768" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Wedding invitation of Daniel and Grace" />
+    <meta itemprop="image" content="https://daniel-and-grace.digitalizlabs.com/share-thumbnail.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Daniel &amp; Grace — Finally, forever." />
+    <meta name="twitter:description" content="Join Daniel and Grace as they celebrate their wedding on 24th April 2027 at St. Mary's Cathedral." />
+    <meta name="twitter:image" content="https://daniel-and-grace.digitalizlabs.com/share-thumbnail.jpg" />
+    <link rel="apple-touch-icon" href="/invitation-7/thumbnail.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#1a2332] text-[#f7f5ed] antialiased selection:bg-[#c9a86a]/30 selection:text-white overflow-x-clip min-h-screen">
+    <div id="initial-loader" role="status" aria-live="polite">Loading...</div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

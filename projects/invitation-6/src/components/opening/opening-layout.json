@@ -1,0 +1,277 @@
+{
+  "canvas": {
+    "width": 941,
+    "height": 1672
+  },
+  "assets": [
+    {
+      "id": "01-navy-background",
+      "png": "originals/01-navy-background.png",
+      "file": "01-navy-background.webp",
+      "pixelWidth": 941,
+      "pixelHeight": 1671,
+      "alphaBoundsPx": [
+        0,
+        0,
+        941,
+        1671
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "kind": "background",
+      "side": "center",
+      "pivot": "50% 50%",
+      "z": 0,
+      "leftPct": 0,
+      "topPct": 0,
+      "widthPct": 100
+    },
+    {
+      "id": "02-jp-seal",
+      "png": "originals/02-jp-seal.png",
+      "file": "02-jp-seal.webp",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "alphaBoundsPx": [
+        49,
+        53,
+        1208,
+        1168
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "kind": "seal",
+      "side": "center",
+      "pivot": "50% 38%",
+      "z": 10,
+      "leftPct": 32.428006,
+      "topPct": 55.149423,
+      "widthPct": 34.954095
+    },
+    {
+      "id": "03-cloth-left",
+      "png": "originals/03-cloth-left.png",
+      "file": "03-cloth-left.webp",
+      "pixelWidth": 1377,
+      "pixelHeight": 1142,
+      "alphaBoundsPx": [
+        48,
+        84,
+        1253,
+        1129
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "kind": "cloth",
+      "side": "left",
+      "pivot": "94% 46%",
+      "z": 3,
+      "leftPct": -6.068851,
+      "topPct": 47.626268,
+      "widthPct": 67.398503
+    },
+    {
+      "id": "04-cloth-right",
+      "png": "originals/04-cloth-right.png",
+      "file": "04-cloth-right.webp",
+      "pixelWidth": 1536,
+      "pixelHeight": 1024,
+      "alphaBoundsPx": [
+        255,
+        25,
+        1508,
+        996
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "kind": "cloth",
+      "side": "right",
+      "pivot": "18% 40%",
+      "z": 3,
+      "leftPct": 33.161645,
+      "topPct": 51.849676,
+      "widthPct": 72.300867
+    },
+    {
+      "id": "05-flower-blush-left",
+      "png": "originals/05-flower-blush-left.png",
+      "file": "05-flower-blush-left.webp",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "alphaBoundsPx": [
+        55,
+        113,
+        1202,
+        1170
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "kind": "flower",
+      "side": "left",
+      "pivot": "55% 58%",
+      "z": 6,
+      "leftPct": 11.102093,
+      "topPct": 49.843622,
+      "widthPct": 30.207713
+    },
+    {
+      "id": "06-flower-ivory-left",
+      "png": "originals/06-flower-ivory-left.png",
+      "file": "06-flower-ivory-left.webp",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "alphaBoundsPx": [
+        101,
+        136,
+        1177,
+        1101
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "kind": "flower",
+      "side": "left",
+      "pivot": "52% 54%",
+      "z": 7,
+      "leftPct": 15.250948,
+      "topPct": 61.775182,
+      "widthPct": 21.673732
+    },
+    {
+      "id": "07-flower-blush-right",
+      "png": "originals/07-flower-blush-right.png",
+      "file": "07-flower-blush-right.webp",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "alphaBoundsPx": [
+        66,
+        104,
+        1206,
+        1164
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "kind": "flower",
+      "side": "right",
+      "pivot": "48% 56%",
+      "z": 6,
+      "leftPct": 62.278371,
+      "topPct": 57.515319,
+      "widthPct": 26.068013
+    },
+    {
+      "id": "08-leaves-left-upper",
+      "png": "originals/08-leaves-left-upper.png",
+      "file": "08-leaves-left-upper.webp",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "alphaBoundsPx": [
+        108,
+        72,
+        1059,
+        1187
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "kind": "leaves",
+      "side": "left",
+      "pivot": "82% 78%",
+      "z": 4,
+      "leftPct": 0.422849,
+      "topPct": 45.795096,
+      "widthPct": 35.732843
+    },
+    {
+      "id": "09-leaves-left-lower",
+      "png": "originals/09-leaves-left-lower.png",
+      "file": "09-leaves-left-lower.webp",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "alphaBoundsPx": [
+        229,
+        245,
+        1103,
+        1158
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "kind": "leaves",
+      "side": "left",
+      "pivot": "85% 20%",
+      "z": 4,
+      "leftPct": 15.132377,
+      "topPct": 63.716838,
+      "widthPct": 25.920621
+    },
+    {
+      "id": "10-leaves-right-upper",
+      "png": "originals/10-leaves-right-upper.png",
+      "file": "10-leaves-right-upper.webp",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "alphaBoundsPx": [
+        139,
+        137,
+        1198,
+        1132
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "kind": "leaves",
+      "side": "right",
+      "pivot": "24% 86%",
+      "z": 4,
+      "leftPct": 62.713711,
+      "topPct": 48.723575,
+      "widthPct": 31.459511
+    },
+    {
+      "id": "11-leaves-right-lower",
+      "png": "originals/11-leaves-right-lower.png",
+      "file": "11-leaves-right-lower.webp",
+      "pixelWidth": 1254,
+      "pixelHeight": 1254,
+      "alphaBoundsPx": [
+        130,
+        93,
+        1163,
+        1186
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "kind": "leaves",
+      "side": "right",
+      "pivot": "15% 16%",
+      "z": 4,
+      "leftPct": 72.511309,
+      "topPct": 67.128943,
+      "widthPct": 18.060744
+    }
+  ],
+  "notes": [
+    "Use these placement values with the uncropped images. Each source has different transparent margins.",
+    "Recreated cutouts matched to the flattened selected image; underlying original source layers were unavailable.",
+    "All copy stays editable HTML. The built-in preview uses the supplied OFL serif italic, not the exact calligraphic font in the reference."
+  ]
+}
